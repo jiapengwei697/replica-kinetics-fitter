@@ -92,6 +92,8 @@ body { background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font-ui);
 header.top { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--rule); margin-bottom: 18px; }
 header.top h1 { font: 500 28px/1.1 var(--font-display); margin: 0; letter-spacing: -0.01em; }
 header.top p { margin: 0; color: var(--ink-2); max-width: 70ch; }
+header.top a.ghlink { margin-left: auto; font: 500 13px var(--font-ui); color: var(--ink-3); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 10px; }
+header.top a.ghlink:hover { color: var(--ink); border-color: var(--ink-3); }
 .app { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 18px; align-items: start; }
 @media (max-width: 920px) { .app { grid-template-columns: minmax(0, 1fr); } }
 
@@ -282,6 +284,7 @@ table.params td.mzero { font-size: 12px; color: var(--ink-2); text-align: right;
   <header class="top">
     <h1>Replicate Kinetics Fitter</h1>
     <p>Global fits of normalised aggregation curves with AmyloFit-style integrated rate laws, plus a replica model for stochastic primary nucleation, in which each replicate carries its own lag-time shift.</p>
+    <a class="ghlink" href="https://github.com/jiapengwei697/replica-kinetics-fitter" target="_blank" rel="noopener" title="Documentation, source code, change log and licence">About · GitHub</a>
   </header>
   <div class="wsbar" id="wsBar" aria-label="Workspace">
     <span class="acct" id="wsAccount">local@replica.local</span>

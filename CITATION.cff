@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Replicate Kinetics Fitter: global and replica fits of protein aggregation kinetics"
+type: software
+license: MIT
+repository-code: "https://github.com/jiapengwei697/replica-kinetics-fitter"
+url: "https://jiapengwei697.github.io/replica-kinetics-fitter/"
+authors:
+  - family-names: Wei
+    given-names: Jiapeng
+    affiliation: University of Cambridge
+  - family-names: Meisl
+    given-names: Georg
+    affiliation: University of Cambridge
+  - family-names: Zimmermann
+    given-names: Manuela
+    affiliation: University of Cambridge
+  - family-names: Knowles
+    given-names: Tuomas
+    affiliation: University of Cambridge
