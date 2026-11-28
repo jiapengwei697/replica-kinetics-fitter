@@ -273,6 +273,10 @@ table.params select.ptypesel { width: auto; padding: 1px 2px; font-size: 11.5px;
 #paramTable { overflow-x: auto; } table.params input.startin { width: 6.6em; }
 table.params input.ordin { width: 5em; font: 12.5px var(--font-num); text-align: right; padding: 3px 6px; border-radius: 5px; }
 table.params td.mzero { font-size: 12px; color: var(--ink-2); text-align: right; }
+.fmtbody ul { margin: 4px 0 6px; padding-left: 18px; } .fmtbody li { margin: 2px 0; } .fmtbody p { margin: 4px 0; }
+.fmtbtns { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; } .fmtbtns button { padding: 4px 9px; font-size: 12px; }
+.dcheck { font-size: 12px; color: var(--ink-2); margin: 0; } .dcheck ul { margin: 3px 0 0; padding-left: 0; list-style: none; } .dcheck li { margin: 2px 0; padding-left: 16px; text-indent: -16px; }
+.dcheck .ok { color: var(--good); } .dcheck li.w::before { content: '⚠ '; color: var(--warn); } .dcheck li.n::before { content: 'ℹ '; color: var(--ink-3); } .dcheck b { font-weight: 600; color: var(--ink); }
 .wsbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 7px 10px; margin: 0 0 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); font-size: 13px; }
 .wsbar .acct { font-weight: 600; } .wsbar .dim { color: var(--ink-3); font-size: 12px; } .wsbar select { width: auto; min-width: 8em; max-width: 16em; padding: 4px 6px; } .wsbar label.grp { white-space: nowrap; flex-wrap: nowrap; }
 .wsbar button, .wsbar .filebtn button { padding: 4px 9px; font-size: 12.5px; } .wsbar .grp { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
@@ -314,9 +318,21 @@ table.params td.mzero { font-size: 12px; color: var(--ink-2); text-align: right;
         <textarea id="paste" placeholder="…or paste a table here: first row = concentrations, first column = time" aria-label="Paste data"></textarea>
         <div class="row"><button type="button" id="btnPaste">Use pasted data</button></div>
         <details class="fmt"><summary>Expected layout</summary>
-          <p>Same as AmyloFit: one column per curve. The first row holds the monomer concentration of each curve (the first cell can say <code>time</code>); the first column holds time. Columns with the same concentration are treated as replicates. CSV, TSV or Excel.</p><p>Several datasets at once: an Excel file with one sheet per dataset (the sheet name becomes the dataset name), or several files chosen together. All must use the same units.</p>
+          <div class="fmtbody">
+            <p><b>Layout</b> (as in AmyloFit): one column per curve.</p>
+            <ul>
+              <li>Row 1: the monomer concentration of each curve, as a plain number (e.g. <code>10</code>); the first cell can say <code>time</code>. Columns with the same concentration are replicates.</li>
+              <li>Column 1: time. An empty cell is a missing point; curves may have different lengths.</li>
+              <li>Units are not read from the file: choose them under <i>Settings → Data format</i>.</li>
+              <li>Several datasets: one Excel sheet or one file per dataset (its name becomes the dataset name).</li>
+              <li>CSV, TSV, TXT or Excel (.xlsx needs an internet connection).</li>
+            </ul>
+            <div class="fmtbtns"><button type="button" id="tplCsv">Template (.csv)</button><button type="button" id="tplXlsx">Template (.xlsx, 2 datasets)</button><button type="button" id="aiCopy">Copy instructions for an AI assistant</button></div>
+            <p>Data in another layout? Paste the copied instructions into an AI assistant together with your file; it returns a file in this layout. After loading, check the <i>Read check</i> below the data summary.</p>
+          </div>
         </details>
         <p class="datainfo" id="dataInfo"></p>
+        <div class="dcheck" id="dataCheck" hidden></div>
         <div id="curveBox" hidden><div class="curvehead"><b>Curves</b> <span class="dim" id="curveCount"></span><button type="button" class="infobtn" data-tip="tipCurves" aria-label="More information" aria-expanded="false">i</button><button type="button" id="curveAll" style="margin-left:auto">Use all</button></div><div class="tipbox" id="tipCurves" hidden>Curves are grouped by the monomer concentration in the header row (m₀, used as a constant). Untick a concentration, or open it and untick single replicates, to leave them out of the fit. A change clears the current fit; earlier fits stay in the fit history.</div><div id="curveList" class="curvelist"></div></div>
         <p class="err" id="dataErr" hidden></p>
         <div class="dsbox" id="dsBox" hidden>
@@ -1834,33 +1850,38 @@ function parseText(txt) {
 }
 function parseRows(rows) {
   var head = rows[0];
-  var conc = head.slice(1).map(function (h) { var v = parseFloat(String(h).replace(',', '.').replace(/[^\d.eE+-]/g, ' ').trim().split(/\s+/)[0]); return v; });
+  var conc = head.slice(1).map(function (h) { var m = String(h == null ? '' : h).replace(',', '.').match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/); return m ? parseFloat(m[0]) : NaN; });
   if (!conc.length) throw new Error('No data columns found.');
   var bad = conc.findIndex(function (c) { return !(c > 0); });
   if (bad >= 0) throw new Error('Column ' + (bad + 2) + ' has no positive concentration in the header row ("' + head[bad + 1] + '").');
-  var t = [], cols = conc.map(function () { return []; });
+  var t = [], cols = conc.map(function () { return []; }), skipped = 0, skipEx = null;
   for (var r = 1; r < rows.length; r++) {
     var tv = parseFloat(String(rows[r][0]).replace(',', '.'));
-    if (!isFinite(tv)) continue;
+    if (!isFinite(tv)) {
+      if (rows[r].some(function (x) { return String(x == null ? '' : x).trim() !== ''; })) { skipped++; if (!skipEx) skipEx = { row: r + 1, text: String(rows[r][0] == null ? '' : rows[r][0]).slice(0, 30) }; }
+      continue;
+    }
     t.push(tv);
     for (var c = 0; c < conc.length; c++) { var v = parseFloat(String(rows[r][c + 1] == null ? '' : rows[r][c + 1]).replace(',', '.')); cols[c].push(isFinite(v) ? v : NaN); }
   }
   if (t.length < 5) throw new Error('Fewer than 5 numeric time points found.');
-  return { conc: conc, t: t, cols: cols };
+  return { conc: conc, t: t, cols: cols, heads: head.slice(1).map(function (h) { return String(h == null ? '' : h).trim(); }), skipped: skipped, skipEx: skipEx };
 }
 function buildCurves() {
   if (fitting) { if (worker) { worker.terminate(); worker = null; } fitIdle(); }   // data changed: abandon a running fit
   var tb = S.table; if (!tb) return;
   var unit = parseFloat($('concUnit').value), mode = $('norm').value, np = Math.max(1, parseInt($('normPts').value, 10) || 3);
-  var curves = [], repCount = {}, excl = S.excl || {};
+  var curves = [], repCount = {}, excl = S.excl || {}, dropped = [], levels = [];
   tb.conc.forEach(function (cRaw, ci) {
     var conc = cRaw * unit, pts = [], key0 = conc.toPrecision(6);
     repCount[key0] = (repCount[key0] || 0) + 1;          // replicate number counts every column of this concentration
     if (excl[ci]) return;
     tb.t.forEach(function (tv, i) { var v = tb.cols[ci][i]; if (isFinite(v)) pts.push([tv, v]); });
     pts.sort(function (a, b) { return a[0] - b[0]; });
-    if (pts.length < 5) return;
+    if (pts.length < 5) { dropped.push({ col: ci, conc: cRaw, n: pts.length }); return; }
     var t = pts.map(function (p) { return p[0]; }), y = pts.map(function (p) { return p[1]; });
+    var kq = Math.max(1, Math.min(np, Math.floor(y.length / 3))), mean = function (a) { return a.reduce(function (s, v) { return s + v; }, 0) / a.length; };
+    levels.push({ col: ci, conc: cRaw, base: mean(y.slice(0, kq)), plat: mean(y.slice(-kq)) });
     var t0 = t[0]; if (t0 < 0) t = t.map(function (v) { return v - t0; });
     if (mode === 'each') {
       var k = Math.min(np, Math.floor(y.length / 3));
@@ -1872,15 +1893,99 @@ function buildCurves() {
   });
   var concs = []; curves.forEach(function (c) { if (concs.indexOf(c.conc) < 0) concs.push(c.conc); });
   concs.sort(function (a, b) { return a - b; });
-  S.curves = curves; S.concs = concs; S.colors = concColors(concs.length);
+  S.curves = curves; S.concs = concs; S.colors = concColors(concs.length); S.dropped = dropped; S.levels = levels;
   var unitLbl = $('concUnit').selectedOptions[0].textContent;
   curves.forEach(function (c) { c.label = fmtConc(c.concRaw) + ' ' + unitLbl + ' · rep ' + c.rep; });
   var nrep = concs.map(function (c) { return curves.filter(function (k) { return k.conc === c; }).length; });
-  renderCurveList();
+  renderCurveList(); renderDataCheck();
   if (!curves.length) { $('dataInfo').textContent = (S.dataName ? S.dataName + ': ' : '') + 'no curve selected for fitting.'; return; }
   $('dataInfo').textContent = (S.dataName ? S.dataName + ': ' : '') + curves.length + ' curves, ' + concs.length + ' concentrations, ' + Math.min.apply(null, nrep) + (Math.min.apply(null, nrep) === Math.max.apply(null, nrep) ? '' : '–' + Math.max.apply(null, nrep)) + ' replicates each.';
 }
 function fmtConc(c) { return String(Math.round(c * 1000) / 1000); }
+// ---- read check (2026-11-28): what was read, what was left out, and anything that looks wrong ----
+function renderDataCheck() {
+  var box = $('dataCheck'), tb = S.table;
+  if (!tb) { box.hidden = true; box.innerHTML = ''; return; }
+  var unitLbl = $('concUnit').selectedOptions[0].textContent, tu = $('timeUnit').value, items = [];
+  var colName = function (ci) { return 'column ' + (ci + 2) + ' (' + fmtConc(tb.conc[ci]) + ' ' + unitLbl + ')'; };
+  if (S.dropped && S.dropped.length) items.push(['w', S.dropped.length + ' curve' + (S.dropped.length === 1 ? '' : 's') + ' left out: fewer than 5 measured points — ' + S.dropped.map(function (d) { return colName(d.col) + ', ' + d.n + ' point' + (d.n === 1 ? '' : 's'); }).join('; ') + '.']);
+  if (tb.skipped) items.push(['n', tb.skipped + ' row' + (tb.skipped === 1 ? '' : 's') + ' without a numeric time ignored' + (tb.skipEx ? ' (e.g. row ' + tb.skipEx.row + (tb.skipEx.text ? ': “' + escH(tb.skipEx.text) + '”' : '') + ')' : '') + '.']);
+  if (tb.heads) {
+    var multi = [];
+    tb.heads.forEach(function (h, ci) {
+      var nums = h.match(/\d+(?:[.,]\d+)?(?:[eE][-+]?\d+)?/g);
+      if (nums && nums.length > 1) multi.push('column ' + (ci + 2) + ' “' + escH(h) + '” read as ' + fmtConc(tb.conc[ci]));
+    });
+    if (multi.length) items.push(['w', 'Header with more than one number — check the concentration: ' + multi.slice(0, 4).join('; ') + (multi.length > 4 ? '; and ' + (multi.length - 4) + ' more' : '') + '.']);
+    var U = { n: 1e-9, u: 1e-6, 'µ': 1e-6, 'μ': 1e-6, m: 1e-3, '': 1 }, found = {};
+    tb.heads.forEach(function (h) { var m = h.match(/(?:^|[\d\s(])([nuµμm]?)M\b/); if (m) found[U[m[1]]] = 1; });
+    var fk = Object.keys(found);
+    if (fk.length === 1 && Math.abs(parseFloat(fk[0]) / parseFloat($('concUnit').value) - 1) > 1e-9) {
+      var nm = { 1e-9: 'nM', 1e-6: 'µM', 1e-3: 'mM', 1: 'M' }[parseFloat(fk[0])];
+      items.push(['w', 'The headers mention ' + nm + ', but the concentration unit is set to ' + unitLbl + ' (Settings → Data format).']);
+    }
+  }
+  var lv = S.levels || [], mode = $('norm').value;
+  if (mode === 'none') {
+    var off = lv.filter(function (l) { return !(l.plat > 0.5 && l.plat < 1.5 && Math.abs(l.base) < 0.3); });
+    if (off.length) items.push(['w', off.length + ' of ' + lv.length + ' curves do not look normalised (start ≈ 0, end ≈ 1), e.g. ' + colName(off[0].col) + ': start ' + +off[0].base.toPrecision(3) + ', end ' + +off[0].plat.toPrecision(3) + '. Normalisation is set to “Already normalised”; choose “Each curve, baseline → plateau” for raw signals.']);
+  } else {
+    var dec = lv.filter(function (l) { return !(l.plat > l.base); });
+    if (dec.length) items.push(['w', dec.length + ' curve' + (dec.length === 1 ? '' : 's') + ' end lower than they start (decreasing signal), e.g. ' + colName(dec[0].col) + '.']);
+  }
+  var cnt = {}; (S.curves || []).forEach(function (c) { cnt[c.concRaw] = (cnt[c.concRaw] || 0) + 1; });
+  var single = Object.keys(cnt).filter(function (k) { return cnt[k] === 1; }).map(Number).sort(function (a, b) { return a - b; });
+  if (single.length && single.length === Object.keys(cnt).length) items.push(['n', 'No replicates (every concentration has one curve): the replica fit cannot separate replicate scatter from the concentration dependence.']);
+  else if (single.length) items.push(['n', 'Only one curve at ' + single.map(function (c) { return fmtConc(c); }).join(', ') + ' ' + unitLbl + '.']);
+  var tmin = Infinity, tmax = -Infinity; (S.curves || []).forEach(function (c) { tmin = Math.min(tmin, c.t[0]); tmax = Math.max(tmax, c.t[c.t.length - 1]); });
+  var range = isFinite(tmin) ? 'time ' + +tmin.toPrecision(3) + '–' + +tmax.toPrecision(3) + ' ' + tu + ', ' + tb.t.length + ' time points' : '';
+  box.hidden = false;
+  box.innerHTML = items.length
+    ? '<b>Read check</b>' + (range ? ' · ' + range : '') + '<ul>' + items.map(function (it) { return '<li class="' + it[0] + '">' + it[1] + '</li>'; }).join('') + '</ul>'
+    : '<span class="ok">✓</span> <b>Read check</b>: no problems found' + (range ? ' · ' + range : '') + '.';
+}
+// templates and instructions for converting other layouts
+function templateTable(seed) {
+  var concs = [2, 2, 3, 3, 5, 5], rows = [['time'].concat(concs)], R = E.rng(seed);
+  for (var i = 0; i <= 32; i++) {
+    var t = i * 0.25, row = [t];
+    concs.forEach(function (c, k) { var th = 4.2 * Math.pow(c / 2, -0.8) * (1 + 0.08 * (k % 2 ? 1 : -1)) * (seed === 2 ? 1.4 : 1), y = 1 / (1 + Math.exp(-(t - th) * 5 / th)) + 0.01 * E.gauss(R); row.push(+y.toFixed(3)); });
+    rows.push(row);
+  }
+  return rows;
+}
+$('tplCsv').addEventListener('click', function () { saveText(templateTable(1).map(function (r) { return r.join(','); }).join('\n') + '\n', 'replica_kinetics_template.csv', 'text/csv'); });
+$('tplXlsx').addEventListener('click', function () {
+  var btn = $('tplXlsx');
+  loadXLSX(function (err) {
+    if (err) { setStatus('Could not load the Excel writer (needs an internet connection). Use the .csv template instead.'); return; }
+    var wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(templateTable(1)), 'Protein A');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(templateTable(2)), 'Protein B');
+    XLSX.writeFile(wb, 'replica_kinetics_template.xlsx'); btn.blur();
+  });
+});
+var AI_INSTRUCTIONS = [
+  'Please convert my protein aggregation kinetics data (attached) into the input format of the Replicate Kinetics Fitter (https://jiapengwei697.github.io/replica-kinetics-fitter/).',
+  '',
+  'Required format, one table per dataset:',
+  '1. One column per kinetic curve (one replicate trace or well).',
+  '2. Row 1 is the header. Cell A1: the word time. Cells B1, C1, ...: the initial monomer concentration of that curve as a plain number only (no units, no text, no replicate labels), e.g. 10 or 4.9. Replicates of the same concentration get exactly the same number.',
+  '3. Column A from row 2: time as plain numbers, increasing, one shared time column for all curves. If curves were measured at different times, list all time points in column A and leave a cell empty where a curve has no measurement.',
+  '4. Data cells: plain numbers (signal, e.g. ThT fluorescence, or normalised aggregate mass). Empty cell = no measurement. No text, no formulas, no extra header rows, no summary rows or columns (means, SD, blanks).',
+  '5. One unit for all concentrations and one for all times. Tell me which units you used; I set them in the page.',
+  '6. Several datasets (different proteins, mutants or conditions): one table each, either one Excel sheet per dataset (sheet name = dataset name) or one CSV file per dataset.',
+  '7. CSV: commas between columns and a dot as decimal separator.',
+  '',
+  'Example (CSV):',
+  'time,2,2,3,3,5,5',
+  '0,0.01,0.00,0.02,0.01,0.00,0.02',
+  '0.5,0.03,0.02,0.10,0.08,0.35,0.30',
+  '1.0,0.08,0.06,0.41,0.37,0.92,0.88',
+  '',
+  'Before returning the file, check that every header cell after A1 is a positive number, every curve has at least 5 measured points, and there are no rows or columns other than time and curves. Then list (a) the units, (b) the concentrations and the number of replicates of each, (c) any curves or values you dropped or could not interpret, and (d) whether the data are raw signal or already normalised to 0-1.'
+].join('\n');
+$('aiCopy').addEventListener('click', function () { copyText(AI_INSTRUCTIONS, $('aiCopy')); });
 // ---- curve list (step 1, 2026-11-27): one entry per concentration, replicates inside; ticks choose what is fitted ----
 function renderCurveList() {
   var box = $('curveList'), tb = S.table;
@@ -1987,7 +2092,7 @@ function loadXLSX(cb) {
 ['concUnit', 'norm', 'normPts'].forEach(function (id) {
   $(id).addEventListener('change', function () { if (!S.table) return; buildCurves(); S.fit = null; S.derived = null; renderAll(); setStatus('Data settings changed. Fit again to update the results.'); });
 });
-$('timeUnit').addEventListener('change', function () { renderAll(); });
+$('timeUnit').addEventListener('change', function () { renderAll(); renderDataCheck(); });
 
 // ---------------- several datasets in one upload (2026-11-27) ----------------
 // An .xlsx file with several sheets, or several files chosen at once, gives a list of datasets (one per sheet or
@@ -2486,7 +2591,9 @@ function computeDerived() {
 function niceTicks(a, b, n) {
   var span = b - a, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
   if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
-  var out = []; for (var v = Math.ceil(a / step) * step; v <= b + 1e-9 * span; v += step) out.push(+v.toPrecision(12));
+  // ticks as integer multiples of the step, rounded to the step's decimals (no 1.4e-17 at zero, no 0.30000000000000004)
+  var dec = Math.min(20, Math.max(0, 1 - Math.floor(Math.log10(step)))), out = [];
+  for (var k = Math.ceil(a / step - 1e-9); k * step <= b + 1e-9 * span; k++) { var v = +(k * step).toFixed(dec); out.push(v === 0 ? 0 : v); }
   return out;
 }
 function svgEl(tag, attrs) { var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
@@ -3050,7 +3157,7 @@ document.addEventListener('click', function (ev) {
   var h1 = q('header.top h1'), hp = q('header.top > p'); if (h1 && hp) infoTip(h1, [hp], h1);
   // Data: expected layout, and the paste box folded away
   var dh = q('aside .sec h2'), fmt = q('details.fmt');
-  if (dh && fmt) { var fp = fmt.querySelector('p'); infoTip(dh, [fp], dh); fmt.remove(); }
+  if (dh && fmt) { var fp = fmt.querySelector('.fmtbody') || fmt.querySelector('p'); infoTip(dh, [fp], dh); fmt.remove(); }
   var paste = $('paste'), pbtn = $('btnPaste').parentNode;
   var pd = document.createElement('details'); pd.className = 'paste'; pd.innerHTML = '<summary>Paste data instead</summary>';
   paste.parentNode.insertBefore(pd, paste); pd.appendChild(paste); pd.appendChild(pbtn);
@@ -3507,7 +3614,7 @@ function wsApply(s) {                                 // rebuild the page from a
       S.table = d.table || null; S.dataName = d.name || ''; S.dataSource = d.source || null; S.dataText = d.text || null; S.dataSha = d.sha || null;
       S.hidden = v.hidden || {}; S.excl = v.excl || {}; S.fit = null; S.derived = null; $('dataErr').hidden = true; $('dsList').innerHTML = '';
       if (S.table) { buildCurves(); S.fit = fit(d.fit); if (S.fit) computeDerived(); }
-      else { S.curves = []; S.concs = []; S.colors = []; renderCurveList(); $('dataInfo').textContent = 'No data in this session yet. Upload a file, paste a table or load the example.'; }
+      else { S.curves = []; S.concs = []; S.colors = []; renderCurveList(); renderDataCheck(); $('dataInfo').textContent = 'No data in this session yet. Upload a file, paste a table or load the example.'; }
       syncOptionUI(); renderAll();
     }
     renderHistory(); renderFigure();

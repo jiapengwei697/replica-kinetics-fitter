@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-11-28 — data import help
+
+- Data (i): short layout rules, CSV and Excel templates, and a button that copies instructions for an AI assistant to convert other layouts.
+- Read check under the data summary: curves left out (fewer than 5 points), rows without a numeric time, headers with more than one number, unit mentioned in the headers vs the unit setting, curves that do not look normalised, concentrations without replicates.
+- Header parsing takes the first proper number in each cell (e.g. "Sample 5 uM" is read as 5).
+- Axis ticks: zero no longer shows as a tiny floating-point number (e.g. 1.4e-17) in the replicate-effects plot.
+
 ## 2026-11-28 — first version on GitHub
 
 Fitting
