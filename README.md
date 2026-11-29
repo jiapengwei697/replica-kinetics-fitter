@@ -84,6 +84,40 @@ Without a workspace folder the tool still works, but your work is lost when you 
 
 ---
 
+## AmyloFit models: seeds and inhibitors
+
+The **Mechanism** list also contains the analytic models of AmyloFit (Meisl et al., *Nat. Protoc.* 2016; inhibitor protocol and its SI), for seeded data and inhibitors:
+
+- *Elongation + Primary Nuc only*, *Elongation + Primary + Secondary Nuc*, *Elongation + Primary + Multi-step Secondary Nuc*, *Elongation + Primary + Fragmentation*, *Elongation + Primary + Fragmentation + Secondary Nuc*.
+- Switches as in AmyloFit: **Only unseeded data** (k₊ combined with kₙ, k₂, k₋), **Inhibition model** (monomer only; elongation; secondary nucleation; primary nucleation; and their combinations) and **monomer inhibition**.
+- Parameter types as in AmyloFit: **Global fit**, **Global const**, **Const** (one value per entry, from the conditions table), **Fit** (fitted per entry) and **Group fit** (fitted per group; group numbers in the conditions table). With an inhibition model the constants of the aggregation model become global constants, as in AmyloFit: fit the data without inhibitor first, press *Use results as start*, then fit the inhibitor constants.
+
+**Data.** Curves with the same column name are replicates of one entry. The conditions of each entry (m₀, M(0), c_d, …) are read from the name in AmyloFit's form `name_m0:3e-6_M0:1e-6_cd:5e-7` (molar). Other codes, such as `hs-i1-m1`, are translated with **Name codes** (one per line, e.g. `hs = M0 1`, value in the page units); all values can be edited in the table. Files saved with AmyloFit's *Download data* (X/Y column pairs) are read directly. With *Each curve, baseline → plateau*, a seeded curve is scaled to start at M(0)/(M(0) + m₀).
+
+**Fits.** The standard fit is AmyloFit's least-squares fit (sum of squared residuals of all points; Nelder–Mead from the start values, a random scan around them and *basin hops* restarts). The replica fit gives each replicate its own primary nucleation constant (kₙ·e^u, or k₊kₙ·e^u unseeded). *Download fits* saves the parameters and the fitted curves; *Download data* saves the normalised curves with their conditions in the column names, ready to load again.
+
+### Inhibitor workflow (protocol Fig. 10)
+
+In the AmyloFit mode the top of the right side is the **Inhibitor workflow**: the analysis of the inhibitor protocol (Part 5, Fig. 10, Table 2, Steps 23–33) as a guided sequence. Press **Run to next decision**; the page runs the fits in order and stops whenever a fit has to be judged.
+
+1. **Data**: curves per seed level (none: M(0) = 0; of two seed concentrations the lower is low, the higher high; or labels hs / Ls in the names; Seed column in the conditions) and with / without inhibitor.
+2. **Step 23**: global fit of all curves without inhibitor (k₊, kₙ, k₂; orders as set). You judge the fit.
+3. **Qualitative step**: inhibition at high, low and no seed and "inhibitor ≪ monomer", from the half-times at the highest inhibitor concentration against the replicate scatter (any answer can be changed); the page asks whether the inhibitor binds monomer when the flowchart needs it. Warnings for plateaus, inhibitor loss, seeds and depletion (Steps 13, 14, 21).
+4. **Models 1 → 2 → 3** of the branch, aggregation constants fixed, K_I fitted, all data together. Each fit shows three pieces of evidence: overall error and error of each seed level relative to the Step-23 fit, and ΔAIC against the simpler model (effective number of points from the residual correlation length), with a suggestion; **you decide** (Good fit / Not good).
+5. **Step 33**: a K_I above the highest inhibitor concentration → the model without that process is fitted and both are shown; you choose.
+6. **Conclusion** (mechanism, K_I, upper bounds, path), *Show in the manual fitting*, *Replica fit of this model*, *Download report*.
+
+The flowchart above the cards shows the path taken. The manual fitting (conditions, curves, parameters) is folded below the workflow.
+
+**Differences from AmyloFit**
+
+- Same formula (`all_inhib_all_sat_base_function`), evaluated without the round-off in exp(κt) + exp(−κt) − 2. AmyloFit's version loses all digits when κt is very small but the curve is not (for example with strong secondary-nucleation inhibition) and can then return 0 instead of the correct value.
+- Models without any secondary process (*Elongation + Primary Nuc only*): AmyloFit's general formula divides 0 by 0 there and returns NaN; the exact nucleation–elongation solution (AmyloFit's legacy model) is used, with the same inhibition terms.
+- *Multi-step secondary nucleation* is offered without inhibition only: AmyloFit's inhibition variants of this model set K_S = 10³⁰ and are therefore identical to *Elongation + Primary + Secondary Nuc*. Its constant is shown as K_S, a concentration; AmyloFit labels it KM (units conc^n₂) but passes the value unchanged as K_S, so the numbers agree.
+- Not included: AmyloFit's legacy and saturating-elongation models, the stochastic model and custom equations; koff (unused in AmyloFit's analytic functions) is not shown.
+
+---
+
 ## What the right side shows
 
 **Top: curves**

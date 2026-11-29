@@ -1,5 +1,22 @@
 # Changes
 
+## 2026-11-29 — inhibitor workflow
+
+- AmyloFit mode: guided inhibitor analysis following the protocol flowchart (Fig. 10, Table 2, Steps 23–33): Step 23 fit of all no-inhibitor data, qualitative answers from the curves (editable), Models 1–3 of the branch, Step 33 check, conclusion and report. The user judges every fit; evidence and suggestion are shown (error vs Step 23 fit overall and per seed level, ΔAIC with effective N).
+- Interactive flowchart with the path taken; manual fitting folded below.
+- Seed level per entry (auto from M(0) or hs / Ls labels, editable in the conditions table).
+- Data (i): rules for seeds and inhibitors, template with seeds and inhibitors (.csv), AI instructions updated.
+
+## 2026-11-29 — AmyloFit models: seeds and inhibitors
+
+- Mechanism list: AmyloFit's analytic models (elongation, primary, secondary, multi-step secondary nucleation, fragmentation) with *Only unseeded data*, *Inhibition model* and *monomer inhibition*.
+- Parameter types Global fit, Global const, Const, Fit and Group fit; conditions table per entry (curves with the same name); name codes and AmyloFit key:value names; AmyloFit *Download data* files read directly.
+- Standard fit = AmyloFit least squares; replica fit with a primary nucleation effect per replicate. Download fits and normalised data.
+- Checked against AmyloFit's Python code: identical model values (to 2×10⁻¹⁵ against 50-digit arithmetic) and identical fitted constants on the inhibitor test data (e.g. K_I,E = 6.76 µM, K_I,S = 0.048 µM, SSE 64.091).
+- Paper models unchanged (identical fits); headers without a concentration no longer stop loading.
+- Curve list (left): within each m₀, curves are listed by condition (column name) with seeds and inhibitor read from the name, replicates inside; m₀ is taken from AmyloFit names (m0:3e-6).
+- Read check moved behind the (i) of the curve list, with a short status next to it; seeded curves (start M(0)/(M(0) + m₀)) and AmyloFit names are no longer flagged.
+
 ## 2026-11-28 — data import help
 
 - Data (i): short layout rules, CSV and Excel templates, and a button that copies instructions for an AI assistant to convert other layouts.

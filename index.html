@@ -49,6 +49,73 @@ h3.sub { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; colo
 .mopt .infobtn { margin-left: auto; }
 details.adv { margin: 4px 0 2px; font-size: 13px; } details.adv summary { cursor: pointer; color: var(--ink-3); }
 details.adv .check { margin-top: 6px; }
+
+/* AmyloFit models (2026-11-29) */
+body:not(.af-on) #afMain { display: none; }
+body.af-on main > :not(#afMain) { display: none !important; }
+body.af-on #dataCheck, body.af-on #curveBox, body.af-on .methods, body.af-on #fitMulti, body.af-on #dsAddAll { display: none !important; }
+#afCtl { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 4px; padding: 8px; border: 1px solid var(--rule); border-radius: 8px; }
+#afCtl[hidden] { display: none; }
+#afCtl .row2 { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+#afCtl input[type=number] { width: 5em; }
+#afMain h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#afMain h3 .acts { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+#afMain h3 .acts button { width: auto; padding: 3px 9px; font-size: 12px; }
+#afMain .afsec { margin-bottom: 16px; }
+#afMain .afbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0 8px; font-size: 12.5px; }
+#afMain .afbar input[type=text] { width: 14em; } #afMain .afbar button { width: auto; padding: 3px 9px; font-size: 12px; } #afMain .afbar select { width: auto; }
+#afMain details.afcodes { margin: 4px 0 8px; font-size: 12.5px; } #afMain details.afcodes summary { cursor: pointer; color: var(--ink-3); }
+#afRules { width: 100%; min-height: 90px; font-family: var(--font-num); font-size: 12px; }
+table.aftab td, table.aftab th { padding: 3px 6px; }
+#afMain table.aftab thead th, #afMain table.aftab thead th .u { text-transform: none; letter-spacing: 0; font-size: 11.5px; }
+table.aftab input.afnum { width: 7.5em; text-align: right; font-family: var(--font-num); font-size: 12px; padding: 2px 4px; }
+table.aftab input.afgrp { width: 4em; font-size: 12px; padding: 2px 4px; }
+table.aftab input.bad { border-color: var(--bad); background: #fdecea; }
+table.aftab select { width: auto; font-size: 12px; padding: 2px 4px; }
+table.aftab tr.off td.afname { color: var(--ink-3); text-decoration: line-through; }
+table.aftab td.afname { text-align: left; white-space: nowrap; }
+table.aftab td.afreps label { display: inline-flex; gap: 2px; align-items: center; margin-right: 6px; font-size: 11.5px; color: var(--ink-3); }
+table.aftab .afsw { display: inline-flex; align-items: center; gap: 4px; } table.aftab .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+table.aftab .afkey { font: 11px var(--font-num); color: var(--ink-3); }
+table.aftab tr.afstat td { color: var(--ink-2); font-size: 12px; }
+#afCond { max-height: 420px; overflow: auto; }
+.afh4 { margin: 12px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+#afPlot { display: flex; justify-content: center; }
+#afManual { margin-top: 10px; border-top: 1px solid var(--rule); padding-top: 8px; } #afManual > summary { cursor: pointer; font-weight: 600; color: var(--ink-2); margin-bottom: 10px; }
+#wfBox h3 .acts button.primary { font-size: 13px; padding: 5px 14px; }
+#wfChart svg.wfsvg { width: 100%; max-width: 1080px; height: auto; display: block; margin: 4px 0 8px; }
+.wfsvg .wfn rect { fill: var(--surface); stroke: var(--rule); stroke-width: 1.2; } .wfsvg .wfn text { font: 11.5px var(--font-ui); fill: var(--ink-3); text-anchor: middle; }
+.wfsvg .wfn.on rect { fill: var(--accent-wash); stroke: var(--accent); } .wfsvg .wfn.on text { fill: var(--ink); }
+.wfsvg .wfn.good rect { fill: #e3f3e8; stroke: var(--good); stroke-width: 2; } .wfsvg .wfn.good text { fill: var(--good); font-weight: 600; }
+.wfsvg .wfn.bad rect { fill: #fbeaea; stroke: var(--bad); } .wfsvg .wfn.bad text { fill: var(--bad); }
+.wfsvg .wfn.cur rect { stroke: var(--warn); stroke-width: 3; } .wfsvg .wfn.cur text { fill: var(--ink); font-weight: 600; }
+.wfsvg .wfe { stroke: var(--rule); stroke-width: 1.4; fill: none; } .wfsvg .wfe.y { stroke: #3bb3b8; stroke-width: 2.4; } .wfsvg .wfe.n { stroke: #b3261e; stroke-width: 2.4; }
+.wfsvg .wfel { font: 10px var(--font-ui); fill: var(--ink-3); } .wfsvg .wfrow { font: 600 11px var(--font-ui); fill: var(--ink-3); }
+.wfcard { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; margin: 8px 0; } .wfcard h4 { margin: 0 0 4px; font-size: 13px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.wfcard.cur { border: 2px solid var(--warn); box-shadow: 0 0 0 3px rgba(154, 91, 0, .12); } .wfcard.end { border: 2px solid var(--accent); }
+.wfcard p { margin: 4px 0; font-size: 12.5px; } .wfcard .hint { font-size: 12px; }
+.wfdec { font-size: 11px; padding: 1px 7px; border-radius: 10px; } .wfdec.good { background: #e3f3e8; color: var(--good); } .wfdec.bad { background: #fbeaea; color: var(--bad); }
+.wflink { width: auto; margin-left: auto; padding: 1px 8px; font-size: 11.5px; }
+.wfopt { border-left: 3px solid transparent; padding: 3px 8px; margin: 4px 0; } .wfopt.sel { border-left-color: var(--accent); background: var(--sunken); }
+.wfvals { font-size: 12.5px; margin: 2px 0; font-family: var(--font-num); } .wfvals .u { font-family: var(--font-ui); }
+table.wfev, table.wfq { border-collapse: collapse; font-size: 12px; margin: 3px 0; } table.wfev td, table.wfq td { padding: 2px 8px 2px 0; vertical-align: top; } table.wfq select { width: auto; font-size: 12px; padding: 1px 4px; }
+table.wfq tr.wfask td { padding-top: 6px; color: var(--ink); font-weight: 600; } table.wfq tr.wfask label { font-weight: 400; margin-right: 8px; }
+.wfsug { font-weight: 600; } .wfsug.ok { color: var(--good); } .wfsug.bad { color: var(--bad); }
+.wfwarn { color: var(--warn); font-size: 12px; } ul.wfwarnl { margin: 4px 0; padding-left: 18px; font-size: 12px; color: var(--warn); }
+.wfplots { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; } .wfplots svg text.axt { font-size: 11px; }
+.wflegend { width: 100%; font-size: 11.5px; color: var(--ink-3); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; } .wflegend i { display: inline-block; width: 12px; height: 3px; margin-right: 4px; vertical-align: middle; }
+.wfbtns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; font-size: 12.5px; } .wfbtns button { width: auto; padding: 4px 12px; }
+.wfbtns button.wfgood.on { background: var(--good); color: #fff; border-color: var(--good); } .wfbtns button.wfbad.on { background: var(--bad); color: #fff; border-color: var(--bad); }
+.wfthalf { margin-top: 6px; }
+table.aftab select.afseed { font-size: 11.5px; }
+
+.dcbadge { width: auto; margin-left: 6px; padding: 1px 7px; font-size: 11.5px; border-radius: 10px; color: var(--good); background: transparent; border: 1px solid var(--rule); cursor: pointer; }
+.dcbadge.warn { color: var(--warn); border-color: var(--warn); } .dcbadge:empty { display: none; }
+#tipCurves .dcheck { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--rule); }
+.curvelist .csub { margin: 2px 0 6px 22px; padding-left: 6px; border-left: 2px solid var(--rule); }
+.curvelist .csubh { margin: 0; font-weight: 600; } .curvelist .ccond { font-size: 11.5px; color: var(--ink-3); margin: 0 0 2px 24px; }
+.curvelist .creps { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-left: 24px; font-size: 12px; } .curvelist .creps label { display: inline-flex; gap: 3px; align-items: center; }
+#afPlot svg text.legt { font-size: 10.5px; fill: var(--ink-2); }
 </style>
 </head>
 <body>
@@ -168,8 +235,8 @@ main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .caption { font-size: 12.5px; color: var(--ink-2); margin: 0; max-width: 95ch; }
 .caption strong { color: var(--ink); font-weight: 600; }
 
-.grid2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; }
-@media (max-width: 1180px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.grid2 { display: grid; grid-template-columns: minmax(540px, 1fr) minmax(0, 1.2fr); gap: 18px; }   /* 540 px: the parameter table after a fit */
+@media (max-width: 1300px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
 .card { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .card h3 { margin: 0; font: 600 14px var(--font-ui); display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
 .card h3 .acts { display: flex; gap: 6px; }
@@ -254,6 +321,9 @@ table.params input.startin.set { border-color: var(--accent); background: var(--
 .verdictrow:has(#verdictOpen:not([hidden])) #verdict .verdict > span:not(.pill) { display: inline; }
 #tipMainCap .caption { margin: 0; }
 .small-plots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+/* half-time scaling and half-time variability side by side (2026-11-29) */
+.htpair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 900px) { .htpair { grid-template-columns: minmax(0, 1fr); } }
 .empty { color: var(--ink-3); font-size: 13px; padding: 26px 0; text-align: center; }
 details.fmt summary { cursor: pointer; font-size: 12.5px; color: var(--accent); }
 details.fmt p { font-size: 12px; color: var(--ink-2); margin: 6px 0 0; }
@@ -325,15 +395,17 @@ table.params td.mzero { font-size: 12px; color: var(--ink-2); text-align: right;
               <li>Column 1: time. An empty cell is a missing point; curves may have different lengths.</li>
               <li>Units are not read from the file: choose them under <i>Settings → Data format</i>.</li>
               <li>Several datasets: one Excel sheet or one file per dataset (its name becomes the dataset name).</li>
+              <li><b>Seeds and inhibitors</b> (AmyloFit models, inhibitor workflow): name each column by its condition instead of a plain number, <code>label_m0:3e-6_M0:1e-6_cd:5e-7</code>: monomer m0, seed mass M0, inhibitor cd, in mol/L (AmyloFit naming; optional <code>L0:</code> seed length). Write <code>M0:0</code> for unseeded and <code>cd:0</code> for no inhibitor; replicates get exactly the same name.</li>
+              <li>Seed level for the workflow: none (M0 = 0); of two seed concentrations the lower is <i>low</i>, the higher <i>high</i>. With only one seed concentration put <code>hs</code> or <code>Ls</code> in the label (or choose in the Seed column).</li>
+              <li>Own codes (e.g. <code>hs-i1-m1</code>) also work: translate them once with <i>Name codes</i> (<code>hs = M0 1</code>, <code>i1 = cd 2</code> …). Keep the curves without inhibitor (all monomer concentrations and seed levels): the workflow fits them first (Step 23). Files saved with AmyloFit's <i>Download data</i> (X/Y column pairs) are read as they are.</li>
               <li>CSV, TSV, TXT or Excel (.xlsx needs an internet connection).</li>
             </ul>
-            <div class="fmtbtns"><button type="button" id="tplCsv">Template (.csv)</button><button type="button" id="tplXlsx">Template (.xlsx, 2 datasets)</button><button type="button" id="aiCopy">Copy instructions for an AI assistant</button></div>
+            <div class="fmtbtns"><button type="button" id="tplCsv">Template (.csv)</button><button type="button" id="tplXlsx">Template (.xlsx, 2 datasets)</button><button type="button" id="tplInh">Template with seeds and inhibitors (.csv)</button><button type="button" id="aiCopy">Copy instructions for an AI assistant</button></div>
             <p>Data in another layout? Paste the copied instructions into an AI assistant together with your file; it returns a file in this layout. After loading, check the <i>Read check</i> below the data summary.</p>
           </div>
         </details>
         <p class="datainfo" id="dataInfo"></p>
-        <div class="dcheck" id="dataCheck" hidden></div>
-        <div id="curveBox" hidden><div class="curvehead"><b>Curves</b> <span class="dim" id="curveCount"></span><button type="button" class="infobtn" data-tip="tipCurves" aria-label="More information" aria-expanded="false">i</button><button type="button" id="curveAll" style="margin-left:auto">Use all</button></div><div class="tipbox" id="tipCurves" hidden>Curves are grouped by the monomer concentration in the header row (m₀, used as a constant). Untick a concentration, or open it and untick single replicates, to leave them out of the fit. A change clears the current fit; earlier fits stay in the fit history.</div><div id="curveList" class="curvelist"></div></div>
+        <div id="curveBox" hidden><div class="curvehead"><b>Curves</b> <span class="dim" id="curveCount"></span><button type="button" class="dcbadge" id="dcBadge" title="Read check: what was read and anything that looks wrong (details under i)"></button><button type="button" class="infobtn" data-tip="tipCurves" aria-label="More information" aria-expanded="false">i</button><button type="button" id="curveAll" style="margin-left:auto">Use all</button></div><div class="tipbox" id="tipCurves" hidden>Curves are grouped by the monomer concentration in the header row (m₀, used as a constant; from <code>m0:</code> in AmyloFit names). If curves at one m₀ have different column names, each name is one condition (seeds, inhibitor shown below it) and its replicates are listed inside. Untick a concentration, a condition or single replicates to leave them out of the fit. A change clears the current fit; earlier fits stay in the fit history.<div class="dcheck" id="dataCheck" hidden></div></div><div id="curveList" class="curvelist"></div></div>
         <p class="err" id="dataErr" hidden></p>
         <div class="dsbox" id="dsBox" hidden>
           <div class="dshead"><b>Datasets</b> <span id="dsCount"></span> <button type="button" class="infobtn" data-tip="tipDs" aria-label="More information" aria-expanded="false">i</button></div>
@@ -359,20 +431,54 @@ table.params td.mzero { font-size: 12px; color: var(--ink-2); text-align: right;
         </div>
         <div class="row">
           <label class="field grow">Normalisation
-            <select id="norm"><option value="each" selected>Each curve, baseline → plateau</option><option value="none">Already normalised</option></select></label>
+            <select id="norm"><option value="auto" selected>Each curve, baseline → plateau, cut after plateau</option><option value="each">Each curve, baseline → last points</option><option value="none">Already normalised</option></select></label>
           <label class="field" style="width:76px">Avg. pts
             <input id="normPts" type="number" min="1" max="50" value="3"></label>
         </div>
 
         <h3 class="sub">Model</h3>
         <label class="field" id="modelL"><span class="lbl">Mechanism <button type="button" class="infobtn" data-tip="tipModel" aria-label="Equations of this model" aria-expanded="false">i</button></span>
-          <select id="model">
+          <select id="mech">
+            <optgroup label="Paper models (unseeded; rate equations integrated numerically)">
+              <option value="ne">Nucleation–elongation</option>
+              <option value="sec" selected>Secondary nucleation</option>
+              <option value="sat">Saturating secondary nucleation</option>
+              <option value="frag">Fragmentation</option>
+            </optgroup>
+            <optgroup label="AmyloFit models (analytic; seeds and inhibitors)">
+              <option value="af:elon">Elongation + Primary Nuc only</option>
+              <option value="af:elon_sec">Elongation + Primary + Secondary Nuc</option>
+              <option value="af:elon_secsat">Elongation + Primary + Multi-step Secondary Nuc</option>
+              <option value="af:elon_frag">Elongation + Primary + Fragmentation</option>
+              <option value="af:elon_frag_sec">Elongation + Primary + Fragmentation + Secondary Nuc</option>
+            </optgroup>
+          </select>
+          <select id="model" hidden aria-hidden="true" tabindex="-1">
             <option value="ne">Nucleation–elongation</option>
             <option value="sec" selected>Secondary nucleation</option>
             <option value="sat">Saturating secondary nucleation</option>
             <option value="frag">Fragmentation</option>
           </select></label>
         <div class="tipbox modeltip" id="tipModel" hidden></div>
+        <div id="afCtl" hidden>
+          <label class="check"><input type="checkbox" id="afNoseed"><span>Only unseeded data<small>k₊ is combined with kₙ, k₂, k₋ (k₊kₙ, k₊k₂, k₊k₋), as in AmyloFit</small></span></label>
+          <label class="field">Inhibition model
+            <select id="afInhib">
+              <option value="none" selected>no inhibition</option>
+              <option value="inhib_mon">monomer only</option>
+              <option value="inhib_elon">elongation</option>
+              <option value="inhib_sec">secondary nucleation</option>
+              <option value="inhib_prim">primary nucleation</option>
+              <option value="inhib_elon_sec">elongation + secondary nucleation</option>
+              <option value="inhib_elon_prim">elongation + primary nucleation</option>
+              <option value="inhib_sec_prim">secondary + primary nucleation</option>
+              <option value="inhib_elon_sec_prim">elongation + secondary + primary nucleation</option>
+            </select></label>
+          <label class="check" id="afMonL" hidden><input type="checkbox" id="afMon"><span>monomer inhibition<small>the inhibitor also binds monomer (K<sub>I,M</sub>)</small></span></label>
+          <p class="hint" id="afInhibNote" hidden>Multi-step secondary nucleation is offered without inhibition: in AmyloFit its inhibition variants are identical to Elongation + Primary + Secondary Nuc (saturation switched off). For inhibition, choose Elongation + Primary + Secondary Nuc.</p>
+          <label class="check"><input type="checkbox" id="afRep" checked><span>Replica fit<small>each replicate has its own primary nucleation constant (kₙ·e<sup>u</sup>); off: standard fit only</small></span></label>
+          <div class="row2"><label class="field">Basin hops<input type="number" id="afHops" min="0" max="200" step="1" value="10"></label><small class="hint" style="flex:1">random restarts of the standard fit (AmyloFit: basin hopping); more = slower, safer</small></div>
+        </div>
         <div id="ordersLeft" hidden><!-- reaction orders: set in the parameter table on the right (2026-11-27); inputs kept for the code paths -->
         <div class="row">
           <label class="field grow"><span>n<sub>c</sub> (primary order)</span>
@@ -434,6 +540,37 @@ table.params td.mzero { font-size: 12px; color: var(--ink-2); text-align: right;
     </aside>
 
     <main>
+      <section class="panel card" id="afMain" aria-label="AmyloFit models">
+        <div class="afsec" id="wfBox">
+          <h3>Inhibitor workflow <span class="hint">protocol Fig. 10 · Steps 23–33</span><span class="acts"><button type="button" class="primary" id="wfRun">Run to next decision</button><button type="button" id="wfRestart">Restart</button></span></h3>
+          <p class="hint">The page runs the fits of the flowchart in order and shows the evidence for each; you judge every fit (<i>Good fit</i> / <i>Not good</i>) and the page continues to the next decision. Answers of the qualitative step can be changed at any time; later steps are then redone.</p>
+          <div id="wfChart"></div>
+          <div id="wfCards"></div>
+        </div>
+        <details id="afManual"><summary>Manual fitting: conditions, curves and parameters</summary>
+        <div class="afsec">
+          <h3>Conditions <span class="hint" id="afData"></span><span class="acts"><button type="button" id="afFillBtn" title="Read m0, M(0), c_d … from the column names and the name codes (overwrites the table)">Get values from names</button></span></h3>
+          <p class="hint">One row per entry: curves with the same column name are replicates. Names in AmyloFit's form <code>name_m0:3e-6_M0:1e-6_cd:5e-7</code> (molar) are read automatically; for other codes (e.g. <code>hs-i1-m1</code>) write name codes below. Values can be edited in the table. Fit: use in the fit (single replicates can be left out); Plot: show in the plot.</p>
+          <details class="afcodes"><summary>Name codes</summary>
+            <p class="hint">One per line: <code>code = parameter value</code>, value in the units of the page. A code matches a part of the name between - _ or spaces. Example: <code>hs = M0 1</code> · <code>Ls = M0 0.03</code> · <code>i1 = cd 2</code> · <code>m1 = m0 3</code>. Then press <i>Get values from names</i>.</p>
+            <textarea id="afRules" spellcheck="false" aria-label="Name codes"></textarea>
+          </details>
+          <div id="afCond"></div>
+        </div>
+        <div class="afsec">
+          <h3>Curves <span class="acts"></span></h3>
+          <div class="afbar"><label>Show entries containing <input type="text" id="afFilter" placeholder="e.g. hs  or  i05"></label><button type="button" id="afShowAll">Show all</button><button type="button" id="afHideAll">Hide all</button>
+            <label>Fitted curves <select id="afShowFit"><option value="std">standard fit</option><option value="rep">replica fit (thick: u = 0; thin: each replicate)</option><option value="none">none</option></select></label></div>
+          <div class="plotbox" id="afPlot"></div>
+        </div>
+        <div class="afsec">
+          <h3>Parameters <span class="acts"><button type="button" id="afUse" title="Copy the standard-fit values into Start / value">Use results as start</button><button type="button" id="afCopy">Copy</button><button type="button" id="afDlFit">Download fits</button><button type="button" id="afDlData">Download data</button></span></h3>
+          <div class="tablewrap" id="afPar"></div>
+          <div id="afRes"></div>
+          <div id="afEff"></div>
+        </div>
+        </details>
+      </section>
       <section class="panel plotcard" aria-label="Aggregation curves">
         <div class="toolbar">
         </div>
@@ -465,6 +602,18 @@ table.params td.mzero { font-size: 12px; color: var(--ink-2); text-align: right;
         </div>
       </section>
 
+      <div class="htpair">
+      <section class="panel card" aria-label="Half-time scaling">
+        <h3>Half-time scaling <span class="hint" id="gammaTxt"></span></h3>
+        <div class="plotbox" id="htPlot"></div>
+      </section>
+      <section class="panel card" aria-label="Lag-time variability">
+        <h3>Lag-time variability <span class="hint" id="varTxt"></span></h3>
+        <div class="plotbox" id="varPlot"></div>
+        <p class="hint" id="varCap"></p>
+      </section>
+      </div>
+
       <div class="grid2">
         <section class="panel card" aria-label="Fitted parameters">
           <h3>Fitted parameters <span class="acts"><button type="button" id="useAsStart" title="Copy the fitted values into the Start column">Use results as start</button><button type="button" id="clearStart">Automatic start</button><button type="button" id="copyParams">Copy table</button></span></h3>
@@ -474,10 +623,6 @@ table.params td.mzero { font-size: 12px; color: var(--ink-2); text-align: right;
           <p class="starthint" id="startHint">Start: starting values for the fit. Leave a box empty to let the fitter choose (it tries several starting points). Reaction orders start from the values in the Model panel.</p>
         </section>
         <div class="small-plots">
-          <section class="panel card" aria-label="Half-time scaling">
-            <h3>Half-time scaling <span class="hint" id="gammaTxt"></span></h3>
-            <div class="plotbox" id="htPlot"></div>
-          </section>
           <section class="panel card" aria-label="Replicate effects">
             <h3><span>Replicate effects</span><span class="acts"><select id="effSel" aria-label="Effect to show" style="width:auto;padding:3px 6px;font-size:12px"></select><button type="button" id="copyEff">Copy</button><button type="button" id="copyReg">Copy registered data</button></span></h3>
             <div class="plotbox" id="effPlot"><p class="empty">Available after a replica fit (stochastic primary nucleation switched on).</p></div>
@@ -500,7 +645,7 @@ table.params td.mzero { font-size: 12px; color: var(--ink-2); text-align: right;
           </div>
           <div class="figstep">
             <h4>2 · Figure rows <button type="button" class="infobtn" data-tip="tipFig2" aria-label="More information" aria-expanded="false">i</button></h4>
-            <div class="tipbox" id="tipFig2" hidden>Rename a row by typing; ↑ ↓ change the order; ✕ removes it. <i>Load results files</i> takes .json files saved with <i>Download results</i> or <i>Download all results</i>. <i>Save as PDF</i> opens the figure alone and the print dialog — choose “Save as PDF”.</div>
+            <div class="tipbox" id="tipFig2" hidden>One figure for the whole page visit: rows added in any session or project stay here when you open or create another session or project (the source column shows project / session › dataset). The figure starts empty when the page is opened; to keep it for later, use <i>Download all results</i> and load that file again. Rename a row by typing (or click its name in the figure); ↑ ↓ change the order; ✕ removes it. <i>Load results files</i> takes .json files saved with <i>Download results</i> or <i>Download all results</i>. <i>Save as PDF</i> opens the figure alone and the print dialog — choose “Save as PDF”.</div>
             <div id="figRows"></div>
             <div class="btns">
               <span class="filebtn2"><button type="button" tabindex="-1">Load results files…</button><input id="figLoad" type="file" accept=".json" multiple aria-label="Load results files"></span>
@@ -570,6 +715,122 @@ var ENGINE = (function () {
     sat:  { name: 'Saturating secondary nucleation', params: ['logkn', 'logk2', 'logKM', 'nc', 'n2'] },
     frag: { name: 'Fragmentation', params: ['logkn', 'logkm', 'nc'] }
   };
+
+  // ---------- AmyloFit models (added 2026-11-29) ----------
+  // Analytic integrated rate laws of AmyloFit (G. Meisl, fcts_for_Fitter.py: all_inhib_all_sat_base_function and
+  // its wrappers elon*, *_noseed, *_inhib_*, *_mon), for seeded data and inhibitors. Used only by the model 'af';
+  // the four paper models above are not affected. Differences from AmyloFit (see README):
+  //  * same formula, written without the cancellation in exp(kt) + exp(-kt) - 2 (identical up to round-off);
+  //  * models without any secondary process (elon*): AmyloFit's general formula gives 0/0 there (NaN); the exact
+  //    nucleation-elongation solution (AmyloFit's legacy 'nosec') is used, with the same effective constants;
+  //  * multi-step secondary nucleation is offered without inhibition only (AmyloFit's elon_secsat_*inhib_* set
+  //    K_S = 1e30, i.e. they equal elon_sec_*inhib_*); its constant is K_S, a concentration (AmyloFit label KM).
+  var AFM = (function () {
+    var BASES = ['elon', 'elon_sec', 'elon_secsat', 'elon_frag', 'elon_frag_sec'];
+    var INHIB = { inhib_mon: ['KIM'], inhib_elon: ['KIE'], inhib_sec: ['KIS'], inhib_prim: ['KIP'], inhib_elon_sec: ['KIE', 'KIS'],
+      inhib_elon_prim: ['KIE', 'KIP'], inhib_sec_prim: ['KIS', 'KIP'], inhib_elon_sec_prim: ['KIE', 'KIS', 'KIP'] };
+    function parse(name) {
+      var m = /^(elon(?:_frag)?(?:_secsat|_sec)?)(_noseed)?(?:_(inhib_[a-z_]+?))?(_mon)?$/.exec(name || '');
+      if (!m || BASES.indexOf(m[1]) < 0 || (m[3] && !INHIB[m[3]]) || (m[4] && (!m[3] || m[3] === 'inhib_mon'))) return null;
+      var d = { base: m[1], noseed: !!m[2], inhib: m[3] || null, mon: !!m[4] };
+      d.sec = d.base.indexOf('sec') >= 0; d.frag = d.base.indexOf('frag') >= 0; d.sat = d.base === 'elon_secsat';
+      if (d.inhib && /sec/.test(d.inhib) && !d.sec) return null;
+      if (d.sat && d.inhib) return null;          // not offered (see above)
+      return d;
+    }
+    function name(base, noseed, inhib, mon) {
+      return base + (noseed ? '_noseed' : '') + (inhib && inhib !== 'none' ? '_' + inhib + (mon && inhib !== 'inhib_mon' ? '_mon' : '') : '');
+    }
+    // parameters of a model, in AmyloFit's order (KS = AmyloFit's KM)
+    function params(nm) {
+      var d = parse(nm); if (!d) return null;
+      var p = d.noseed ? ['mo', 'kptimeskn', 'nc'] : ['mo', 'L0', 'M0', 'kn', 'nc'];
+      if (d.sec) p = p.concat(d.noseed ? ['kptimesk2', 'n2'] : ['k2', 'n2']);
+      if (!d.noseed) p.push('kp');
+      if (d.frag) p.push(d.noseed ? 'kptimeskm' : 'km');
+      if (d.sat) p.push('KS');
+      if (d.inhib) p = p.concat(INHIB[d.inhib]);
+      if (d.mon) p.push('KIM');
+      if (d.inhib) p.push('cd');
+      return p;
+    }
+    function sinhc(x) { return Math.abs(x) < 1e-4 ? 1 + x * x / 6 : Math.sinh(x) / x; }
+    // all_inhib_all_sat_base_function; a: {mo, L0, M0, kn, nc, k2, n2, kp, km, KE, KP, KS, cd, KIE, KIP, KIS, KIM}
+    function base(t, a, out) {
+      var n = t.length; out = out || new Float64Array(n);
+      var mo = a.mo, M0 = a.M0, P0 = M0 / a.L0, mtot = mo + M0, delta0 = M0 / mo, cd = a.cd, nc = a.nc, n2 = a.n2;
+      var fm = 1 + cd / a.KIM;
+      var kp = a.kp / fm, kn = a.kn / Math.pow(fm, nc), k2 = a.k2 / Math.pow(fm, n2), km = a.km;
+      var KE = a.KE * fm, KP = a.KP * fm, KS = a.KS * fm;
+      var iE = cd / a.KIE, iP = cd / a.KIP, iS = cd / a.KIS;
+      var DEt = 1 + mtot / KE + iE, DE0 = 1 + mo / KE + iE;
+      var dSt = 1 + Math.pow(mtot / KS, n2) + iS, dS0 = 1 + Math.pow(mo / KS, n2) + iS;
+      var secT = k2 * Math.pow(mtot, n2) / dSt, sec0 = k2 * Math.pow(mo, n2) / dS0;
+      var prim0 = kn * Math.pow(mo, nc) / (1 + Math.pow(mo / KP, nc) + iP);
+      var i;
+      if (!(km > 0) && !(k2 > 0)) {
+        // no secondary process: exact nucleation-elongation solution (AmyloFit legacy nosec), effective constants
+        var kpe = kp / DE0, lam = Math.sqrt(2 * kpe * prim0), gam = Math.sqrt(nc * kpe / prim0) * P0;
+        var mu = Math.sqrt(1 + gam * gam), nu = Math.log(gam + mu), sc = Math.sqrt(nc / 2) * lam * mu;
+        for (i = 0; i < n; i++) out[i] = 1 - mo / mtot * Math.pow(Math.cosh(sc * t[i] + nu) / mu, -2 / nc);
+        return out;
+      }
+      var kap = Math.sqrt(2 * kp * mtot * (km + secT) / DEt);
+      var ratio = secT / (km + secT);
+      var n2p = ratio * (n2 * (1 + iS) / dSt) - (2 * mtot / KE) / DEt;
+      var c = 3 / (2 * n2p + 1);
+      var q1 = 2 * kp * P0 / DE0;                                     // p0 kappa0
+      var q2 = kp * prim0 / DE0;                                      // kappa0^2 epsilon0
+      var q3 = 2 * kp * mo * (km + sec0) / DE0 * delta0;             // kappa0^2 delta0
+      var A = q1 / c, B = q2 / c + q3 / (2 * c) + q1 * q1 / (2 * c * c) * (1 + (c * mo / KE) / DE0);
+      for (i = 0; i < n; i++) {
+        var a1 = kap * t[i], w = t[i];
+        if (a1 >= 100) { a1 = 100; w = 100 / kap; }                  // AmyloFit's overflow cap
+        var s1 = w * sinhc(a1), s2h = 0.5 * w * sinhc(0.5 * a1);      // sinh(a)/kappa, sinh(a/2)/kappa
+        var mt = mo * Math.pow(1 + A * s1 + B * 4 * s2h * s2h, -c);
+        out[i] = (mtot - mt) / mtot;
+      }
+      return out;
+    }
+    // p: values of the model's parameters by name (concentrations in M)
+    function evalModel(nm, p, t, out) {
+      var d = parse(nm); if (!d) throw new Error('Unknown model ' + nm);
+      var a = { mo: p.mo, nc: p.nc, n2: d.sec ? p.n2 : 0, KE: 1e30, KP: 1e30, KS: d.sat ? p.KS : 1e30, cd: d.inhib ? p.cd : 0, KIE: 1e30, KIP: 1e30, KIS: 1e30, KIM: 1e30 };
+      if (d.noseed) { a.L0 = 1000; a.M0 = 0; a.kp = 1; a.kn = p.kptimeskn; a.k2 = d.sec ? p.kptimesk2 : 0; a.km = d.frag ? p.kptimeskm : 0; }
+      else { a.L0 = p.L0; a.M0 = p.M0; a.kp = p.kp; a.kn = p.kn; a.k2 = d.sec ? p.k2 : 0; a.km = d.frag ? p.km : 0; }
+      if (d.inhib) INHIB[d.inhib].forEach(function (k) { a[k] = p[k]; });
+      if (d.mon) a.KIM = p.KIM;
+      return base(t, a, out);
+    }
+    return { BASES: BASES, INHIB: INHIB, parse: parse, name: name, params: params, base: base, evalModel: evalModel };
+  })();
+
+  // Fit specification of the model 'af' (built by the page): {name, params, ptype: {param: 'const' | 'globalconst' |
+  // 'globalfit' | 'fit' | 'groupfit'}, gval: {param: value}, free: [theta keys], th0: {key: start}, re: name of the
+  // primary nucleation constant that carries the replicate effect, hops}. Theta keys: 'kn' (global fit), 'kn@3'
+  // (fit, entry 3), 'kn#2' (group fit, group 2). Fitted on log10 scale, except the reaction orders.
+  // Curves of an 'af' fit carry ei (entry index), gkey (entry key), cond ({param: value} of 'const' parameters), grp.
+  var AF = null, AF_LIN = { nc: 1, n2: 1 };
+  function setAF(spec) { AF = spec || null; return AF; }
+  function afBase(key) { return String(key).split(/[@#]/)[0]; }
+  function afVal(key, v) { return AF_LIN[afBase(key)] ? v : Math.pow(10, v); }
+  function afParams(th, curve) {
+    var p = {};
+    AF.params.forEach(function (q) {
+      var ty = AF.ptype[q];
+      if (ty === 'const') p[q] = curve.cond[q];
+      else if (ty === 'globalconst') p[q] = AF.gval[q];
+      else if (ty === 'globalfit') p[q] = afVal(q, th[q]);
+      else if (ty === 'fit') p[q] = afVal(q, th[q + '@' + curve.ei]);
+      else p[q] = afVal(q, th[q + '#' + curve.grp[q]]);
+    });
+    return p;
+  }
+  function afCurve(th, curve, u, times) {
+    var p = afParams(th, curve);
+    if (u && u.kn) p[AF.re] *= Math.exp(u.kn);
+    return AFM.evalModel(AF.name, p, times);
+  }
 
   // ---------- ODE solve (Dormand–Prince 5(4), Hermite dense output) ----------
   function solve(model, r, times) {
@@ -654,6 +915,7 @@ var ENGINE = (function () {
     return r;
   }
   function curveModel(model, th, curve, u, times) {
+    if (model === 'af') return afCurve(th, curve, u, times || curve.t);
     return solve(model, rates(model, th, curve.conc, u), times || curve.t);
   }
 
@@ -667,7 +929,7 @@ var ENGINE = (function () {
   function residualIAT(model, th, curves, us) {
     var K = 200, num = new Float64Array(K + 1), cnt = new Float64Array(K + 1), v = 0, nv = 0;
     curves.forEach(function (cv, i) {
-      var f = solve(model, rates(model, th, cv.conc, us ? us[i] : null), cv.t), e = [];
+      var f = curveModel(model, th, cv, us ? us[i] : null), e = [];
       for (var t = 0; t < f.length; t++) { e.push(cv.y[t] - f[t]); v += e[t] * e[t]; nv++; }
       for (var k = 0; k <= K && k < e.length; k++) for (t = k; t < e.length; t++) { num[k] += e[t] * e[t - k]; cnt[k]++; }
     });
@@ -682,7 +944,7 @@ var ENGINE = (function () {
   function residualRho(model, th, curves, us) {
     var num = 0, den = 0;
     curves.forEach(function (cv, i) {
-      var f = solve(model, rates(model, th, cv.conc, us ? us[i] : null), cv.t), e = [];
+      var f = curveModel(model, th, cv, us ? us[i] : null), e = [];
       for (var t = 0; t < f.length; t++) e.push(cv.y[t] - f[t]);
       for (t = 1; t < e.length; t++) { num += e[t] * e[t - 1]; den += e[t - 1] * e[t - 1]; }
     });
@@ -725,6 +987,7 @@ var ENGINE = (function () {
 
   // ---------- helpers ----------
   function freeList(model, fitOrders) {
+    if (model === 'af') return AF.free.slice();
     return MODELS[model].params.filter(function (p) {
       if (p === 'nc') return !!fitOrders.nc;
       if (p === 'n2') return !!fitOrders.n2;
@@ -746,6 +1009,7 @@ var ENGINE = (function () {
     LREF = seen.length ? s / seen.length : 0;
   }
   function packTheta(th, free) {
+    if (AF) return free.map(function (p) { return th[p]; });
     return free.map(function (p) {
       if (p === 'logkn') return th.logkn + th.nc * LREF;
       if (p === 'logk2') return th.logk2 + (th.n2 + 1) * LREF;
@@ -756,6 +1020,7 @@ var ENGINE = (function () {
   }
   function unpackTheta(base, free, x) {
     var th = Object.assign({}, base), v = {};
+    if (AF) { free.forEach(function (p, i) { th[p] = AF_LIN[afBase(p)] ? Math.max(0.05, x[i]) : x[i]; }); return th; }
     free.forEach(function (p, i) { v[p] = x[i]; });
     if ('nc' in v) th.nc = v.nc; if ('n2' in v) th.n2 = v.n2;
     if ('nc' in v && th.nc < 0.05) th.nc = 0.05; if ('n2' in v && th.n2 < 0.05) th.n2 = 0.05;
@@ -789,6 +1054,7 @@ var ENGINE = (function () {
 
   // ---------- initial guess ----------
   function initialGuess(model, curves, fixed) {
+    if (model === 'af') return Object.assign({}, AF.th0);
     var concs = curves.map(function (c) { return c.conc; });
     var mMed = median(concs);
     var sel = curves.filter(function (c) { return Math.abs(Math.log(c.conc / mMed)) < 1e-9; });
@@ -812,6 +1078,7 @@ var ENGINE = (function () {
   // kappa_c ~ 4.7 x max slope at each concentration; regress ln kappa on ln m0 to get the
   // secondary order and rate; primary rate from t_1/2 ~ [ln(2 kappa^2/lambda^2) + 1] / kappa.
   function scalingStart(model, curves, fixed, fitOrders) {
+    if (model === 'af') return null;
     var concs = [];
     curves.forEach(function (c) { if (concs.indexOf(c.conc) < 0) concs.push(c.conc); });
     var pts = [];
@@ -848,6 +1115,8 @@ var ENGINE = (function () {
 
   // ---------- standard global fit ----------
   function fitStandard(model, curves, fixed, fitOrders, progress, start) {
+    if (model === 'af') { if (fixed && fixed.af) AF = fixed.af; return afFitStandard(curves, progress); }
+    AF = null;
     setRef(curves);
     var th0 = applyStart(initialGuess(model, curves, fixed), start);
     var free = freeList(model, fitOrders);
@@ -893,6 +1162,56 @@ var ENGINE = (function () {
     var logL = -0.5 * W_DATA * N * (Math.log(2 * Math.PI * sig2) + 1);   // W_DATA < 1: correlated residuals (see fitHierarchicalAR)
     var k = free.length + 1;
     return { theta: th, free: free, rss: r.f, sigma: Math.sqrt(sig2), logL: logL, k: k, aic: 2 * k - 2 * logL, bic: k * Math.log(N) - 2 * logL, N: N };
+  }
+
+  // Standard fit of the model 'af': least squares over all points, as AmyloFit (sum of squared residuals of all
+  // curves; AmyloFit: basin hopping with Nelder-Mead). Nelder-Mead from the starting values and from the best points
+  // of a random scan around them (unless hops = 0), then 'hops' restarts from random jumps around the best point
+  // (+-1 decade, orders +-0.3), keeping the best. Standard errors from the
+  // Gauss-Newton approximation, sigma^2 (J'J)^-1, on the fitted scale (log10, orders linear).
+  function afFitStandard(curves, progress) {
+    var free = AF.free, th0 = Object.assign({}, AF.th0), N = 0;
+    curves.forEach(function (c) { N += c.t.length; });
+    function obj(x) {
+      var th = unpackTheta(th0, free, x), s = 0;
+      for (var i = 0; i < curves.length; i++) s += rssCurve('af', th, curves[i]);
+      return isFinite(s) ? s : 1e300;
+    }
+    var step = free.map(function (p) { return AF_LIN[afBase(p)] ? 0.3 : 0.5; });
+    function descend(x) {
+      var r1 = nelderMead(obj, x, step, { onIter: function (it, f) { if (progress) progress('Standard fit', it, f); } });
+      var r2 = nelderMead(obj, r1.x, step.map(function (s) { return s / 5; }), {});
+      return r2.f <= r1.f ? r2 : r1;
+    }
+    var R = rng(AF.seed || 20261129), H = AF.hops == null ? 10 : AF.hops, x0 = packTheta(th0, free);
+    var best = descend(x0);
+    if (free.length && H > 0) {
+      // global scan: random points within +-3 decades of the starting values (orders +-0.5); the three best are refined
+      var cand = [];
+      for (var c = 0; c < 20 * free.length + 20; c++) {
+        var xc = x0.map(function (v, i) { return v + (R() - 0.5) * (AF_LIN[afBase(free[i])] ? 1 : 6); });
+        cand.push({ x: xc, f: obj(xc) });
+      }
+      cand.sort(function (a, b) { return a.f - b.f; });
+      cand.slice(0, 3).forEach(function (cc) { var r0 = descend(cc.x); if (r0.f < best.f) best = r0; });
+      if (progress) progress('Global scan', 1, best.f);
+    }
+    for (var h = 0; h < H && free.length; h++) {
+      var xn = best.x.map(function (v, i) { return v + (R() - 0.5) * (AF_LIN[afBase(free[i])] ? 0.6 : 2); });
+      var r = descend(xn);
+      if (r.f < best.f) best = r;
+      if (progress) progress('Basin hop ' + (h + 1) + ' of ' + H, h + 1, best.f);
+    }
+    var th = unpackTheta(th0, free, best.x), sig2 = best.f / N, se = {};
+    if (free.length && N > free.length) {
+      var res = function (x) { var thx = unpackTheta(th0, free, x), out = []; curves.forEach(function (c) { var f = curveModel('af', thx, c); for (var i = 0; i < f.length; i++) out.push(f[i]); }); return out; };
+      var f0 = res(best.x), J = free.map(function (p, k) { var x = best.x.slice(), hh = 1e-5; x[k] += hh; var f1 = res(x); return f1.map(function (v, i) { return (v - f0[i]) / hh; }); });
+      var A = J.map(function (a) { return J.map(function (b) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i] * b[i]; return s; }); });
+      var Ai = invert(A), s2 = best.f / (N - free.length);
+      free.forEach(function (p, k) { se[p] = Ai && Ai[k][k] > 0 ? Math.sqrt(s2 * Ai[k][k]) : NaN; });
+    }
+    var logL = -0.5 * W_DATA * N * (Math.log(2 * Math.PI * sig2) + 1), k = free.length + 1;
+    return { theta: th, free: free, rss: best.f, sigma: Math.sqrt(sig2), logL: logL, k: k, aic: 2 * k - 2 * logL, bic: k * Math.log(N) - 2 * logL, N: N, se: se, hops: H };
   }
 
   // ---------- hierarchical (mixed-effects) fit, Laplace approximation ----------
@@ -1056,6 +1375,7 @@ var ENGINE = (function () {
     var keys = [], groups = [];
     curves.forEach(function (c, i) {
       var g = -1;
+      if (c.gkey != null) { g = keys.indexOf(c.gkey); if (g < 0) { keys.push(c.gkey); groups.push([]); g = keys.length - 1; } groups[g].push(i); return; }
       for (var k = 0; k < keys.length; k++) if (Math.abs(keys[k] - c.conc) <= 1e-9 * Math.max(Math.abs(c.conc), 1e-30)) { g = k; break; }
       if (g < 0) { keys.push(c.conc); groups.push([]); g = keys.length - 1; }
       groups[g].push(i);
@@ -1137,6 +1457,7 @@ var ENGINE = (function () {
   }
   function trackPhase(name) { if (TRACK) TRACK.phase = name; }
   function fitHierarchical(model, curves, fixed, fitOrders, re, std, progress, start, opts) {
+    if (model === 'af') { if (fixed && fixed.af) AF = fixed.af; } else AF = null;
     // Default: jointly estimate theta, tau, sigma and independent effects in each weighted round.
     opts = Object.assign({ concFrom: 'independent', ar: true, tauWithin: false, crossCheck: false }, opts || {});
     if (TRACK) return fitHierarchicalInner(model, curves, fixed, fitOrders, re, std, progress, start, opts);
@@ -1419,7 +1740,7 @@ var ENGINE = (function () {
 
   return {
     MODELS: MODELS, scalingStart: scalingStart, helmert: helmert, residualRho: residualRho, residualIAT: residualIAT, solve: solve, rates: rates, curveModel: curveModel, fitStandard: fitStandard,
-    fitHierarchical: fitHierarchical, halfTime: halfTime, rng: rng, gauss: gauss, median: median
+    fitHierarchical: fitHierarchical, halfTime: halfTime, rng: rng, gauss: gauss, median: median, AFM: AFM, setAF: setAF
   };
 })();
 if (typeof module !== 'undefined') module.exports = ENGINE;
@@ -1449,8 +1770,11 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
        adjustable in the page (Figure -> Text size, pt -> Update figure) through setFontSizes(). Concentration
        legend in column 3; row height 375 as before.
    renderRowSVG(record)
-       Five panels: standard fit | replica fit, original time | registered time |
-       half-time vs concentration | Mixed/Std fold for λ, κ_eff, √KM plus e^τ.
+       Five panels: standard fit | replica fit, original time (individual replicate fits only) |
+       registered time | half-time vs concentration (replica fit u=0) | replica ÷ standard fit for λ and
+       κ_eff (κ when the mechanism has no saturation), at 3 µM. Layout changed 2026-11-29 (Tuomas's comments):
+       no population curve or band in column 2, one line in column 4, √KM and e^τ only in the table.
+       (halfOf / lagOf / lagVarOf below are kept for a lag-time variability panel; not drawn in this layout.)
    ====================================================================================== */
 var FIGURE_EXPORT = (function () {
   'use strict';
@@ -1465,6 +1789,33 @@ var FIGURE_EXPORT = (function () {
   }
   function inv(t, y, v) { return v < y[0] || v > last(y) ? NaN : interp(y, t, v); }
   function arr(a) { return Array.prototype.slice.call(a); }
+  // first upward 0.5 crossing (interpolated) and lag time t_lag = t½ − 0.5/k, k = least-squares slope for 0.3 ≤ y ≤ 0.7 (Fig. 1B of Xue et al. 2008)
+  function halfOf(t, y) { for (var i = 1; i < y.length; i++) if (y[i] >= 0.5 && y[i - 1] < 0.5) return t[i - 1] + (0.5 - y[i - 1]) / (y[i] - y[i - 1]) * (t[i] - t[i - 1]); return NaN; }
+  function lagOf(t, y) {
+    var h = halfOf(t, y); if (!isFinite(h)) return NaN;
+    var xs = [], ys = []; for (var i = 0; i < t.length; i++) if (y[i] >= 0.3 && y[i] <= 0.7 && isFinite(y[i])) { xs.push(t[i]); ys.push(y[i]); }
+    if (xs.length < 3) return NaN;
+    var mx = 0, my = 0; xs.forEach(function (v, k) { mx += v; my += ys[k]; }); mx /= xs.length; my /= xs.length;
+    var sxx = 0, sxy = 0; xs.forEach(function (v, k) { sxx += (v - mx) * (v - mx); sxy += (v - mx) * (ys[k] - my); });
+    var k = sxx > 0 ? sxy / sxx : NaN; return k > 0 ? h - 0.5 / k : NaN;
+  }
+  // lag-time variability of a record: observed mean / SD per concentration (≥ 2 replicates) and the replica-fit prediction.
+  // Records made before 2026-11-29 have no lagVar: the prediction is then taken from the ±1.645τ curves (SD ≈ half the
+  // t_lag difference / 1.645) and the u=0 curve, at the measured concentrations.
+  function lagVarOf(r) {
+    var by = {}; r.curves.forEach(function (c) { var v = lagOf(c.t, c.y); if (isFinite(v)) (by[c.concentration_uM] = by[c.concentration_uM] || []).push(v); });
+    var obs = Object.keys(by).map(Number).filter(function (c) { return by[c].length >= 2; }).map(function (c) {
+      var a = by[c], n = a.length, m = a.reduce(function (p, v) { return p + v; }, 0) / n, sd = Math.sqrt(a.reduce(function (p, v) { return p + (v - m) * (v - m); }, 0) / (n - 1));
+      return { conc: c, mean: m, sd: sd, seM: sd / Math.sqrt(n), seS: sd / Math.sqrt(2 * (n - 1)), n: n };
+    });
+    var pred = r.lagVar && r.lagVar.pred;
+    if (!pred) {
+      var cs = Object.keys(r.byConc).map(Number).sort(function (a, b) { return a - b; }), pm = [], ps = [];
+      cs.forEach(function (c) { var b = r.byConc[c]; pm.push(lagOf(r.times, b.population)); ps.push((lagOf(r.times, b.bandLo) - lagOf(r.times, b.bandHi)) / (2 * Z90)); });
+      pred = { concentration_uM: cs, mean: pm, sd: ps };
+    }
+    return { obs: obs, pred: pred };
+  }
 
   function buildDisplayRecord(E, model, standard, mixed, pageCurves, info) {
     var unit = parseFloat(info.settings && info.settings.concUnit || '1e-6');
@@ -1600,27 +1951,34 @@ var FIGURE_EXPORT = (function () {
     return s + '</g>';
   }
 
+  // min / max of a long array with a loop (Math.min.apply fails above ~100k values: 'Maximum call stack size exceeded')
+  function aMin(a) { var m = Infinity; for (var i = 0; i < a.length; i++) if (a[i] < m) m = a[i]; return m; }
+  function aMax(a) { var m = -Infinity; for (var i = 0; i < a.length; i++) if (a[i] > m) m = a[i]; return m; }
   // one figure row as an SVG <g>; opts.label (legend title), opts.letter (panel letter), opts.id (unique id prefix)
   function rowSVG(r, opts) {
     opts = opts || {}; var label = opts.label != null ? opts.label : r.label, pid = opts.id || 'r';
     var curves = r.curves, t = r.times, T = last(t);
     var concs = Object.keys(r.byConc).map(Number), col = colorMap(concs);
     var ys = [].concat.apply([], curves.map(function (c) { return c.y; }));
-    var ylo = Math.min(-0.06, Math.min.apply(null, ys) - 0.025), yhi = Math.max(1.08, Math.max.apply(null, ys) + 0.025);
+    var ylo = Math.min(-0.06, aMin(ys) - 0.025), yhi = Math.max(1.08, aMax(ys) + 0.025);
     var tw = [].concat.apply([], curves.map(function (c) { return c.tWarp; }));
-    var xmin = Math.min(0, Math.min.apply(null, tw)), xmax = Math.max(T, Math.max.apply(null, tw)) * 1.01;   // same x range, panels 1-3
+    var xmin = Math.min(0, aMin(tw)), xmax = Math.max(T, aMax(tw)) * 1.01;   // same x range, panels 1-3
     // panel widths; panels 2 and 3 have no y labels, so their gaps are narrow
-    var top = TOP, ph = PH, left = Math.round(TICK + 14 + textW('0.8', FS.tick) + FS.label * 2.3), right = 16;
-    var widths = [1.25, 1.25, 1.25, 1.1, 1.15], gaps = [40, 40, Math.round(left + 18), Math.round(left + 18)];
+    var nameW = label ? Math.round(FS.concTitle * 1.6) : 0;   // column for the row name at the far left
+    var top = TOP, ph = PH, left = nameW + Math.round(TICK + 14 + textW('0.8', FS.tick) + FS.label * 2.3), right = 16;
+    var widths = [1.25, 1.25, 1.25, 1.1, 1.15], gaps = [40, 40, Math.round(left - nameW + 18), Math.round(left - nameW + 24)];
     var unit = (ROW_W - left - right - gaps.reduce(function (a, b) { return a + b; }, 0)) / widths.reduce(function (a, b) { return a + b; }, 0);
     var X = [], x = left; widths.forEach(function (w, k) { X.push({ x: x, w: w * unit }); x += w * unit + (gaps[k] || 0); });
     var s = '';
-    if (opts.letter) s += '<text x="4" y="' + f2(FS.letter * 0.85) + '" font-size="' + f2(FS.letter) + '" font-weight="bold" fill="' + INK + '">' + esc(opts.letter) + '</text>';
+    // row name (2026-11-29): dataset / protein name, vertical, at the far left of the row (outside the panels, left of the
+    // y-axis title of column 1), no frame; the panel letter sits to its right. Editable in the page (click the name).
+    if (label) s += '<g data-rowtitle="' + esc(opts.rowIndex != null ? opts.rowIndex : '') + '" style="cursor:text"><text transform="translate(' + f2(nameW - FS.concTitle * 0.45) + ',' + f2(top + ph / 2) + ') rotate(-90)" text-anchor="middle" font-size="' + f2(FS.concTitle) + '" font-weight="bold" fill="' + INK + '">' + esc(label) + '</text></g>';
+    if (opts.letter) s += '<text x="' + f2(nameW + 4) + '" y="' + f2(FS.letter * 0.85) + '" font-size="' + f2(FS.letter) + '" font-weight="bold" fill="' + INK + '">' + esc(opts.letter) + '</text>';
     var xt = niceTicks(Math.max(0, xmin), xmax, 4), yt = [0, 0.2, 0.4, 0.6, 0.8, 1.0].filter(function (v) { return v <= yhi; });
     for (var j = 0; j < 3; j++) {
       var p = { x: X[j].x, y: top, w: X[j].w, h: ph }; p.sx = scale(xmin, xmax, p.x, p.x + p.w); p.sy = scale(ylo, yhi, p.y + p.h, p.y);
       s += '<g clip-path="url(#' + pid + 'c' + j + ')">';
-      if (j) Object.keys(r.byConc).forEach(function (k) {
+      if (j === 2) Object.keys(r.byConc).forEach(function (k) {
         var b = r.byConc[k], up = path(t, b.bandHi, p.sx, p.sy), dn = '';
         for (var i = t.length - 1; i >= 0; i--) dn += 'L' + f2(p.sx(t[i])) + ' ' + f2(p.sy(b.bandLo[i]));
         s += '<path d="' + up + dn + 'Z" fill="' + col[b.concentration_uM] + '" fill-opacity="0.13" stroke="none"/>';
@@ -1631,61 +1989,60 @@ var FIGURE_EXPORT = (function () {
         s += '<g fill="' + cc + '" fill-opacity="0.6">' + d + '</g>';
         if (j === 1) {
           var tx = [], ty = []; for (var i2 = 0; i2 < t.length; i2++) if (t[i2] >= c.t[0] && t[i2] <= last(c.t)) { tx.push(t[i2]); ty.push(c.denseMixed[i2]); }
-          s += '<path d="' + path(tx, ty, p.sx, p.sy) + '" fill="none" stroke="' + cc + '" stroke-width="1" stroke-opacity="0.8"/>';
+          s += '<path d="' + path(tx, ty, p.sx, p.sy) + '" fill="none" stroke="' + cc + '" stroke-width="2" stroke-opacity="0.9"/>';
         }
       });
-      Object.keys(r.byConc).forEach(function (k) { var b = r.byConc[k]; s += '<path d="' + path(t, j === 0 ? b.standard : b.population, p.sx, p.sy) + '" fill="none" stroke="' + col[b.concentration_uM] + '" stroke-width="3.4"/>'; });
+      if (j !== 1) Object.keys(r.byConc).forEach(function (k) { var b = r.byConc[k]; s += '<path d="' + path(t, j === 0 ? b.standard : b.population, p.sx, p.sy) + '" fill="none" stroke="' + col[b.concentration_uM] + '" stroke-width="3.4"/>'; });
       s += '</g><clipPath id="' + pid + 'c' + j + '"><rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '"/></clipPath>';
       s += axes(null, p, xt, yt, j === 2 ? 'Registered time t′ (h)' : 'Time (h)', j === 0 ? 'Normalised ThT\nfluorescence' : '', j === 0);
-      if (j === 2) {                                   // concentration legend in column 3 (registered panel), with the dataset name on top
+      if (j === 2) {                                   // concentration legend, fixed in the lower right corner of column 3 (2026-11-29; the name is now the row title)
         var ds = concs.slice().sort(function (a, b) { return b - a; }), lh = FS.conc * 1.05;
-        var lw = Math.max(textW(label, FS.concTitle) * 1.05, 26 + 6 + textW('10 µM', FS.conc)) + 10;
-        var ly = p.y + p.h - 8 - lh * ds.length, boxH = lh * ds.length + FS.concTitle + 12, lx = p.x + p.w - lw, best = Infinity;
-        // lower right by default; moved left (in steps) if that hides fewer measurements, e.g. a slow curve in the corner
-        for (var cx0 = p.x + p.w - lw; cx0 >= p.x + 20; cx0 -= 15) {
-          var n = 0;
-          curves.forEach(function (c) { for (var i = 0; i < c.t.length; i++) { var X0 = p.sx(c.tWarp[i]), Y0 = p.sy(c.y[i]); if (X0 >= cx0 - 8 && X0 <= cx0 + lw && Y0 >= ly - FS.concTitle - 6 && Y0 <= ly - FS.concTitle - 6 + boxH) n++; } });
-          if (n < best - 5) { best = n; lx = cx0; }
-        }
-        s += '<rect x="' + f2(lx - 8) + '" y="' + f2(ly - FS.concTitle - 6) + '" width="' + f2(lw + 8) + '" height="' + f2(boxH) + '" fill="#fff" fill-opacity="0.8"/>';
-        s += '<text x="' + f2(lx) + '" y="' + f2(ly - 4) + '" font-size="' + f2(FS.concTitle) + '" font-weight="bold" fill="' + INK + '">' + esc(label) + '</text>';
+        var lw = 26 + 6 + Math.max.apply(null, ds.map(function (c) { return textW(fmtTick(c) + ' µM', FS.conc); })) + 4;
+        var ly = p.y + p.h - 6 - lh * ds.length, boxH = lh * ds.length + 8, lx = p.x + p.w - lw - 2;
+        s += '<rect x="' + f2(lx - 6) + '" y="' + f2(ly - 4) + '" width="' + f2(lw + 8) + '" height="' + f2(boxH) + '" fill="#fff" fill-opacity="0.8"/>';
         ds.forEach(function (c, i) { var yy = ly + lh * i + lh * 0.55; s += '<line x1="' + f2(lx) + '" y1="' + f2(yy) + '" x2="' + f2(lx + 26) + '" y2="' + f2(yy) + '" stroke="' + col[c] + '" stroke-width="4.5"/><text x="' + f2(lx + 32) + '" y="' + f2(yy + FS.conc * 0.35) + '" font-size="' + f2(FS.conc) + '" fill="' + INK + '">' + fmtTick(c) + ' µM</text>'; });
       }
     }
     // panel 4: half-time vs concentration (log-log)
     var h = r.halfTimeGrid, cc4 = h.map(function (q) { return q.concentration_uM; });
-    var vals = curves.map(function (c) { return c.observedHalf; }).concat(h.map(function (q) { return q.standard; }), h.map(function (q) { return q.mixed; })).filter(function (v) { return v > 0 && isFinite(v); });
+    var vals = curves.map(function (c) { return c.observedHalf; }).concat(h.map(function (q) { return q.mixed; })).filter(function (v) { return v > 0 && isFinite(v); });
     var p4 = { x: X[3].x, y: top, w: X[3].w, h: ph }; p4.sx = scale(Math.min.apply(null, cc4) / 1.12, Math.max.apply(null, cc4) * 1.12, p4.x, p4.x + p4.w, true);
     var hl = Math.min.apply(null, vals) / 1.2, hh = Math.max.apply(null, vals) * 1.3; p4.sy = scale(hl, hh, p4.y + p4.h, p4.y, true);
-    s += '<path d="' + path(cc4, h.map(function (q) { return q.standard; }), p4.sx, p4.sy) + '" fill="none" stroke="' + STD + '" stroke-width="3.4" stroke-dasharray="9 5"/>';
     s += '<path d="' + path(cc4, h.map(function (q) { return q.mixed; }), p4.sx, p4.sy) + '" fill="none" stroke="' + MIXC + '" stroke-width="3.4"/>';
     curves.forEach(function (c) { if (c.observedHalf > 0) s += '<circle cx="' + f2(p4.sx(c.concentration_uM)) + '" cy="' + f2(p4.sy(c.observedHalf)) + '" r="5.5" fill="' + col[c.concentration_uM] + '" stroke="#fff" stroke-width="0.8"/>'; });
     s += axes(null, p4, logTicks(Math.min.apply(null, cc4) / 1.12, Math.max.apply(null, cc4) * 1.12), logTicks(hl, hh), 'Monomer conc. (µM)', 'Half-time (h)');
     var lh4 = FS.legend * 1.25, rx4 = p4.x + p4.w - 4, ly4 = p4.y + 6 + FS.legend * 0.6;   // legend top right (empty for decreasing half-times)
-    [['Standard', STD, ' stroke-dasharray="9 5"'], ['Mixed: u=0', MIXC, '']].forEach(function (L, k) {
+    [['Replica fit', MIXC, '']].forEach(function (L, k) {
       var yy = ly4 + lh4 * k, tx = rx4 - textW(L[0], FS.legend) * 0.95;
       s += '<line x1="' + f2(tx - 36) + '" y1="' + f2(yy) + '" x2="' + f2(tx - 6) + '" y2="' + f2(yy) + '" stroke="' + L[1] + '" stroke-width="3.4"' + L[2] + '/>';
       s += '<text x="' + f2(rx4) + '" y="' + f2(yy + FS.legend * 0.35) + '" text-anchor="end" font-size="' + f2(FS.legend) + '" fill="' + INK + '">' + L[0] + '</text>';
     });
-    // panel 5: Mixed/Std fold and e^tau
-    var keys = ['lambda_per_h', 'kappa_eff_per_h', 'sqrt_KM_uM'], ratio = keys.map(function (k) { return r.derived.mixed[k] / r.derived.standard[k]; });
-    var et = Math.exp(r.mixed.tau.kn), all = ratio.concat([et]);
-    var lim = Math.max(4.5, Math.max.apply(null, all.map(function (v) { return Math.max(v, 1 / v); })) * 1.3);
-    var p5 = { x: X[4].x, y: top, w: X[4].w, h: ph }; p5.sx = scale(-0.6, 3.6, p5.x, p5.x + p5.w); p5.sy = scale(1 / lim, lim, p5.y + p5.h, p5.y, true);
-    var bw = 0.62 * p5.w / 4.2, one = p5.sy(1);
+    // panel 5 (2026-11-29, Tuomas: "final column unclear"): replica fit ÷ standard fit for λ (primary nucleation, k₊kₙ)
+    // and κ_eff (secondary nucleation, k₊k₂, with saturation) or κ (no saturation), at REF_M = 3 µM. e^τ is no longer drawn
+    // here (it is in the table; columns 2-3 show the replicate spread).
+    // mechanism from the record's settings: 'sat' -> κ_eff (with K_M); 'sec' -> κ (no saturation); 'frag' -> κ = √(2 k₊k₋ m);
+    // 'ne' (no secondary process) -> λ only
+    var mdl = r.settings && r.settings.model || 'sat', satM = mdl === 'sat', thS = r.standard.theta, thM = r.mixed.theta;
+    var lamOf = function (th) { return Math.sqrt(2 * Math.pow(10, th.logkn) * Math.pow(REF_M, th.nc)); };
+    var kapOf = function (th) { return mdl === 'frag' ? Math.sqrt(2 * Math.pow(10, th.logk2) * REF_M)
+      : Math.sqrt(2 * Math.pow(10, th.logk2) * Math.pow(REF_M, th.n2 + 1) / (satM ? 1 + Math.pow(REF_M, th.n2) / Math.pow(10, th.logKM) : 1)); };
+    var all = [lamOf(thM) / lamOf(thS)]; if (mdl !== 'ne') all.push(kapOf(thM) / kapOf(thS));
+    var lim = Math.max(2.2, Math.max.apply(null, all.map(function (v) { return Math.max(v, 1 / v); })) * 1.35);
+    var p5 = { x: X[4].x, y: top, w: X[4].w, h: ph }; p5.sx = scale(-0.55, 1.55, p5.x, p5.x + p5.w); p5.sy = scale(1 / lim, lim, p5.y + p5.h, p5.y, true);
+    var bw = 0.38 * p5.w / 2.1, one = p5.sy(1);
     all.forEach(function (v, k) {
-      var cx = p5.sx(k), yv = p5.sy(v), c5 = k === 3 ? TAU : MIXC;
-      s += '<rect x="' + f2(cx - bw / 2) + '" y="' + f2(Math.min(yv, one)) + '" width="' + f2(bw) + '" height="' + f2(Math.abs(one - yv)) + '" fill="' + c5 + '"/>';
-      // value written along the bar, beyond its end (vertical text fits the narrow bar spacing)
-      s += '<text transform="translate(' + f2(cx + FS.value * 0.35) + ',' + f2(v >= 1 ? yv - 6 : yv + 6) + ') rotate(-90)" text-anchor="' + (v >= 1 ? 'start' : 'end') + '" font-size="' + f2(FS.value) + '" fill="' + c5 + '">' + v.toFixed(2) + '×</text>';
+      var cx = p5.sx(k), yv = p5.sy(v);
+      s += '<rect x="' + f2(cx - bw / 2) + '" y="' + f2(Math.min(yv, one)) + '" width="' + f2(bw) + '" height="' + f2(Math.max(1, Math.abs(one - yv))) + '" fill="' + MIXC + '"/>';
+      s += '<text x="' + f2(cx) + '" y="' + f2(v >= 1 ? yv - 6 : yv + 6 + FS.value * 0.8) + '" text-anchor="middle" font-size="' + f2(FS.value * 1.15) + '" fill="' + MIXC + '">' + v.toFixed(2) + '×</text>';
     });
-    s += '<line x1="' + p5.x + '" y1="' + f2(one) + '" x2="' + (p5.x + p5.w) + '" y2="' + f2(one) + '" stroke="#5a5a5a" stroke-width="1.6"/>';
-    s += '<line x1="' + f2(p5.sx(2.5)) + '" y1="' + p5.y + '" x2="' + f2(p5.sx(2.5)) + '" y2="' + (p5.y + p5.h) + '" stroke="#d9d9d9" stroke-width="1.6"/>';
-    var yt5 = [0.25, 0.5, 1, 2, 4, 8, 16, 32, 64, 128].filter(function (v) { return v <= lim && v >= 1 / lim; });
-    s += axes(null, p5, [], yt5, '', 'Mixed / Std\n(fold)');
-    var sub = f2(FS.sub);
-    ['λ', 'κ<tspan baseline-shift="sub" font-size="' + sub + '">eff</tspan>', '√K<tspan baseline-shift="sub" font-size="' + sub + '">M</tspan>', 'e<tspan baseline-shift="super" font-size="' + sub + '">τ</tspan>'].forEach(function (lab, k) {
-      s += '<text x="' + f2(p5.sx(k)) + '" y="' + f2(p5.y + p5.h + TICK + 4 + FS.label * 0.9) + '" text-anchor="middle" font-size="' + f2(FS.label) + '" fill="' + INK + '">' + lab + '</text>';
+    s += '<line x1="' + p5.x + '" y1="' + f2(one) + '" x2="' + (p5.x + p5.w) + '" y2="' + f2(one) + '" stroke="#5a5a5a" stroke-width="1.6" stroke-dasharray="6 5"/>';
+    s += '<text x="' + f2(p5.x + 4) + '" y="' + f2(one - 5) + '" text-anchor="start" font-size="' + f2(FS.conc) + '" fill="#5a5a5a">equal</text>';
+    var yt5 = [0.25, 0.5, 1, 2, 4, 8, 16].filter(function (v) { return v <= lim && v >= 1 / lim; });
+    s += axes(null, p5, [], yt5, '', 'Replica fit ÷\nstandard fit');
+    var sub = f2(FS.sub), yl = p5.y + p5.h + TICK + 4 + FS.label * 0.9;
+    [['λ', 'primary'], [satM ? 'κ<tspan baseline-shift="sub" font-size="' + sub + '">eff</tspan>' : 'κ', mdl === 'frag' ? 'fragmentation' : 'secondary']].slice(0, all.length).forEach(function (L, k) {
+      s += '<text x="' + f2(p5.sx(k)) + '" y="' + f2(yl) + '" text-anchor="middle" font-size="' + f2(FS.label) + '" fill="' + INK + '">' + L[0] + '</text>';
+      s += '<text x="' + f2(p5.sx(k)) + '" y="' + f2(yl + FS.label * 1.05) + '" text-anchor="middle" font-size="' + f2(FS.conc) + '" fill="' + INK + '">' + L[1] + '</text>';
     });
     return s;
   }
@@ -1705,7 +2062,7 @@ var FIGURE_EXPORT = (function () {
     opts = opts || {}; var label = opts.label != null ? opts.label : r.label, pid = opts.id || 'r', z = r.zeroSum;
     var t = r.times, T = last(t), concs = Object.keys(r.byConc).map(Number), col = colorMap(concs);
     var ys = [].concat.apply([], r.curves.map(function (c) { return c.y; }));
-    var ylo = Math.min(-0.06, Math.min.apply(null, ys) - 0.025), yhi = Math.max(1.08, Math.max.apply(null, ys) + 0.025);
+    var ylo = Math.min(-0.06, aMin(ys) - 0.025), yhi = Math.max(1.08, aMax(ys) + 0.025);
     var xmin = 0, xmax = T * 1.01;
     var top = TOP, ph = PH, left = Math.round(TICK + 14 + textW('0.8', FS.tick) + FS.label * 2.3), right = 16, gap = 40;
     var pw = (ROW_W - left - right - 2 * gap) / 3;
@@ -1772,7 +2129,7 @@ var FIGURE_EXPORT = (function () {
     useRows(items.length);
     var s = svgOpen(ROW_H * items.length), cmp = items.length && items.every(function (it) { return isCompare(it.rec); });   // all rows compare -> three-column figure
     items.forEach(function (it, i) {
-      s += '<g transform="translate(0,' + (ROW_H * i) + ')">' + (cmp ? rowCompareSVG : rowSVG)(it.rec, { label: it.label, letter: String.fromCharCode(65 + i), id: 'row' + i }) + '</g>';
+      s += '<g transform="translate(0,' + (ROW_H * i) + ')">' + (cmp ? rowCompareSVG : rowSVG)(it.rec, { label: it.label, letter: String.fromCharCode(65 + i), id: 'row' + i, rowIndex: i }) + '</g>';
     });
     return s + '</svg>';
   }
@@ -1846,14 +2203,33 @@ function parseText(txt) {
   if (lines.length < 3) throw new Error('Need a header row with concentrations and at least two rows of data.');
   var delim = lines[0].indexOf('\t') >= 0 ? '\t' : (lines[0].indexOf(';') >= 0 ? ';' : (lines[0].indexOf(',') >= 0 ? ',' : /\s+/));
   var rows = lines.map(function (l) { return l.split(delim).map(function (c) { return c.trim(); }); });
-  return parseRows(rows);
+  return parseRows(xyRows(rows) || rows);
+}
+// AmyloFit "Download data" layout: X/Y column pairs, row 1 the names, row 2 "<name> X", "<name> Y" -> one time column
+function xyRows(rows) {
+  if (!rows || rows.length < 4) return null;
+  var r1 = rows[1].map(function (c) { return String(c == null ? '' : c).trim(); });
+  while (r1.length && !r1[r1.length - 1]) r1.pop();
+  if (r1.length < 2 || r1.length % 2) return null;
+  for (var j = 0; j < r1.length; j++) if (!(j % 2 ? /(^|\s)Y$/ : /(^|\s)X$/).test(r1[j])) return null;
+  var names = [], idx = {}, ts = [];
+  for (j = 0; j < r1.length; j += 2) names.push(r1[j].replace(/\s*X$/, '').replace(/^.*?:\s+/, '') || ('curve ' + (j / 2 + 1)));
+  for (var r = 2; r < rows.length; r++) for (j = 0; j < r1.length; j += 2) { var tv = parseFloat(String(rows[r][j] == null ? '' : rows[r][j]).replace(',', '.')); if (isFinite(tv) && !(tv in idx)) { idx[tv] = 1; ts.push(tv); } }
+  ts.sort(function (a, b) { return a - b; }); ts.forEach(function (v, i) { idx[v] = i; });
+  var out = [['time'].concat(names)].concat(ts.map(function (v) { var row = [String(v)]; for (var k = 0; k < names.length; k++) row.push(''); return row; }));
+  for (r = 2; r < rows.length; r++) for (j = 0; j < r1.length; j += 2) {
+    var t = parseFloat(String(rows[r][j] == null ? '' : rows[r][j]).replace(',', '.')), y = String(rows[r][j + 1] == null ? '' : rows[r][j + 1]).trim();
+    if (isFinite(t) && y !== '') out[idx[t] + 1][j / 2 + 1] = y;
+  }
+  return out;
 }
 function parseRows(rows) {
   var head = rows[0];
   var conc = head.slice(1).map(function (h) { var m = String(h == null ? '' : h).replace(',', '.').match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/); return m ? parseFloat(m[0]) : NaN; });
   if (!conc.length) throw new Error('No data columns found.');
-  var bad = conc.findIndex(function (c) { return !(c > 0); });
-  if (bad >= 0) throw new Error('Column ' + (bad + 2) + ' has no positive concentration in the header row ("' + head[bad + 1] + '").');
+  // a header without a positive number (e.g. a condition name for the AmyloFit models) gives NaN; such columns are left out of the paper models
+  conc = conc.map(function (c) { return c > 0 ? c : NaN; });
+  if (!conc.some(function (c) { return c > 0; }) && !head.slice(1).some(function (h) { return String(h == null ? '' : h).trim(); })) throw new Error('The header row has neither concentrations nor column names.');
   var t = [], cols = conc.map(function () { return []; }), skipped = 0, skipEx = null;
   for (var r = 1; r < rows.length; r++) {
     var tv = parseFloat(String(rows[r][0]).replace(',', '.'));
@@ -1865,14 +2241,48 @@ function parseRows(rows) {
     for (var c = 0; c < conc.length; c++) { var v = parseFloat(String(rows[r][c + 1] == null ? '' : rows[r][c + 1]).replace(',', '.')); cols[c].push(isFinite(v) ? v : NaN); }
   }
   if (t.length < 5) throw new Error('Fewer than 5 numeric time points found.');
-  return { conc: conc, t: t, cols: cols, heads: head.slice(1).map(function (h) { return String(h == null ? '' : h).trim(); }), skipped: skipped, skipEx: skipEx };
+  var concM = head.slice(1).map(function (hh) { var m = String(hh == null ? '' : hh).match(/(?:^|[_\s,;-])(?:m0|mo)\s*[:=]\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)/); return m && parseFloat(m[1]) > 0 ? parseFloat(m[1]) : null; });
+  return { conc: conc, concM: concM.some(function (v) { return v != null; }) ? concM : null, t: t, cols: cols, heads: head.slice(1).map(function (h) { return String(h == null ? '' : h).trim(); }), skipped: skipped, skipEx: skipEx };
+}
+// header concentration of column ci in the page unit: m0 from an AmyloFit name (molar, m0:3e-6) if present, else the number read from the header
+function concRawOf(tb, ci) {
+  if (tb.concM === undefined) tb.concM = tb.heads && tb.heads.some(function (hh) { return /(?:^|[_\s,;-])(?:m0|mo)\s*[:=]/.test(hh); }) ? tb.heads.map(function (hh) { var m = String(hh).match(/(?:^|[_\s,;-])(?:m0|mo)\s*[:=]\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)/); return m && parseFloat(m[1]) > 0 ? parseFloat(m[1]) : null; }) : null;   // tables saved before 2026-11-29
+  var cM = tb.concM && tb.concM[ci]; return cM > 0 ? +(cM / parseFloat($('concUnit').value)).toPrecision(12) : tb.conc[ci]; }
+// Automatic plateau (2026-11-29; what is done by hand in AmyloFit): the curve is smoothed (running median + mean over
+// ~1/80 of its points, at least 5); the steepest rise before the maximum is found; the plateau starts where the slope has
+// fallen below 10 % of that maximum for a whole smoothing window; plateau level = smoothed value there. The plateau is
+// kept while the smoothed signal stays within ±3 % of the amplitude of that level, for at most the time from the steepest
+// point to the plateau start (at least 5 points); everything later is cut, so a later decline (photobleaching,
+// depolymerisation) or slow drift does not enter the normalisation or the fit. Baseline = mean of the first Avg. pts points. Returns null (normal baseline -> last points
+// normalisation) if no clear rise is found (amplitude < 5 × noise).
+function plateauCut(t, y, np) {
+  var n = y.length; if (n < 12) return null;
+  var w = Math.max(5, Math.round(n / 80)); if (w % 2 === 0) w++; var h = (w - 1) / 2;
+  var med = y.map(function (v, i) { var a = y.slice(Math.max(0, i - h), Math.min(n, i + h + 1)).slice().sort(function (p, q) { return p - q; }); return a[a.length >> 1]; });
+  var ys = med.map(function (v, i) { var a = med.slice(Math.max(0, i - h), Math.min(n, i + h + 1)); return a.reduce(function (p, q) { return p + q; }, 0) / a.length; });
+  var k = Math.max(1, Math.min(np, Math.floor(n / 3))), base = 0; for (var i = 0; i < k; i++) base += y[i] / k;
+  var iMax = 0; for (i = 1; i < n; i++) if (ys[i] > ys[iMax]) iMax = i;
+  var A = ys[iMax] - base; if (!(A > 0)) return null;
+  var noise = Math.sqrt(y.reduce(function (p, v, j) { return p + (v - med[j]) * (v - med[j]); }, 0) / n);
+  if (A < 5 * noise) return null;
+  var sl = ys.map(function (v, j) { var a = Math.max(0, j - h), b = Math.min(n - 1, j + h); return t[b] > t[a] ? (ys[b] - ys[a]) / (t[b] - t[a]) : 0; });
+  var iS = 0; for (i = 1; i <= iMax; i++) if (sl[i] > sl[iS]) iS = i;
+  if (!(sl[iS] > 0)) return null;
+  var knee = -1, run = 0;
+  for (i = iS + 1; i < n; i++) { if (sl[i] < 0.1 * sl[iS]) { run++; if (run >= w) { knee = i - w + 1; break; } } else run = 0; }
+  if (knee < 0) return null;                          // never levels off: keep the whole curve (old behaviour)
+  var plat = ys[knee], keep = Math.max(t[knee] - t[iS], 0), iEnd = knee;
+  while (iEnd < n - 1 && (iEnd - knee < 5 || (t[iEnd + 1] <= t[knee] + keep && Math.abs(ys[iEnd + 1] - plat) <= 0.03 * A))) iEnd++;
+  return { base: base, plat: plat, iEnd: iEnd, knee: knee };
 }
 function buildCurves() {
   if (fitting) { if (worker) { worker.terminate(); worker = null; } fitIdle(); }   // data changed: abandon a running fit
   var tb = S.table; if (!tb) return;
   var unit = parseFloat($('concUnit').value), mode = $('norm').value, np = Math.max(1, parseInt($('normPts').value, 10) || 3);
-  var curves = [], repCount = {}, excl = S.excl || {}, dropped = [], levels = [];
-  tb.conc.forEach(function (cRaw, ci) {
+  var curves = [], repCount = {}, excl = S.excl || {}, dropped = [], levels = [], nohead = [], trims = [], noplat = [], mode0 = mode;
+  tb.conc.forEach(function (cRaw0, ci) {
+    var cRaw = concRawOf(tb, ci);
+    if (!(cRaw > 0)) { nohead.push(ci); return; }      // no concentration in the header (condition names: AmyloFit models only)
     var conc = cRaw * unit, pts = [], key0 = conc.toPrecision(6);
     repCount[key0] = (repCount[key0] || 0) + 1;          // replicate number counts every column of this concentration
     if (excl[ci]) return;
@@ -1881,8 +2291,15 @@ function buildCurves() {
     if (pts.length < 5) { dropped.push({ col: ci, conc: cRaw, n: pts.length }); return; }
     var t = pts.map(function (p) { return p[0]; }), y = pts.map(function (p) { return p[1]; });
     var kq = Math.max(1, Math.min(np, Math.floor(y.length / 3))), mean = function (a) { return a.reduce(function (s, v) { return s + v; }, 0) / a.length; };
-    levels.push({ col: ci, conc: cRaw, base: mean(y.slice(0, kq)), plat: mean(y.slice(-kq)) });
+    levels.push({ col: ci, conc: cRaw, base: mean(y.slice(0, kq)), plat: mean(y.slice(-kq)), first: y[0] });
     var t0 = t[0]; if (t0 < 0) t = t.map(function (v) { return v - t0; });
+    if (mode === 'auto') {                             // 2026-11-29: plateau found automatically; later decline / drift cut off
+      var pc = plateauCut(t, y, np);
+      if (pc) {
+        if (pc.iEnd < t.length - 1) { trims.push({ col: ci, conc: cRaw, tEnd: t[pc.iEnd], tLast: t[t.length - 1] }); t = t.slice(0, pc.iEnd + 1); y = y.slice(0, pc.iEnd + 1); }
+        var dA = pc.plat - pc.base || 1; y = y.map(function (v) { return (v - pc.base) / dA; });
+      } else { noplat.push({ col: ci, conc: cRaw }); mode = 'each'; }
+    }
     if (mode === 'each') {
       var k = Math.min(np, Math.floor(y.length / 3));
       var base = y.slice(0, k).reduce(function (s, v) { return s + v; }, 0) / k;
@@ -1890,31 +2307,35 @@ function buildCurves() {
       var d = plat - base || 1; y = y.map(function (v) { return (v - base) / d; });
     }
     curves.push({ conc: conc, concRaw: cRaw, t: t, y: y, rep: repCount[key0], col: ci });
+    mode = mode0;
   });
   var concs = []; curves.forEach(function (c) { if (concs.indexOf(c.conc) < 0) concs.push(c.conc); });
   concs.sort(function (a, b) { return a - b; });
-  S.curves = curves; S.concs = concs; S.colors = concColors(concs.length); S.dropped = dropped; S.levels = levels;
+  S.curves = curves; S.concs = concs; S.colors = concColors(concs.length); S.dropped = dropped; S.levels = levels; S.nohead = nohead; S.trims = trims; S.noplat = noplat;
   var unitLbl = $('concUnit').selectedOptions[0].textContent;
   curves.forEach(function (c) { c.label = fmtConc(c.concRaw) + ' ' + unitLbl + ' · rep ' + c.rep; });
   var nrep = concs.map(function (c) { return curves.filter(function (k) { return k.conc === c; }).length; });
   renderCurveList(); renderDataCheck();
   if (!curves.length) { $('dataInfo').textContent = (S.dataName ? S.dataName + ': ' : '') + 'no curve selected for fitting.'; return; }
+  var nCond = {}; curves.forEach(function (c) { nCond[c.conc + '|' + String((tb.heads || [])[c.col] || '').trim()] = 1; }); nCond = Object.keys(nCond).length;
+  if (nCond > concs.length) { $('dataInfo').textContent = (S.dataName ? S.dataName + ': ' : '') + curves.length + ' curves, ' + concs.length + ' monomer concentrations, ' + nCond + ' conditions (column names; same name = replicates). Seeds and inhibitors are fitted with the AmyloFit models (Mechanism list).'; return; }
   $('dataInfo').textContent = (S.dataName ? S.dataName + ': ' : '') + curves.length + ' curves, ' + concs.length + ' concentrations, ' + Math.min.apply(null, nrep) + (Math.min.apply(null, nrep) === Math.max.apply(null, nrep) ? '' : '–' + Math.max.apply(null, nrep)) + ' replicates each.';
 }
 function fmtConc(c) { return String(Math.round(c * 1000) / 1000); }
 // ---- read check (2026-11-28): what was read, what was left out, and anything that looks wrong ----
 function renderDataCheck() {
   var box = $('dataCheck'), tb = S.table;
-  if (!tb) { box.hidden = true; box.innerHTML = ''; return; }
+  if (!tb) { box.hidden = true; box.innerHTML = ''; if ($('dcBadge')) $('dcBadge').textContent = ''; return; }
   var unitLbl = $('concUnit').selectedOptions[0].textContent, tu = $('timeUnit').value, items = [];
-  var colName = function (ci) { return 'column ' + (ci + 2) + ' (' + fmtConc(tb.conc[ci]) + ' ' + unitLbl + ')'; };
+  var colName = function (ci) { return 'column ' + (ci + 2) + ' (' + fmtConc(concRawOf(tb, ci)) + ' ' + unitLbl + ')'; };
   if (S.dropped && S.dropped.length) items.push(['w', S.dropped.length + ' curve' + (S.dropped.length === 1 ? '' : 's') + ' left out: fewer than 5 measured points — ' + S.dropped.map(function (d) { return colName(d.col) + ', ' + d.n + ' point' + (d.n === 1 ? '' : 's'); }).join('; ') + '.']);
+  if (S.nohead && S.nohead.length) items.push(['w', S.nohead.length + ' column' + (S.nohead.length === 1 ? '' : 's') + ' without a positive concentration in the header, e.g. column ' + (S.nohead[0] + 2) + ' “' + escH((tb.heads || [])[S.nohead[0]] || '') + '”: left out of the paper models. Columns named by condition are fitted with the AmyloFit models (Mechanism list).']);
   if (tb.skipped) items.push(['n', tb.skipped + ' row' + (tb.skipped === 1 ? '' : 's') + ' without a numeric time ignored' + (tb.skipEx ? ' (e.g. row ' + tb.skipEx.row + (tb.skipEx.text ? ': “' + escH(tb.skipEx.text) + '”' : '') + ')' : '') + '.']);
   if (tb.heads) {
     var multi = [];
     tb.heads.forEach(function (h, ci) {
       var nums = h.match(/\d+(?:[.,]\d+)?(?:[eE][-+]?\d+)?/g);
-      if (nums && nums.length > 1) multi.push('column ' + (ci + 2) + ' “' + escH(h) + '” read as ' + fmtConc(tb.conc[ci]));
+      if (nums && nums.length > 1 && !(tb.concM && tb.concM[ci])) multi.push('column ' + (ci + 2) + ' “' + escH(h) + '” read as ' + fmtConc(tb.conc[ci]));
     });
     if (multi.length) items.push(['w', 'Header with more than one number — check the concentration: ' + multi.slice(0, 4).join('; ') + (multi.length > 4 ? '; and ' + (multi.length - 4) + ' more' : '') + '.']);
     var U = { n: 1e-9, u: 1e-6, 'µ': 1e-6, 'μ': 1e-6, m: 1e-3, '': 1 }, found = {};
@@ -1927,18 +2348,22 @@ function renderDataCheck() {
   }
   var lv = S.levels || [], mode = $('norm').value;
   if (mode === 'none') {
-    var off = lv.filter(function (l) { return !(l.plat > 0.5 && l.plat < 1.5 && Math.abs(l.base) < 0.3); });
+    var off = lv.filter(function (l) { return !(l.plat > 0.5 && l.plat < 1.5 && Math.abs((l.first != null ? l.first : l.base) - seedStart(tb, l.col)) < 0.3); });   // seeded curves start at M(0)/(M(0) + m0)
     if (off.length) items.push(['w', off.length + ' of ' + lv.length + ' curves do not look normalised (start ≈ 0, end ≈ 1), e.g. ' + colName(off[0].col) + ': start ' + +off[0].base.toPrecision(3) + ', end ' + +off[0].plat.toPrecision(3) + '. Normalisation is set to “Already normalised”; choose “Each curve, baseline → plateau” for raw signals.']);
   } else {
     var dec = lv.filter(function (l) { return !(l.plat > l.base); });
     if (dec.length) items.push(['w', dec.length + ' curve' + (dec.length === 1 ? '' : 's') + ' end lower than they start (decreasing signal), e.g. ' + colName(dec[0].col) + '.']);
   }
+  if (mode === 'auto' && S.trims && S.trims.length) items.push(['n', 'Plateau found automatically: ' + S.trims.length + ' of ' + lv.length + ' curves cut after their plateau (e.g. ' + colName(S.trims[0].col) + ' kept to ' + +S.trims[0].tEnd.toPrecision(3) + ' of ' + +S.trims[0].tLast.toPrecision(3) + ' ' + tu + '). Choose “baseline → last points” to keep every point.']);
+  if (mode === 'auto' && S.noplat && S.noplat.length) items.push(['n', S.noplat.length + ' curve' + (S.noplat.length === 1 ? '' : 's') + ' without a clear plateau (no rise, or still rising at the end), normalised to the last points, e.g. ' + colName(S.noplat[0].col) + '.']);
   var cnt = {}; (S.curves || []).forEach(function (c) { cnt[c.concRaw] = (cnt[c.concRaw] || 0) + 1; });
   var single = Object.keys(cnt).filter(function (k) { return cnt[k] === 1; }).map(Number).sort(function (a, b) { return a - b; });
   if (single.length && single.length === Object.keys(cnt).length) items.push(['n', 'No replicates (every concentration has one curve): the replica fit cannot separate replicate scatter from the concentration dependence.']);
   else if (single.length) items.push(['n', 'Only one curve at ' + single.map(function (c) { return fmtConc(c); }).join(', ') + ' ' + unitLbl + '.']);
   var tmin = Infinity, tmax = -Infinity; (S.curves || []).forEach(function (c) { tmin = Math.min(tmin, c.t[0]); tmax = Math.max(tmax, c.t[c.t.length - 1]); });
   var range = isFinite(tmin) ? 'time ' + +tmin.toPrecision(3) + '–' + +tmax.toPrecision(3) + ' ' + tu + ', ' + tb.t.length + ' time points' : '';
+  var nw = items.filter(function (it) { return it[0] === 'w'; }).length, bd = $('dcBadge');
+  if (bd) { bd.textContent = nw ? '⚠ ' + nw + ' to check' : '✓ read check'; bd.classList.toggle('warn', !!nw); }
   box.hidden = false;
   box.innerHTML = items.length
     ? '<b>Read check</b>' + (range ? ' · ' + range : '') + '<ul>' + items.map(function (it) { return '<li class="' + it[0] + '">' + it[1] + '</li>'; }).join('') + '</ul>'
@@ -1983,7 +2408,9 @@ var AI_INSTRUCTIONS = [
   '0.5,0.03,0.02,0.10,0.08,0.35,0.30',
   '1.0,0.08,0.06,0.41,0.37,0.92,0.88',
   '',
-  'Before returning the file, check that every header cell after A1 is a positive number, every curve has at least 5 measured points, and there are no rows or columns other than time and curves. Then list (a) the units, (b) the concentrations and the number of replicates of each, (c) any curves or values you dropped or could not interpret, and (d) whether the data are raw signal or already normalised to 0-1.'
+  'If the experiments contain seeds (preformed fibrils) or inhibitors, use condition names instead of plain numbers in row 1, in the AmyloFit form <label>_m0:<monomer>_M0:<seed mass>_cd:<inhibitor>, all in mol/L, e.g. hs_m0:3e-6_M0:1e-6_cd:5e-7. Write M0:0 for unseeded and cd:0 for no inhibitor; use the label hs for high seed and Ls for low seed; replicates get exactly the same name. Keep the curves without inhibitor.',
+  '',
+  'Before returning the file, check that every header cell after A1 is a positive number (or a condition name as above), every curve has at least 5 measured points, and there are no rows or columns other than time and curves. Then list (a) the units, (b) the concentrations and the number of replicates of each, (c) any curves or values you dropped or could not interpret, and (d) whether the data are raw signal or already normalised to 0-1.'
 ].join('\n');
 $('aiCopy').addEventListener('click', function () { copyText(AI_INSTRUCTIONS, $('aiCopy')); });
 // ---- curve list (step 1, 2026-11-27): one entry per concentration, replicates inside; ticks choose what is fitted ----
@@ -1992,7 +2419,9 @@ function renderCurveList() {
   $('curveBox').hidden = !tb;
   if (!tb) { box.innerHTML = ''; return; }
   var excl = S.excl || {}, unitLbl = $('concUnit').selectedOptions[0].textContent, groups = [], byKey = {};
-  tb.conc.forEach(function (cRaw, ci) {
+  tb.conc.forEach(function (cRaw0, ci) {
+    var cRaw = concRawOf(tb, ci);
+    if (!(cRaw > 0)) return;
     var k = (+cRaw).toPrecision(6);
     if (!byKey[k]) { byKey[k] = { cRaw: cRaw, cols: [] }; groups.push(byKey[k]); }
     byKey[k].cols.push(ci);
@@ -2003,18 +2432,58 @@ function renderCurveList() {
   box.innerHTML = groups.map(function (g) {
     var on = g.cols.filter(function (ci) { return !excl[ci]; }).length; nUsed += on;
     var c = g.cRaw * parseFloat($('concUnit').value), col = S.concs.indexOf(c) >= 0 ? colorOf(c) : 'transparent';
-    var k = (+g.cRaw).toPrecision(6);
+    var k = (+g.cRaw).toPrecision(6), subs = curveSubgroups(tb, g.cols, unitLbl);
     return '<details class="cgrp" data-k="' + k + '"' + (open[k] ? ' open' : '') + '><summary>' +
       '<input type="checkbox" data-cg="' + g.cols.join(',') + '"' + (on ? ' checked' : '') + (on && on < g.cols.length ? ' data-partial="1"' : '') + ' aria-label="Use ' + fmtConc(g.cRaw) + ' ' + escH(unitLbl) + '">' +
       '<span class="sw" style="background:' + col + '"></span><span class="' + (on ? '' : 'off') + '">m₀ = ' + fmtConc(g.cRaw) + ' ' + escH(unitLbl) + '</span>' +
-      '<span class="cnt">' + on + '/' + g.cols.length + ' replicate' + (g.cols.length === 1 ? '' : 's') + '</span></summary>' +
+      '<span class="cnt">' + on + '/' + g.cols.length + (subs.length > 1 ? ' curves · ' + subs.length + ' conditions' : ' replicate' + (g.cols.length === 1 ? '' : 's')) + '</span></summary>' +
+      (subs.length > 1 ? subs.map(function (sg) {             // several conditions at this m0 (column names differ): one line per condition, replicates inside
+        var son = sg.cols.filter(function (ci) { return !excl[ci]; }).length;
+        return '<div class="csub"><label class="crep csubh"><input type="checkbox" data-cg="' + sg.cols.join(',') + '"' + (son ? ' checked' : '') + (son && son < sg.cols.length ? ' data-partial="1"' : '') + '><span class="' + (son ? '' : 'off') + '">' + escH(sg.label) + '</span></label>' +
+          (sg.cond ? '<div class="ccond">' + sg.cond + '</div>' : '') + '<div class="creps">' + sg.cols.map(function (ci, r) {
+            return '<label title="column ' + (ci + 2) + '"><input type="checkbox" data-cc="' + ci + '"' + (excl[ci] ? '' : ' checked') + '><span class="' + (excl[ci] ? 'off' : '') + '">rep ' + (r + 1) + '</span></label>';
+          }).join('') + '</div></div>';
+      }).join('') :
       g.cols.map(function (ci, r) {
         return '<label class="crep"><input type="checkbox" data-cc="' + ci + '"' + (excl[ci] ? '' : ' checked') + '><span class="' + (excl[ci] ? 'off' : '') + '">rep ' + (r + 1) + '</span><span class="cnt">column ' + (ci + 2) + '</span></label>';
-      }).join('') + '</details>';
+      }).join('')) + '</details>';
   }).join('');
   box.querySelectorAll('input[data-partial]').forEach(function (e) { e.indeterminate = true; });
   $('curveCount').textContent = nUsed + ' of ' + tb.conc.length + ' used';
   $('curveAll').hidden = nUsed === tb.conc.length;
+}
+// conditions inside one m0 group: columns with the same name are replicates of one condition (as in AmyloFit)
+// expected start of a normalised curve: M(0)/(M(0) + m0) for seeded curves (seed mass from the name or the name codes)
+function seedStart(tb, ci) {
+  var nm = String((tb.heads || [])[ci] || ''), v = {}, toks = nm.split(/[-_\s]+/);
+  (S.af ? afRules() : []).forEach(function (r) { if (toks.indexOf(r.tok) >= 0) v[r.p] = r.v; });
+  Object.assign(v, afNameKV(nm));
+  var mo = v.mo != null ? v.mo : concRawOf(tb, ci) * parseFloat($('concUnit').value);
+  return v.M0 > 0 && mo > 0 ? v.M0 / (v.M0 + mo) : 0;
+}
+function curveSubgroups(tb, cols, unitLbl) {
+  var subs = [], by = {}, unit = parseFloat($('concUnit').value);
+  cols.forEach(function (ci) {
+    var nm = String((tb.heads || [])[ci] == null ? '' : tb.heads[ci]).trim() || ('column ' + (ci + 2));
+    if (!by[nm]) { by[nm] = { name: nm, cols: [] }; subs.push(by[nm]); }
+    by[nm].cols.push(ci);
+  });
+  if (subs.length < 2) return subs;
+  var codes = S.af ? afRules() : [];
+  subs.forEach(function (sg) {
+    var kv = afNameKV(sg.name), toks = sg.name.split(/[-_\s]+/), v = {};
+    codes.forEach(function (r) { if (toks.indexOf(r.tok) >= 0) v[r.p] = r.v; });
+    Object.assign(v, kv);
+    var parts = [];
+    if (v.M0 != null) parts.push(v.M0 > 0 ? 'seeds M(0) = ' + fmtConc(v.M0 / unit) + ' ' + unitLbl : 'no seeds');
+    if (v.cd != null) parts.push(v.cd > 0 ? 'inhibitor c<sub>d</sub> = ' + fmtConc(v.cd / unit) + ' ' + unitLbl : 'no inhibitor');
+    if (v.L0 != null) parts.push('L(0) = ' + v.L0);
+    sg.label = afStripKV(sg.name) || sg.name;
+    sg.cond = parts.join(' · ');
+    sg.order = [v.M0 || 0, v.cd || 0];
+  });
+  subs.sort(function (a, b) { return (b.order[0] - a.order[0]) || (b.order[1] - a.order[1]) || a.label.localeCompare(b.label); });
+  return subs;
 }
 function setExcluded(cols, out) {
   if (fitting) { setStatus('A fit is running: stop it before changing the curves.'); renderCurveList(); return; }
@@ -2031,6 +2500,7 @@ $('curveList').addEventListener('change', function (ev) {
   if (t.dataset.cg != null) setExcluded(t.dataset.cg.split(',').map(Number), !t.checked);
   else if (t.dataset.cc != null) setExcluded([+t.dataset.cc], !t.checked);
 });
+$('dcBadge').addEventListener('click', function () { var b = document.querySelector('[data-tip="tipCurves"]'); if (b) b.click(); });
 $('curveAll').addEventListener('click', function () { if (S.table) setExcluded(S.table.conc.map(function (c, i) { return i; }), false); });
 function concLabel(cM) { var unit = parseFloat($('concUnit').value); return fmtConc(cM / unit) + ' ' + $('concUnit').selectedOptions[0].textContent; }
 
@@ -2271,7 +2741,8 @@ DS_CTRL.forEach(function (id) {
 // reading several sheets / files
 function tableFromSheet(ws) {
   var rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' }).filter(function (r) { return r.some(function (v) { return String(v).trim() !== ''; }); });
-  return { table: parseRows(rows.map(function (r) { return r.map(String); })), text: XLSX.utils.sheet_to_csv(ws) };
+  var sr = rows.map(function (r) { return r.map(String); });
+  return { table: parseRows(xyRows(sr) || sr), text: XLSX.utils.sheet_to_csv(ws) };
 }
 function readWorkbook(f, cb) {                      // cb(err, [{name, table, text}], skipped)
   loadXLSX(function (err) {
@@ -2503,6 +2974,27 @@ function modelHalfTime(model, th, conc, u, Tguess) {
   }
   return NaN;
 }
+// lag time as in Fig. 1B of Xue et al. 2008: tangent at t½, extended to y = 0: t_lag = t½ − 0.5/k,
+// k = slope at t½ from a straight line through the points with 0.3 ≤ y ≤ 0.7 (robust to noise; the same
+// estimator is applied to the model curves)
+function lagTime(t, y) {
+  var h = E.halfTime(t, y); if (!isFinite(h)) return NaN;
+  var xs = [], ys = [];
+  for (var i = 0; i < t.length; i++) if (y[i] >= 0.3 && y[i] <= 0.7) { xs.push(t[i]); ys.push(y[i]); }
+  if (xs.length < 3) return NaN;
+  var mx = 0, my = 0; xs.forEach(function (v, k) { mx += v; my += ys[k]; }); mx /= xs.length; my /= xs.length;
+  var sxx = 0, sxy = 0; xs.forEach(function (v, k) { sxx += (v - mx) * (v - mx); sxy += (v - mx) * (ys[k] - my); });
+  var k = sxx > 0 ? sxy / sxx : NaN;
+  return k > 0 ? h - 0.5 / k : NaN;
+}
+function modelLagTime(model, th, conc, u, Tguess) {
+  var T = Tguess;
+  for (var k = 0; k < 8; k++) {
+    var tg = linspace(0, T, 1200), y = E.curveModel(model, th, { conc: conc }, u, tg);
+    if (isFinite(E.halfTime(tg, y))) return lagTime(tg, y); T *= 3;
+  }
+  return NaN;
+}
 function computeDerived() {
   var F = S.fit; if (!F) { S.derived = null; return; }
   var model = F.model, H = F.hier, std = F.std, D = { byConc: {}, curves: [] };
@@ -2584,6 +3076,27 @@ function computeDerived() {
   D.htConc = cg;
   D.htStd = cg.map(function (c) { return modelHalfTime(model, std.theta, c, null, Tg); });
   if (H) D.htPop = cg.map(function (c) { return modelHalfTime(model, H.theta, c, null, Tg); });
+  // replica-fit prediction of the replicate spread of t_lag (lag-time variability panel): mean and SD of t_lag
+  // over u ~ N(0, τ²), normal quadrature on z = u/τ in [-4, 4] (21 nodes); several random effects: their
+  // contributions are added (variances add, mean shifts add)
+  if (H) {
+    var zq = [], wq = [], ws = 0;
+    for (var q = 0; q < 21; q++) { var zz = -4 + 0.4 * q; zq.push(zz); wq.push(Math.exp(-0.5 * zz * zz)); ws += wq[q]; }
+    wq = wq.map(function (w) { return w / ws; });
+    var cv = []; for (var i2 = 0; i2 < 16; i2++) cv.push(cmin / 1.3 * Math.pow(cmax * 1.3 / (cmin / 1.3), i2 / 15));
+    var vm = [], vs = [];
+    cv.forEach(function (c) {
+      var pop = modelLagTime(model, H.theta, c, null, Tg), mean = pop, vr = 0;
+      F.settings.re.forEach(function (name) {
+        var m1 = 0, m2 = 0, ok = true;
+        zq.forEach(function (zz, q) { var u = {}; u[name] = H.tau[name] * zz; var h = modelLagTime(model, H.theta, c, u, Tg); if (!isFinite(h)) ok = false; m1 += wq[q] * h; m2 += wq[q] * h * h; });
+        if (!ok) { mean = NaN; return; }
+        mean += m1 - pop; vr += Math.max(0, m2 - m1 * m1);
+      });
+      vm.push(mean); vs.push(Math.sqrt(vr));
+    });
+    D.htVar = { conc: cv, mean: vm, sd: vs };
+  }
   S.derived = D;
 }
 
@@ -3048,6 +3561,55 @@ function renderHalfTimes() {
   }
 }
 
+// ---------------- lag-time variability plot (as Fig. 1C of Xue et al. 2008) ----------------
+function renderVariability() {
+  var box = $('varPlot'), D = S.derived, tu = $('timeUnit').value;
+  $('varTxt').textContent = ''; $('varCap').textContent = '';
+  if (!S.curves.length) { box.innerHTML = ''; return; }
+  var by = {};
+  S.curves.forEach(function (c) { var h = lagTime(c.t, c.y); if (isFinite(h) && h > 0) (by[c.conc] = by[c.conc] || []).push(h); });
+  var g = Object.keys(by).map(Number).filter(function (c) { return by[c].length >= 2; }).map(function (c) {
+    var v = by[c], n = v.length, mu = v.reduce(function (a, b) { return a + b; }, 0) / n;
+    var sd = Math.sqrt(v.reduce(function (a, b) { return a + (b - mu) * (b - mu); }, 0) / (n - 1));
+    return { c: c, n: n, mean: mu, sd: sd, seM: sd / Math.sqrt(n), seS: sd / Math.sqrt(2 * (n - 1)) };
+  });
+  if (g.length < 2) { box.innerHTML = '<p class="empty">Needs at least two concentrations with two or more replicates.</p>'; return; }
+  // free linear fit SD = a + b·mean (unweighted, as in Xue et al. 2008)
+  var mx = 0, my = 0; g.forEach(function (p) { mx += p.mean; my += p.sd; }); mx /= g.length; my /= g.length;
+  var sxx = 0, sxy = 0; g.forEach(function (p) { sxx += (p.mean - mx) * (p.mean - mx); sxy += (p.mean - mx) * (p.sd - my); });
+  var b = sxx > 0 ? sxy / sxx : NaN, a = my - b * mx;
+  if (isFinite(b)) $('varTxt').textContent = 'slope ' + b.toFixed(3) + ', intercept ' + a.toFixed(2) + ' ' + tu;
+  var V = D && D.htVar, xm = 0, ym = 0;
+  g.forEach(function (p) { xm = Math.max(xm, p.mean + p.seM); ym = Math.max(ym, p.sd + p.seS); });
+  if (V) V.mean.forEach(function (v, k) { if (isFinite(v) && isFinite(V.sd[k]) && v <= xm * 1.15) { ym = Math.max(ym, V.sd[k]); } });
+  var xr = [0, xm * 1.08], yr = [0, ym * 1.15];
+  var W = Math.max(260, box.clientWidth || 400), Ht = 230, m = { l: 52, r: 12, t: 10, b: 42 };
+  var fr = frame(box, W, Ht, m, xr, yr, { xlabel: 'Mean t_lag (' + tu + ')', ylabel: 'SD of t_lag (' + tu + ')', aria: 'Replicate spread of the lag time versus its mean', nx: 6, ny: 5 });
+  var X = fr.X, Y = fr.Y, svg = fr.svg;
+  var clipX = function (x) { return Math.max(xr[0], Math.min(xr[1], x)); };
+  if (isFinite(b)) {
+    var x0 = 0, x1 = xr[1], y0 = a + b * x0, y1 = a + b * x1;
+    if (y0 < 0 && b > 0) { x0 = -a / b; y0 = 0; }
+    svg.appendChild(svgEl('line', { x1: X(x0), y1: Y(Math.min(y0, yr[1])), x2: X(x1), y2: Y(Math.min(y1, yr[1])), stroke: 'var(--ink-2)', 'stroke-width': 1.6, 'stroke-dasharray': '4 4' }));
+  }
+  if (V) {
+    var o = V.mean.map(function (v, k) { return k; }).filter(function (k) { return isFinite(V.mean[k]) && isFinite(V.sd[k]) && V.mean[k] <= xr[1] && V.sd[k] <= yr[1]; }).sort(function (p, q) { return V.mean[p] - V.mean[q]; });
+    svg.appendChild(svgEl('path', { d: pathD(o.map(function (k) { return V.mean[k]; }), o.map(function (k) { return V.sd[k]; }), X, Y), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.2 }));
+  }
+  g.forEach(function (p) {
+    var col = colorOf(p.c);
+    svg.appendChild(svgEl('line', { x1: X(clipX(p.mean - p.seM)), x2: X(clipX(p.mean + p.seM)), y1: Y(p.sd), y2: Y(p.sd), stroke: col, 'stroke-width': 1.3 }));
+    svg.appendChild(svgEl('line', { x1: X(p.mean), x2: X(p.mean), y1: Y(Math.max(0, p.sd - p.seS)), y2: Y(Math.min(yr[1], p.sd + p.seS)), stroke: col, 'stroke-width': 1.3 }));
+    svg.appendChild(svgEl('circle', { cx: X(p.mean), cy: Y(p.sd), r: 4, fill: col, stroke: 'var(--surface)', 'stroke-width': 1.5 }));
+  });
+  var items = [[V ? 'Replica fit (prediction)' : null, 'var(--accent)', 'none'], ['Linear fit to data', 'var(--ink-2)', '4 4']].filter(function (x) { return x[0]; });
+  var lg = svgEl('g', { transform: 'translate(' + (m.l + 10) + ',' + (m.t + 10) + ')' });
+  items.forEach(function (it, k) { lg.appendChild(svgEl('line', { x1: 0, x2: 18, y1: k * 16, y2: k * 16, stroke: it[1], 'stroke-width': 2, 'stroke-dasharray': it[2] })); var t = svgEl('text', { x: 24, y: k * 16 + 4 }); t.textContent = it[0]; lg.appendChild(t); });
+  svg.appendChild(lg);
+  $('varCap').textContent = 'One point per concentration: mean and SD of the lag time over its replicates (t_lag = t½ − 0.5/slope at t½, as Fig. 1B of Xue et al. 2008; bars: standard errors, SE of the SD = SD/√(2(n−1))). ' +
+    (V ? 'Blue line: spread predicted by the replica fit from τ alone; the SDs are not fitted.' : 'Run a replica fit to add the model prediction.');
+}
+
 // ---------------- replicate effects plot ----------------
 function renderEffects() {
   var box = $('effPlot'), sel = $('effSel'), F = S.fit, H = F && F.hier, D = S.derived;
@@ -3129,7 +3691,7 @@ $('copyReg').addEventListener('click', function () {
 function renderAll() {
   S.colors = concColors(S.concs.length);
   if (!(S.fit && S.fit.hier) && S.view === 'reg') S.view = 'raw';
-  renderChips(); syncToolbar(); renderMain(); renderParams(); renderHalfTimes(); renderEffects(); renderFigure();
+  renderChips(); syncToolbar(); renderMain(); renderParams(); renderHalfTimes(); renderVariability(); renderEffects(); renderFigure();
 }
 var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(renderAll, 120); });
 if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll); } catch (e) { } }
@@ -3184,7 +3746,8 @@ document.addEventListener('click', function (ev) {
 // Display only: these functions read finished fits; they never change data, options or fits.
 // ======================================================================================
 var HIST = [], HIST_N = 0;           // every finished fit in this session
-var ROWS = [];                       // figure rows: {key, label, rec, source}
+var ROWS = [];                       // figure rows: {key, label, rec, source}; one figure per page visit, across sessions and projects
+var FIG_STARTED = false;
 var CUR = { fit: null, rec: null };  // record of the current fit (built once, on demand)
 
 function figBaseName(name) { return String(name || 'dataset').replace(/\.[^.]+$/, '').replace(/_HTML$/i, '').replace(/[^\w+().-]+/g, '_'); }
@@ -3251,6 +3814,7 @@ function histByN(n) { n = +n; for (var i = 0; i < HIST.length; i++) if (HIST[i].
 
 // ---- figure rows ----
 function addRow(rec, label, source) {
+  if (typeof WS !== 'undefined' && WS.sess) source = (WS.proj ? WS.proj + ' / ' : '') + WS.sess + ' › ' + (source || '');
   ROWS.push({ key: Date.now() + Math.random(), label: label || rec.label || rec.id, rec: rec, source: source });
   renderFigure();
 }
@@ -3488,6 +4052,16 @@ $('figRows').addEventListener('click', function (ev) {
   else return;
   renderFigure();
 });
+$('figRows').addEventListener('input', function (ev) {      // live: the figure follows while typing (2026-11-29)
+  var t = ev.target; if (t.dataset.rlabel == null || !t.value.trim()) return;
+  ROWS[+t.dataset.rlabel].label = t.value.trim(); clearTimeout(CUR.rowTimer);
+  CUR.rowTimer = setTimeout(function () { try { $('figPreview').innerHTML = FIGURE_EXPORT.renderFigureSVG(ROWS.map(function (r) { return { rec: r.rec, label: r.label }; })); renderTable(); } catch (e) {} }, 250);
+});
+$('figPreview').addEventListener('click', function (ev) {     // click a row title in the figure -> edit its name
+  var g = ev.target.closest && ev.target.closest('[data-rowtitle]'); if (!g) return;
+  var k = g.getAttribute('data-rowtitle'), inp = k === '' ? $('figLabel') : document.querySelector('#figRows input[data-rlabel="' + k + '"]');
+  if (inp) { inp.scrollIntoView({ block: 'center' }); inp.focus(); inp.select(); }
+});
 $('figRows').addEventListener('change', function (ev) {
   var t = ev.target; if (t.dataset.rlabel == null) return;
   ROWS[+t.dataset.rlabel].label = t.value.trim() || ROWS[+t.dataset.rlabel].label; renderFigure();
@@ -3569,10 +4143,7 @@ function wsSnapshot() {
     history: { n: HIST_N, list: HIST.map(function (h) {
       return { n: h.n, when: h.when, dataName: h.dataName, id: h.id, fit: fid(h.fit), curves: h.curves, dataSettings: h.dataSettings, rows: h.rows, dataSha: h.dataSha };
     }) },                                            // results records (≈1.5 MB each) are rebuilt from the fits when the session is opened
-    rows: ROWS.map(function (r) {
-      var h = HIST.filter(function (x) { return x.rec === r.rec; })[0];
-      return h ? { key: r.key, label: r.label, hist: h.n, source: r.source } : { key: r.key, label: r.label, rec: r.rec, source: r.source };
-    }),
+    rows: [],                                        // figure rows are not stored in sessions any more (one figure per page visit)
     fits: fits
   };
 }
@@ -3587,19 +4158,18 @@ function wsApply(s) {                                 // rebuild the page from a
     Object.keys(c).forEach(function (id) { var e = $(id); if (!e || e.type === 'file') return; if (e.type === 'checkbox' || e.type === 'radio') e.checked = !!c[id]; else e.value = c[id]; });
     var v = s.view || {};
     S.view = v.view || 'raw'; S.reg = v.reg || 'warp'; S.start = v.start || {};
-    if (s.figure) {
+    if (s.figure && !FIG_STARTED) {                 // text sizes and aspect: from the first session opened in this visit only
       if (s.figure.fonts) FIGURE_EXPORT.setFontSizes(s.figure.fonts); else FIGURE_EXPORT.resetFontSizes();
       $('figAspect').value = s.figure.aspect || ''; FIGURE_EXPORT.setAspect(parseAspect($('figAspect').value));
     }
+    FIG_STARTED = true;
     fillFontBoxes();
     HIST = ((s.history && s.history.list) || []).map(function (h) { h.fit = fit(h.fit); h.when = h.when instanceof Date ? h.when : new Date(h.when); return h; }).filter(function (h) { return h.fit; });
     HIST_N = (s.history && s.history.n) || HIST.reduce(function (m, h) { return Math.max(m, h.n); }, 0);
     HIST.forEach(function (h) { h.rec = null; });
-    ROWS = (s.rows || []).map(function (r) {
-      if (r.rec) return r;
-      var h = HIST.filter(function (x) { return x.n === r.hist; })[0];
-      return h ? { key: r.key, label: r.label, rec: recordOf(h), source: r.source } : null;
-    }).filter(Boolean);
+    // figure rows (2026-11-29): one figure for the whole page visit, across sessions and projects. It starts empty when
+    // the page is opened and is not replaced when another session or project is opened; rows stay until removed or Clear.
+    // (Rows stored in older session files are ignored.)
     CUR.fit = null; CUR.rec = null;
     syncModelUI();
     if (s.datasets && s.datasets.list && s.datasets.list.length) {
@@ -3820,6 +4390,1079 @@ async function wsInit() {                             // true if a session was o
   try { if ((await h.queryPermission({ mode: 'readwrite' })) === 'granted') { await wsConnect(h); return true; } } catch (e) { }
   $('wsOff').hidden = false; return false;
 }
+
+// ======================================================================================
+// AmyloFit models: seeds and inhibitors (added 2026-11-29)
+// The Mechanism list also offers AmyloFit's analytic models (ENGINE.AFM), with AmyloFit's switches: Only unseeded
+// data, Inhibition model, monomer inhibition, and its parameter types (Global fit, Global const, Const, Fit, Group
+// fit). Curves are grouped into entries by their column name (replicates share a name); the conditions of each
+// entry (m0, M(0), c_d, …) come from the name (key:value, AmyloFit naming), from user name codes or from the table.
+// The standard fit is AmyloFit's least-squares fit; the replica fit gives each replicate its own primary nucleation
+// constant (kn·e^u, or k+kn·e^u unseeded). The paper models and their code paths are not changed.
+// ======================================================================================
+var AF_CONC = { mo: 1, M0: 1, cd: 1, KS: 1, KIE: 1, KIP: 1, KIS: 1, KIM: 1 };
+var AF_RATE = { kp: 1, kn: 1, k2: 1, km: 1, kptimeskn: 1, kptimesk2: 1, kptimeskm: 1, KS: 1 };
+var AF_LBL = { mo: 'm<sub>0</sub>', L0: 'L(0)', M0: 'M(0)', kn: 'k<sub>n</sub>', nc: 'n<sub>c</sub>', k2: 'k<sub>2</sub>', n2: 'n<sub>2</sub>', kp: 'k<sub>+</sub>',
+  km: 'k<sub>−</sub>', kptimeskn: 'k<sub>+</sub>k<sub>n</sub>', kptimesk2: 'k<sub>+</sub>k<sub>2</sub>', kptimeskm: 'k<sub>+</sub>k<sub>−</sub>', KS: 'K<sub>S</sub>',
+  KIE: 'K<sub>I,E</sub>', KIP: 'K<sub>I,P</sub>', KIS: 'K<sub>I,S</sub>', KIM: 'K<sub>I,M</sub>', cd: 'c<sub>d</sub>' };
+var AF_TXT = { mo: 'initial monomer concentration', L0: 'average seed length (monomers per fibril); P(0) = M(0)/L(0)', M0: 'seed (fibril) mass concentration',
+  kn: 'primary nucleation', nc: 'reaction order of primary nucleation', k2: 'secondary nucleation', n2: 'reaction order of secondary nucleation', kp: 'elongation',
+  km: 'fragmentation', kptimeskn: 'k₊ × kₙ (unseeded)', kptimesk2: 'k₊ × k₂ (unseeded)', kptimeskm: 'k₊ × k₋ (unseeded)',
+  KS: 'saturation concentration of secondary nucleation (AmyloFit: KM)', KIE: 'inhibitor dissociation constant, fibril ends (elongation)',
+  KIP: 'inhibitor dissociation constant, primary nucleation sites', KIS: 'inhibitor dissociation constant, fibril surface (secondary nucleation)',
+  KIM: 'inhibitor dissociation constant, monomer', cd: 'free inhibitor concentration' };
+var AF_TYPES = [['globalfit', 'Global fit'], ['globalconst', 'Global const'], ['const', 'Const (per entry)'], ['fit', 'Fit (per entry)'], ['groupfit', 'Group fit']];
+var AF_LAST_INH = null;
+function afNew(prev) {
+  return { rules: prev ? prev.rules || '' : '', ptype: prev ? Object.assign({}, prev.ptype) : {}, pval: prev ? Object.assign({}, prev.pval) : {},
+    cond: {}, grp: {}, fit: null, hide: {}, seed: {}, filter: prev ? prev.filter || '' : '' };
+}
+S.af = afNew(null);
+function afOn() { return String($('mech').value).indexOf('af:') === 0; }
+function afBaseName() { return String($('mech').value).slice(3); }
+function afModel() { return E.AFM.name(afBaseName(), $('afNoseed').checked, $('afInhib').value, $('afMon').checked); }
+function afUnitC() { return parseFloat($('concUnit').value); }
+function afUnitL() { return $('concUnit').selectedOptions[0].textContent; }
+function afDefault(p) {
+  var b = afBaseName();
+  return { kp: b === 'elon_frag_sec' ? 1e7 : 1e8, kn: 1, k2: b === 'elon_frag_sec' ? 1e6 : 1e7, km: 1, kptimeskn: 1e7, kptimesk2: 1e16, kptimeskm: 1e7, KS: 1e-5,
+    L0: 1000, M0: 0, mo: 1e-6, nc: 2, n2: 2, KIE: 1e-5, KIP: 1e-5, KIS: 1e-5, KIM: 1e-5, cd: 0 }[p];
+}
+function afType(p) {
+  var t = S.af.ptype[p]; if (t) return t;
+  if (p === 'mo' || p === 'M0' || p === 'cd') return 'const';
+  if (p === 'L0' || p === 'nc' || p === 'n2') return 'globalconst';
+  if (AF_RATE[p]) return $('afInhib').value !== 'none' ? 'globalconst' : 'globalfit';
+  return 'globalfit';
+}
+function afVal(p) { var v = S.af.pval[p]; return v != null && isFinite(v) ? v : afDefault(p); }
+function afUnitHTML(p) {
+  var tu = $('timeUnit').value, s = function (x) { return '<sup>' + x + '</sup>'; };
+  if (AF_CONC[p]) return escH(afUnitL());
+  return { kp: 'M' + s('−1') + ' ' + tu + s('−1'), kn: 'M' + s('1−n<sub>c</sub>') + ' ' + tu + s('−1'), k2: 'M' + s('−n<sub>2</sub>') + ' ' + tu + s('−1'), km: tu + s('−1'),
+    kptimeskn: 'M' + s('−n<sub>c</sub>') + ' ' + tu + s('−2'), kptimesk2: 'M' + s('−n<sub>2</sub>−1') + ' ' + tu + s('−2'), kptimeskm: 'M' + s('−1') + ' ' + tu + s('−2') }[p] || '';
+}
+function afUnitTxt(p) {
+  var tu = $('timeUnit').value;
+  if (AF_CONC[p]) return 'M';
+  return { kp: 'M^-1 ' + tu + '^-1', kn: 'M^(1-nc) ' + tu + '^-1', k2: 'M^(-n2) ' + tu + '^-1', km: tu + '^-1', kptimeskn: 'M^(-nc) ' + tu + '^-2',
+    kptimesk2: 'M^(-n2-1) ' + tu + '^-2', kptimeskm: 'M^-1 ' + tu + '^-2' }[p] || '';
+}
+// values on screen: concentrations in the chosen unit, everything else as stored
+function afShow(p, v) { return v == null || !isFinite(v) ? '' : String(+(AF_CONC[p] ? v / afUnitC() : v).toPrecision(6)); }
+function afRead(p, s) { var v = parseFloat(String(s).replace(',', '.')); return isFinite(v) ? (AF_CONC[p] ? v * afUnitC() : v) : NaN; }
+
+// ---- entries (curves with the same column name) and their conditions ----
+function afEntries() {
+  var tb = S.table; if (!tb) return [];
+  var heads = tb.heads || tb.conc.map(String), list = [], idx = {};
+  heads.forEach(function (h, ci) {
+    var k = String(h == null ? '' : h).trim();
+    if (/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(k)) k = String(parseFloat(k));
+    if (!k) k = 'column ' + (ci + 2);
+    if (!(k in idx)) { idx[k] = list.length; list.push({ key: k, cols: [] }); }
+    list[idx[k]].cols.push(ci);
+  });
+  return list;
+}
+var AF_KEYMAP = { m0: 'mo', mo: 'mo', M0: 'M0', L0: 'L0', cd: 'cd', KM: 'KS' };
+function afNameKV(name) {                             // AmyloFit naming: prefix_parameter1:value1_parameter2:value2 (molar)
+  var o = {}, re = /(?:^|[_\s,;-])([A-Za-z][A-Za-z0-9]*)\s*[:=]\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)/g, m;
+  while ((m = re.exec(name))) { var k = AF_KEYMAP[m[1]] || m[1]; if (AF_TXT[k]) o[k] = parseFloat(m[2]); }
+  return o;
+}
+function afRules() {                                  // name codes: one per line, "code = parameter value" (value in the page units)
+  var out = [];
+  String(S.af.rules || '').split(/\n/).forEach(function (line) {
+    var m = line.replace(/#.*/, '').match(/^\s*(\S+)\s*[=:]\s*([A-Za-z][A-Za-z0-9]*)\s+([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*$/);
+    if (!m) return;
+    var p = AF_KEYMAP[m[2]] || m[2]; if (!AF_TXT[p]) return;
+    out.push({ tok: m[1], p: p, v: afRead(p, m[3]) });
+  });
+  return out;
+}
+function afHeaderConc(name) {
+  var m = String(name).match(/^\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*([nuµμm]?M)?\s*$/);
+  if (!m) return null;
+  var U = { nM: 1e-9, uM: 1e-6, 'µM': 1e-6, 'μM': 1e-6, mM: 1e-3, M: 1 };
+  return parseFloat(m[1]) * (m[2] ? U[m[2]] : afUnitC());
+}
+// fill the conditions of an entry: key:value in the name > name codes > plain number header (m0) > defaults
+function afFill(name, overwrite) {
+  var c = S.af.cond[name] || (S.af.cond[name] = {}), found = {};
+  var hc = afHeaderConc(name); if (hc != null) found.mo = hc;
+  var toks = String(name).split(/[-_\s]+/);
+  afRules().forEach(function (r) { if (toks.indexOf(r.tok) >= 0) found[r.p] = r.v; });
+  Object.assign(found, afNameKV(name));
+  if (found.M0 == null && (overwrite || c.M0 == null)) found.M0 = 0;
+  if (found.cd == null && (overwrite || c.cd == null)) found.cd = 0;
+  Object.keys(found).forEach(function (p) { if (overwrite || c[p] == null) c[p] = found[p]; });
+  return c;
+}
+function afCond(name, p) {
+  var c = S.af.cond[name] || afFill(name, false);
+  if (c[p] != null && isFinite(c[p])) return c[p];
+  if (p === 'M0' || p === 'cd') return 0;
+  return p === 'mo' ? NaN : afVal(p);
+}
+function afGroup(name, p) { var g = S.af.grp[name]; return g && g[p] != null ? g[p] : 1; }
+// curves for the current model (normalised as set under Data format; seeded curves start at M(0)/(M(0) + m0))
+function afCurves() {
+  var tb = S.table; if (!tb) return [];
+  var mode = $('norm').value, np = Math.max(1, parseInt($('normPts').value, 10) || 3), ex = S.excl || {};
+  var nm = afModel(), d = E.AFM.parse(nm), params = E.AFM.params(nm) || [], out = [];
+  afEntries().forEach(function (en, ei) {
+    en.cols.forEach(function (ci, r) {
+      if (ex[ci]) return;
+      var pts = []; tb.t.forEach(function (tv, i) { var v = tb.cols[ci][i]; if (isFinite(v) && isFinite(tv)) pts.push([tv, v]); });
+      if (pts.length < 5) return;
+      pts.sort(function (a, b) { return a[0] - b[0]; });
+      var t = pts.map(function (p) { return p[0]; }), y = pts.map(function (p) { return p[1]; });
+      var t0 = t[0]; if (t0 < 0) t = t.map(function (v) { return v - t0; });
+      var mo = afCond(en.key, 'mo'), M0 = d && !d.noseed ? afCond(en.key, 'M0') : 0, y0 = M0 > 0 && mo > 0 ? M0 / (M0 + mo) : 0;
+      var pc = mode === 'auto' && !(y0 > 0) ? plateauCut(t, y, np) : null;   // seeded curves: plateau cut not used
+      if (pc) {
+        if (pc.iEnd < t.length - 1) { t = t.slice(0, pc.iEnd + 1); y = y.slice(0, pc.iEnd + 1); }
+        var dA = pc.plat - pc.base || 1; y = y.map(function (v) { return (v - pc.base) / dA; });
+      } else if (mode === 'each' || mode === 'auto') {
+        var k = Math.min(np, Math.floor(y.length / 3)), base = 0, plat = 0;
+        for (var i = 0; i < k; i++) { base += y[i] / k; plat += y[y.length - 1 - i] / k; }
+        var dd = plat - base || 1; y = y.map(function (v) { return y0 + (1 - y0) * (v - base) / dd; });
+      }
+      var cond = { mo: mo, M0: M0, cd: afCond(en.key, 'cd') }, grp = {};
+      params.forEach(function (p) { var ty = afType(p); if (ty === 'const') cond[p] = afCond(en.key, p); if (ty === 'groupfit') grp[p] = afGroup(en.key, p); });
+      out.push({ conc: mo, t: t, y: y, ei: ei, gkey: String(ei), cond: cond, grp: grp, col: ci, rep: r + 1, name: en.key });
+    });
+  });
+  return out;
+}
+
+// ---- model controls ----
+function afSync() {
+  var on = afOn();
+  document.body.classList.toggle('af-on', on); $('afCtl').hidden = !on;
+  if (!on) {
+    var m = $('mech').value;
+    if ($('model').value !== m) { $('model').value = m; $('model').dispatchEvent(new Event('change', { bubbles: true })); }
+    if (afSync.was && S.table && !fitting) { buildCurves(); renderAll(); }   // back from the AmyloFit models: paper data summary
+    afSync.was = false; syncModelTip(); return;
+  }
+  afSync.was = true;
+  var base = afBaseName(), hasSec = base.indexOf('sec') >= 0, sat = base === 'elon_secsat', sel = $('afInhib');
+  Array.prototype.forEach.call(sel.options, function (o) { var ok = o.value === 'none' || (!sat && (hasSec || o.value.indexOf('sec') < 0)); o.disabled = !ok; o.hidden = !ok; });
+  if (sel.selectedOptions[0] && sel.selectedOptions[0].disabled) sel.value = 'none';
+  $('afInhibNote').hidden = !sat;
+  var inh = sel.value;
+  $('afMonL').hidden = inh === 'none' || inh === 'inhib_mon'; if ($('afMonL').hidden) $('afMon').checked = false;
+  var inhOn = inh !== 'none';                          // AmyloFit: with inhibition the aggregation constants become global constants
+  if (AF_LAST_INH !== null && AF_LAST_INH !== inhOn) Object.keys(AF_RATE).forEach(function (p) { var t = S.af.ptype[p]; if (t === 'globalfit' || t === 'globalconst') S.af.ptype[p] = inhOn ? 'globalconst' : 'globalfit'; });
+  AF_LAST_INH = inhOn;
+  afTip(); afRender();
+}
+function afTip() {
+  if (!afOn()) return;
+  var nm = afModel(), ps = E.AFM.params(nm) || [];
+  $('tipModel').innerHTML = '<b>' + escH($('mech').selectedOptions[0].textContent) + '</b> · AmyloFit model <code>' + escH(nm) + '</code>' +
+    '<p>Analytic integrated rate law of AmyloFit (Meisl et al., Nat. Protoc. 2016; inhibition: AmyloFit inhibitor protocol and its SI), for seeded and unseeded data. ' +
+    'Curve: normalised aggregate mass (m<sub>tot</sub> − m(t))/m<sub>tot</sub>, m<sub>tot</sub> = m<sub>0</sub> + M(0); a seeded curve starts at M(0)/(M(0) + m<sub>0</sub>).</p>' +
+    '<p>Inhibitors (constant free concentration c<sub>d</sub>, fast binding): fibril ends divide k<sub>+</sub> by (1 + c<sub>d</sub>/K<sub>I,E</sub>), fibril surface divides k<sub>2</sub> by (1 + c<sub>d</sub>/K<sub>I,S</sub>), primary nucleation sites divide k<sub>n</sub> by (1 + c<sub>d</sub>/K<sub>I,P</sub>); ' +
+    'monomer binding lowers the free monomer by (1 + c<sub>d</sub>/K<sub>I,M</sub>) in every step.</p>' +
+    '<table class="odepar">' + ps.map(function (p) { return '<tr><td>' + AF_LBL[p] + '</td><td>' + AF_TXT[p] + (afUnitHTML(p) ? ' (' + afUnitHTML(p) + ')' : '') + ' · name key <code>' + (p === 'mo' ? 'm0' : p) + '</code></td></tr>'; }).join('') + '</table>' +
+    '<p>Standard fit: least squares over all points, as AmyloFit. Replica fit (if on): each replicate has its own ' + (ps.indexOf('kn') >= 0 ? 'k<sub>n</sub>' : 'k<sub>+</sub>k<sub>n</sub>') + '·e<sup>u<sub>i</sub></sup>, u<sub>i</sub> ~ N(0, τ<sup>2</sup>).</p>' +
+    '<p class="hint">Differences from AmyloFit: models without secondary processes use the exact nucleation–elongation solution (AmyloFit\'s general formula gives NaN there); ' +
+    'multi-step secondary nucleation is offered without inhibition, with K<sub>S</sub> in concentration units (AmyloFit\'s KM, passed unchanged); the formula is evaluated without the round-off of exp(κt) + exp(−κt) − 2.</p>';
+}
+
+// ---- rendering ----
+function afColors(n) { return concColors(Math.max(n, 1)); }
+function afRender() { if (!afOn()) return; afRenderCond(); afRenderPar(); afRenderPlot(); afRenderRes(); }
+function afParamsNow() { return E.AFM.params(afModel()) || []; }
+function afRenderCond() {
+  var box = $('afCond'), ents = afEntries(), ps = afParamsNow(), ex = S.excl || {};
+  if ($('afRules') !== document.activeElement) $('afRules').value = S.af.rules || '';
+  if ($('afFilter') !== document.activeElement) $('afFilter').value = S.af.filter || '';
+  if (!ents.length) { box.innerHTML = '<p class="empty">Load data to begin.</p>'; $('afData').textContent = ''; return; }
+  ents.forEach(function (en) { if (!S.af.cond[en.key]) afFill(en.key, false); });
+  var cps = ps.filter(function (p) { return afType(p) === 'const'; }), gps = ps.filter(function (p) { return afType(p) === 'groupfit'; });
+  var cols = afColors(ents.length), vis = afVisible(ents);
+  var seedAuto = wfAutoSeeds(ents), SL = { none: 'none', low: 'low', high: 'high', unknown: '?' };
+  var h = '<table class="params aftab"><thead><tr><th title="Use in the fit">Fit</th><th title="Show in the plot">Plot</th><th>Entry</th><th>Replicates</th><th title="Seed level for the inhibitor workflow: automatic from M(0) (lower = low, higher = high) or from hs / Ls in the name">Seed</th>' +
+    cps.map(function (p) { return '<th>' + AF_LBL[p] + (afUnitHTML(p) ? ' <span class="u">' + afUnitHTML(p) + '</span>' : '') + '</th>'; }).join('') +
+    gps.map(function (p) { return '<th>' + AF_LBL[p] + ' group</th>'; }).join('') + '</tr></thead><tbody>';
+  ents.forEach(function (en, ei) {
+    var on = en.cols.filter(function (ci) { return !ex[ci]; }).length;
+    h += '<tr' + (on ? '' : ' class="off"') + '><td><input type="checkbox" data-afuse="' + ei + '"' + (on ? ' checked' : '') + (on && on < en.cols.length ? ' data-partial="1"' : '') + ' aria-label="Use ' + escH(en.key) + '"></td>' +
+      '<td><label class="afsw"><input type="checkbox" data-afshow="' + ei + '"' + (S.af.hide[en.key] ? '' : ' checked') + '><span class="sw" style="background:' + cols[ei] + (vis[ei] ? '' : ';opacity:.3') + '"></span></label></td>' +
+      '<td class="afname">' + escH(en.key) + '</td><td class="afreps">' + en.cols.map(function (ci, r) {
+        return '<label title="column ' + (ci + 2) + '"><input type="checkbox" data-afcol="' + ci + '"' + (ex[ci] ? '' : ' checked') + '>' + (r + 1) + '</label>';
+      }).join('') + '</td>' +
+      '<td><select data-afseed="' + ei + '" class="afseed">' + ['auto', 'none', 'low', 'high'].map(function (o) { var cur = (S.af.seed || {})[en.key] || 'auto'; return '<option value="' + o + '"' + (cur === o ? ' selected' : '') + '>' + (o === 'auto' ? 'auto (' + SL[seedAuto[en.key]] + ')' : o) + '</option>'; }).join('') + '</select></td>' +
+      cps.map(function (p) { var v = afCond(en.key, p); return '<td><input type="text" inputmode="decimal" class="afnum' + (isFinite(v) ? '' : ' bad') + '" data-afc="' + p + '" data-ae="' + ei + '" value="' + afShow(p, v) + '"></td>'; }).join('') +
+      gps.map(function (p) { return '<td><input type="number" min="1" step="1" class="afgrp" data-afg="' + p + '" data-ae="' + ei + '" value="' + afGroup(en.key, p) + '"></td>'; }).join('') + '</tr>';
+  });
+  box.innerHTML = h + '</tbody></table>';
+  box.querySelectorAll('input[data-partial]').forEach(function (e) { e.indeterminate = true; });
+  var curves = afCurves(), nE = {}; curves.forEach(function (c) { nE[c.ei] = 1; });
+  $('afData').textContent = curves.length + ' curves in ' + Object.keys(nE).length + ' of ' + ents.length + ' entries used';
+  $('dataInfo').textContent = (S.dataName ? S.dataName + ': ' : '') + ents.length + ' entries (column names), ' + afEntries().reduce(function (s, e) { return s + e.cols.length; }, 0) + ' curves; ' + curves.length + ' used with ' + afModel() + '.';
+}
+function afVisible(ents) {
+  var f = String(S.af.filter || '').trim().split(/\s+/).filter(Boolean);
+  return ents.map(function (en) { return !S.af.hide[en.key] && f.every(function (w) { return en.key.indexOf(w) >= 0; }); });
+}
+function afFitFor(p) { var F = S.af.fit; return F && F.name === afModel() && F.spec.params.indexOf(p) >= 0 && F.spec.ptype[p] === afType(p) ? F : null; }
+function afFmtFit(p, v, se) {
+  if (!isFinite(v)) return '–';
+  var s = fmtSci(AF_CONC[p] ? v / afUnitC() : v, 4);
+  if (se != null && isFinite(se)) s += ' <span class="u">' + (p === 'nc' || p === 'n2' ? '± ' + se.toPrecision(2) : '± ' + (100 * (Math.pow(10, se) - 1)).toPrecision(2) + '%') + '</span>';
+  return s;
+}
+function afBack(key, v) { var b = String(key).split(/[@#]/)[0]; return b === 'nc' || b === 'n2' ? v : Math.pow(10, v); }
+function afRenderPar() {
+  var box = $('afPar'), ps = afParamsNow(), F = S.af.fit;
+  if (!ps.length) { box.innerHTML = ''; return; }
+  var hasH = F && F.hier;
+  var h = '<table class="params aftab afpar"><thead><tr><th>Parameter</th><th>Type</th><th>Start / value</th><th>Standard fit</th>' + (hasH ? '<th>Replica fit</th>' : '') + '</tr></thead><tbody>';
+  ps.forEach(function (p) {
+    var ty = afType(p), Fp = afFitFor(p), std = '', rep = '';
+    if (Fp && (ty === 'globalfit')) { std = afFmtFit(p, afBack(p, Fp.std.theta[p]), Fp.std.se ? Fp.std.se[p] : null); if (Fp.hier) rep = afFmtFit(p, afBack(p, Fp.hier.theta[p])); }
+    else if (Fp && (ty === 'fit' || ty === 'groupfit')) { std = '<span class="u">see below</span>'; rep = Fp.hier ? std : ''; }
+    else if (ty === 'const') std = '<span class="u">per entry (table above)</span>';
+    else std = '<span class="u">fixed</span>';
+    h += '<tr><td title="' + escH(AF_TXT[p]) + '">' + AF_LBL[p] + ' <span class="u">' + afUnitHTML(p) + '</span><div class="afkey">' + (p === 'mo' ? 'm0' : p) + '</div></td>' +
+      '<td><select data-aftype="' + p + '">' + AF_TYPES.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === ty ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></td>' +
+      '<td>' + (ty === 'const' ? '<span class="u">table above</span>' : '<input type="text" inputmode="decimal" class="afnum" data-afv="' + p + '" value="' + afShow(p, afVal(p)) + '">') + '</td>' +
+      '<td class="num">' + std + '</td>' + (hasH ? '<td class="num">' + rep + '</td>' : '') + '</tr>';
+  });
+  if (F && F.name === afModel()) {
+    var st = F.std, H = F.hier, cmp = H && H.stdAR ? H.stdAR : st;
+    h += '<tr class="afstat"><td>σ (noise)</td><td></td><td></td><td class="num">' + fmtSci(st.sigma, 3) + '</td>' + (hasH ? '<td class="num">' + fmtSci(H.sigma, 3) + '</td>' : '') + '</tr>';
+    if (H) h += '<tr class="afstat"><td>τ (replicate spread of ln ' + (F.spec.re === 'kn' ? 'k<sub>n</sub>' : 'k<sub>+</sub>k<sub>n</sub>') + ')</td><td></td><td></td><td></td><td class="num">' + fmtSci(H.tau.kn, 3) + '</td></tr>';
+    h += '<tr class="afstat"><td>SSE · N points</td><td></td><td></td><td class="num">' + fmtSci(st.rss, 5) + ' · ' + st.N + '</td>' + (hasH ? '<td class="num">' + fmtSci(H.rss, 5) + '</td>' : '') + '</tr>';
+    if (H) h += '<tr class="afstat"><td>ΔAIC (replica − standard)</td><td></td><td></td><td></td><td class="num">' + (H.aic - cmp.aic).toFixed(1) + '</td></tr>';
+  }
+  box.innerHTML = h + '</tbody></table>' + afPerEntryHTML();
+}
+function afPerEntryHTML() {
+  var F = S.af.fit; if (!F || F.name !== afModel()) return '';
+  var keys = F.spec.free.filter(function (k) { return /[@#]/.test(k); }); if (!keys.length) return '';
+  var names = F.entries;
+  var rows = keys.map(function (k) {
+    var b = k.split(/[@#]/)[0], tag = k.indexOf('@') > 0 ? names[+k.split('@')[1]] : 'group ' + k.split('#')[1];
+    return '<tr><td>' + AF_LBL[b] + '</td><td>' + escH(tag) + '</td><td class="num">' + afFmtFit(b, afBack(k, F.std.theta[k]), F.std.se ? F.std.se[k] : null) + '</td>' + (F.hier ? '<td class="num">' + afFmtFit(b, afBack(k, F.hier.theta[k])) + '</td>' : '') + '</tr>';
+  });
+  return '<h4 class="afh4">Per entry / per group</h4><table class="params mini aftab"><thead><tr><th>Parameter</th><th>Entry or group</th><th>Standard fit</th>' + (F.hier ? '<th>Replica fit</th>' : '') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+}
+function afRenderPlot() {
+  var box = $('afPlot'), F = S.af.fit, fresh = F && F.name === afModel();
+  var curves = fresh ? F.curves : afCurves(), ents = afEntries(), cols = afColors(ents.length), vis = afVisible(ents);
+  var idx = {}; ents.forEach(function (en, i) { idx[en.key] = i; });
+  if (!curves.length) { box.innerHTML = '<p class="empty">' + (S.table ? 'No curve to show: tick entries in the table, or fill in m₀.' : 'Load data to begin.') + '</p>'; return; }
+  var show = curves.filter(function (c) { return vis[idx[c.name]]; });
+  var W = Math.max(360, Math.round(box.clientWidth || 640)), Ht = Math.round(Math.max(260, Math.min(460, W * 0.5))), m = { l: 52, r: 14, t: 12, b: 44 };
+  var Tmax = 0; (show.length ? show : curves).forEach(function (c) { Tmax = Math.max(Tmax, c.t[c.t.length - 1]); }); if (!Tmax) Tmax = 1;
+  var fr = frame(box, W, Ht, m, [0, Tmax], [-0.06, 1.12], { xlabel: 'Time (' + $('timeUnit').value + ')', ylabel: 'Normalised aggregate mass', yticks: [0, 0.25, 0.5, 0.75, 1], aria: 'Curves and AmyloFit-model fits' });
+  var X = fr.X, Y = fr.Y, svg = fr.svg; svg.style.width = W + 'px'; svg.style.height = Ht + 'px'; svg.style.maxWidth = '100%';
+  var clip = svgEl('clipPath', { id: 'afclip' }); clip.appendChild(svgEl('rect', { x: m.l, y: 0, width: W - m.l - m.r, height: Ht - m.b })); svg.appendChild(clip);
+  var layer = svgEl('g', { 'clip-path': 'url(#afclip)' }); svg.appendChild(layer);
+  var total = 0; show.forEach(function (c) { total += c.t.length; }); var stride = Math.max(1, Math.ceil(total / 5000));
+  show.forEach(function (c) {
+    var col = cols[idx[c.name]];
+    for (var k = 0; k < c.t.length; k += stride) layer.appendChild(svgEl('circle', { cx: X(c.t[k]).toFixed(1), cy: Y(c.y[k]).toFixed(1), r: 1.8, fill: col, 'fill-opacity': 0.55 }));
+  });
+  var mode = $('afShowFit').value;
+  if (fresh && mode !== 'none') {
+    E.setAF(F.spec);
+    var useH = mode === 'rep' && F.hier, th = useH ? F.hier.theta : F.std.theta, done = {};
+    show.forEach(function (c) {
+      var i = F.curves.indexOf(c), col = cols[idx[c.name]], te = c.t[c.t.length - 1], tg = linspace(0, Math.max(te, 1e-9), 240);
+      if (useH && F.hier.effects && F.hier.effects[i]) {
+        var u = { kn: F.hier.effects[i].u.kn };
+        layer.appendChild(svgEl('path', { d: pathD(tg, E.curveModel('af', th, c, u, tg), X, Y), fill: 'none', stroke: col, 'stroke-width': 1.2, 'stroke-opacity': 0.9 }));
+      }
+      if (done[c.name]) return; done[c.name] = 1;
+      var y = E.curveModel('af', th, c, null, tg);
+      layer.appendChild(svgEl('path', { d: pathD(tg, y, X, Y), fill: 'none', stroke: 'var(--surface)', 'stroke-width': useH ? 5 : 4 }));
+      layer.appendChild(svgEl('path', { d: pathD(tg, y, X, Y), fill: 'none', stroke: col, 'stroke-width': useH ? 2.8 : 2 }));
+    });
+  }
+  // legend (visible entries), upper left
+  var names = []; show.forEach(function (c) { if (names.indexOf(c.name) < 0) names.push(c.name); });
+  if (names.length && names.length <= 16) {
+    var lh = 13, fs = 10.5, lw = 26 + Math.max.apply(null, names.map(function (n) { return n.length; })) * fs * 0.58, x0 = m.l + 10, y0 = m.t + 6;
+    var lg = svgEl('g', {}); lg.appendChild(svgEl('rect', { x: x0 - 6, y: y0 - 5, width: lw + 10, height: lh * names.length + 8, fill: 'var(--surface)', 'fill-opacity': 0.85, rx: 4 }));
+    names.forEach(function (n, k) {
+      var yy = y0 + lh * k + lh / 2; lg.appendChild(svgEl('line', { x1: x0, x2: x0 + 18, y1: yy, y2: yy, stroke: cols[idx[n]], 'stroke-width': 3 }));
+      var tx = svgEl('text', { x: x0 + 24, y: yy + 3.6, 'font-size': fs, class: 'legt' }); tx.textContent = n; lg.appendChild(tx);
+    });
+    svg.appendChild(lg);
+  }
+}
+function afRenderRes() {
+  var box = $('afRes'), F = S.af.fit;
+  if (!F) { box.innerHTML = '<p class="hint">Press Fit (step 3). The standard fit is AmyloFit\'s least-squares fit; the replica fit adds a primary nucleation effect per replicate.</p>'; $('afEff').innerHTML = ''; return; }
+  var stale = F.name !== afModel();
+  box.innerHTML = '<p class="hint">' + (stale ? '<b>The model was changed after this fit (' + escH(F.name) + ').</b> Fit again to update. ' : '') +
+    'Fit of ' + escH(F.name) + ' on ' + F.std.N + ' points, ' + F.curves.length + ' curves, ' + F.entries.length + ' entries · ' + (F.hops || 0) + ' basin hops · ' + F.when.toLocaleString() + '.</p>';
+  var H = F.hier;
+  if (!H || stale) { $('afEff').innerHTML = ''; return; }
+  var rows = F.curves.map(function (c, i) { var e = H.effects[i]; return '<tr><td>' + escH(c.name) + '</td><td>' + c.rep + '</td><td class="num">' + e.u.kn.toFixed(3) + '</td><td class="num">' + Math.exp(e.u.kn).toFixed(3) + '</td><td class="num">' + (isFinite(e.se.kn) ? e.se.kn.toFixed(3) : '–') + '</td></tr>'; });
+  $('afEff').innerHTML = '<details><summary>Replicate effects (' + F.curves.length + ')</summary><table class="params mini aftab"><thead><tr><th>Entry</th><th>Rep</th><th>u</th><th>e<sup>u</sup></th><th>SE(u)</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></details>';
+}
+
+// ---- fitting ----
+function afRun() {
+  var nm = afModel(), d = E.AFM.parse(nm);
+  if (!d) { setStatus('This combination of model and inhibition is not available.'); return; }
+  var curves = afCurves();
+  if (!curves.length) { setStatus('No curves to fit: load data and tick at least one entry.'); return; }
+  var params = E.AFM.params(nm), ptype = {}, gval = {}, free = [], th0 = {}, bad = [];
+  params.forEach(function (p) { ptype[p] = afType(p); gval[p] = afVal(p); });
+  curves.forEach(function (c) {
+    if (!(c.cond.mo > 0)) bad.push(c.name + ': m₀');
+    params.forEach(function (p) { if (ptype[p] === 'const' && !(c.cond[p] >= 0 && isFinite(c.cond[p]))) bad.push(c.name + ': ' + p); });
+  });
+  if (bad.length) { setStatus('Missing or invalid values in the conditions table: ' + bad.filter(function (v, i) { return bad.indexOf(v) === i; }).slice(0, 6).join('; ') + (bad.length > 6 ? ' …' : '') + '.'); return; }
+  var tf = function (p, v) { return p === 'nc' || p === 'n2' ? v : Math.log10(v); }, neg = [];
+  params.forEach(function (p) {
+    var ty = ptype[p]; if (ty === 'const' || ty === 'globalconst') { if (ty === 'globalconst' && !(gval[p] >= 0)) neg.push(p); return; }
+    if (!(gval[p] > 0)) { neg.push(p); return; }
+    var keys = ty === 'globalfit' ? [p] : ty === 'fit' ? curves.map(function (c) { return p + '@' + c.ei; }) : curves.map(function (c) { return p + '#' + c.grp[p]; });
+    keys.forEach(function (k) { if (free.indexOf(k) < 0) { free.push(k); th0[k] = tf(p, gval[p]); } });
+  });
+  if (neg.length) { setStatus('Start values must be positive for fitted parameters (and non-negative for constants): ' + neg.join(', ') + '.'); return; }
+  var seeded = curves.filter(function (c) { return (S.af.cond[c.name] || {}).M0 > 0; }).length;
+  var warn = d.noseed && seeded ? ' Note: “Only unseeded data” is on but ' + seeded + ' curves have M(0) > 0 in the table; they are fitted as unseeded.' : '';
+  var spec = { name: nm, params: params, ptype: ptype, gval: gval, free: free, th0: th0, re: params.indexOf('kn') >= 0 ? 'kn' : 'kptimeskn', hops: Math.max(0, parseInt($('afHops').value, 10) || 0) };
+  var re = $('afRep').checked ? ['kn'] : [];
+  var opts = { ar: $('arRes').checked, concFrom: 'independent', tauWithin: false, crossCheck: false };
+  var send = curves.map(function (c) { return { conc: c.conc, t: c.t, y: c.y, ei: c.ei, gkey: c.gkey, cond: c.cond, grp: c.grp }; });
+  if (fitting && worker) { worker.terminate(); worker = null; }
+  P = { t0: Date.now(), tStart: null, tLast: null, done: 0, total: 0, phase: '' };
+  $('prog').classList.remove('det'); $('prog').firstElementChild.style.width = '';
+  if (progTimer) clearInterval(progTimer); progTimer = setInterval(showProgress, 500);
+  fitting = true; $('btnFit').textContent = 'Stop'; $('btnFit').classList.add('stopping'); $('prog').hidden = false;
+  setStatus('Standard fit (least squares, as AmyloFit)…');
+  var finish = function (std, hier) {
+    fitIdle();
+    S.af.fit = { name: nm, spec: spec, std: std, hier: hier || null, curves: curves, entries: afEntries().map(function (e) { return e.key; }), when: new Date(), hops: spec.hops, re: re, ar: opts.ar };
+    afRender();
+    setStatus('Done. ' + (hier ? 'Standard and replica fits' : 'Standard fit') + ' of ' + nm + ' on ' + std.N + ' points (SSE ' + fmtSci(std.rss, 5) + ').' + warn);
+    wsDirty();
+  };
+  try { worker = makeWorker(); } catch (e) { worker = null; }
+  if (!worker) {
+    $('btnFit').disabled = true; $('btnFit').textContent = 'Fitting…';
+    setTimeout(function () { var std = E.fitStandard('af', send, { af: spec }, {}, null, {}); var hier = re.length ? E.fitHierarchical('af', send, { af: spec }, {}, re, std, null, {}, opts) : null; finish(std, hier); }, 30);
+    return;
+  }
+  worker.onmessage = function (e) {
+    var m = e.data;
+    if (m.type === 'progress') {
+      if (m.info) { P.total = m.info.total; P.phase = m.info.phase; if (m.stage === 'unit') { P.done = m.info.done; P.tLast = Date.now(); } }
+      else setStatus(m.stage + '…');
+    }
+    else if (m.type === 'std') { P.tStart = P.tLast = Date.now(); P.done = 0; setStatus(re.length ? 'Replica fit…' : 'Finishing…'); }
+    else if (m.type === 'done') { worker.terminate(); worker = null; finish(m.std, m.hier); }
+    else if (m.type === 'error') { worker.terminate(); worker = null; fitIdle(); setStatus('The fit failed: ' + m.message); }
+  };
+  worker.postMessage({ model: 'af', curves: send, fixed: { af: spec }, fitOrders: {}, re: re, start: {}, opts: opts, opts2: null });
+}
+var runFitPaper = runFit;
+runFit = function () { return afOn() ? afRun() : runFitPaper(); };
+
+// ---- downloads ----
+function afStripKV(name) { return String(name).replace(/(?:^|[_\s,;-])[A-Za-z][A-Za-z0-9]*\s*[:=]\s*[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g, '').replace(/^[_\s-]+|[_\s-]+$/g, ''); }
+function afNum(v) { return v === 0 ? '0' : (+(+v).toPrecision(6)).toExponential().replace('e+', 'e'); }
+function afDataName(c) { var b = afStripKV(c.name); return (b ? b + '_' : '') + 'm0:' + afNum(c.cond.mo) + '_M0:' + afNum(c.cond.M0) + '_cd:' + afNum(c.cond.cd); }
+function afDownloadData() {
+  var cs = afCurves(); if (!cs.length) { setStatus('No curves to save.'); return; }
+  var ts = []; cs.forEach(function (c) { c.t.forEach(function (v) { ts.push(v); }); });
+  ts.sort(function (a, b) { return a - b; }); ts = ts.filter(function (v, i) { return i === 0 || v !== ts[i - 1]; });
+  var pos = {}; ts.forEach(function (v, i) { pos[v] = i; });
+  var grid = ts.map(function (v) { var r = [v]; for (var j = 0; j < cs.length; j++) r.push(''); return r; });
+  cs.forEach(function (c, j) { c.t.forEach(function (v, k) { grid[pos[v]][j + 1] = c.y[k]; }); });
+  var txt = ['time'].concat(cs.map(afDataName)).join('\t') + '\n' + grid.map(function (r) { return r.join('\t'); }).join('\n') + '\n';
+  saveText(txt, figBaseName(S.dataName) + '_data.tsv', 'text/tab-separated-values');
+  setStatus('Saved the normalised curves (' + cs.length + ') with their conditions in the column names (m0, M0, cd in M); the file can be loaded again.');
+}
+function afParamTSV() {
+  var F = S.af.fit, ps = afParamsNow(), lines = [['parameter', 'type', 'start or value', 'standard fit', 'SE (log10; orders: absolute)', 'replica fit', 'unit'].join('\t')];
+  ps.forEach(function (p) {
+    var ty = afType(p), Fp = afFitFor(p), sv = '', se = '', rv = '';
+    if (Fp && ty === 'globalfit') { sv = afBack(p, Fp.std.theta[p]); se = Fp.std.se ? Fp.std.se[p] : ''; if (Fp.hier) rv = afBack(p, Fp.hier.theta[p]); }
+    lines.push([p, ty, ty === 'const' ? 'per entry' : afVal(p), sv, se, rv, afUnitTxt(p)].join('\t'));
+  });
+  if (F && F.name === afModel()) {
+    F.spec.free.filter(function (k) { return /[@#]/.test(k); }).forEach(function (k) { var b = k.split(/[@#]/)[0], tag = k.indexOf('@') > 0 ? F.entries[+k.split('@')[1]] : 'group ' + k.split('#')[1];
+      lines.push([b + ' [' + tag + ']', afType(b), afVal(b), afBack(k, F.std.theta[k]), F.std.se ? F.std.se[k] : '', F.hier ? afBack(k, F.hier.theta[k]) : '', afUnitTxt(b)].join('\t')); });
+    lines.push(['sigma', '', '', F.std.sigma, '', F.hier ? F.hier.sigma : '', ''].join('\t'));
+    if (F.hier) lines.push(['tau (ln ' + F.spec.re + ')', '', '', '', '', F.hier.tau.kn, ''].join('\t'));
+    lines.push(['SSE', '', '', F.std.rss, '', F.hier ? F.hier.rss : '', ''].join('\t'));
+    lines.push(['N points', '', '', F.std.N, '', '', ''].join('\t'));
+  }
+  return lines.join('\n');
+}
+function afDownloadFits() {
+  var F = S.af.fit; if (!F) { setStatus('Fit first.'); return; }
+  E.setAF(F.spec);
+  var cols = [], len = 0;
+  F.curves.forEach(function (c, i) {
+    var fs = E.curveModel('af', F.std.theta, c, null, c.t), fr = F.hier ? E.curveModel('af', F.hier.theta, c, { kn: F.hier.effects[i].u.kn }, c.t) : null;
+    var nm = c.name + ' rep ' + c.rep;
+    cols.push({ h: nm + ' X', v: c.t }); cols.push({ h: nm + ' Y', v: c.y }); cols.push({ h: nm + ' standard fit', v: Array.from(fs) });
+    if (fr) cols.push({ h: nm + ' replica fit', v: Array.from(fr) });
+    len = Math.max(len, c.t.length);
+  });
+  var rows = [cols.map(function (c) { return c.h; }).join('\t')];
+  for (var k = 0; k < len; k++) rows.push(cols.map(function (c) { return k < c.v.length ? c.v[k] : ''; }).join('\t'));
+  var head = '# Replicate Kinetics Fitter · AmyloFit model ' + F.name + ' · ' + F.when.toISOString() + ' · time unit ' + $('timeUnit').value + ' · concentrations in M\n';
+  saveText(head + afParamTSV() + '\n\n' + rows.join('\n') + '\n', figBaseName(S.dataName) + '_' + F.name + '_fits.tsv', 'text/tab-separated-values');
+}
+
+// ---- events ----
+$('mech').addEventListener('change', afSync);
+['afNoseed', 'afInhib', 'afMon'].forEach(function (id) { $(id).addEventListener('change', afSync); });
+['concUnit', 'timeUnit', 'norm', 'normPts', 'afShowFit'].forEach(function (id) { $(id).addEventListener('change', function () { if (afOn()) { afTip(); afRender(); } }); });
+$('afRules').addEventListener('input', function () { S.af.rules = $('afRules').value; });
+$('afFilter').addEventListener('input', function () { S.af.filter = $('afFilter').value; afRenderCond(); afRenderPlot(); });
+$('afFillBtn').addEventListener('click', function () {
+  S.af.rules = $('afRules').value;
+  afEntries().forEach(function (en) { afFill(en.key, true); });
+  afRender(); wsDirty();
+  setStatus('Conditions filled in from the column names' + (afRules().length ? ' and ' + afRules().length + ' name codes' : '') + '. Check the table.');
+});
+$('afShowAll').addEventListener('click', function () { S.af.hide = {}; S.af.filter = ''; $('afFilter').value = ''; afRenderCond(); afRenderPlot(); wsDirty(); });
+$('afHideAll').addEventListener('click', function () { afEntries().forEach(function (en) { S.af.hide[en.key] = true; }); afRenderCond(); afRenderPlot(); wsDirty(); });
+$('afCond').addEventListener('change', function (ev) {
+  var t = ev.target, ents = afEntries();
+  if (t.dataset.afuse != null) { setExcluded(ents[+t.dataset.afuse].cols, !t.checked); afRender(); return; }
+  if (t.dataset.afcol != null) { setExcluded([+t.dataset.afcol], !t.checked); afRender(); return; }
+  if (t.dataset.afseed != null) { var ks = ents[+t.dataset.afseed].key; S.af.seed = S.af.seed || {}; if (t.value === 'auto') delete S.af.seed[ks]; else S.af.seed[ks] = t.value; afRender(); return; }
+  if (t.dataset.afshow != null) { var k = ents[+t.dataset.afshow].key; if (t.checked) delete S.af.hide[k]; else S.af.hide[k] = true; afRenderCond(); afRenderPlot(); return; }
+  if (t.dataset.afc != null) { var en = ents[+t.dataset.ae], p = t.dataset.afc, v = afRead(p, t.value); (S.af.cond[en.key] || (S.af.cond[en.key] = {}))[p] = v; t.classList.toggle('bad', !isFinite(v)); afRenderPlot(); return; }
+  if (t.dataset.afg != null) { var en2 = ents[+t.dataset.ae]; (S.af.grp[en2.key] || (S.af.grp[en2.key] = {}))[t.dataset.afg] = Math.max(1, parseInt(t.value, 10) || 1); return; }
+});
+$('afPar').addEventListener('change', function (ev) {
+  var t = ev.target;
+  if (t.dataset.aftype != null) { S.af.ptype[t.dataset.aftype] = t.value; afRender(); return; }
+  if (t.dataset.afv != null) { var v = afRead(t.dataset.afv, t.value); if (isFinite(v)) S.af.pval[t.dataset.afv] = v; t.classList.toggle('bad', !isFinite(v)); }
+});
+$('afUse').addEventListener('click', function () {
+  var F = S.af.fit; if (!F || F.name !== afModel()) { setStatus('Fit this model first.'); return; }
+  var R = F.std, n = 0;
+  afParamsNow().forEach(function (p) {
+    var ks = F.spec.free.filter(function (k) { return k.split(/[@#]/)[0] === p; }); if (!ks.length) return;
+    var vs = ks.map(function (k) { return R.theta[k]; }), mean = vs.reduce(function (a, b) { return a + b; }, 0) / vs.length;
+    S.af.pval[p] = afBack(p, mean); n++;
+  });
+  afRenderPar(); wsDirty();
+  setStatus('Copied ' + n + ' standard-fit values into Start / value (per-entry values: their geometric mean). To fit inhibition with these constants, set their type to Global const.');
+});
+$('afCopy').addEventListener('click', function () { copyText(afParamTSV(), $('afCopy')); });
+$('afDlData').addEventListener('click', afDownloadData);
+$('afDlFit').addEventListener('click', afDownloadFits);
+window.addEventListener('resize', function () { if (afOn()) { clearTimeout(afSync.rt); afSync.rt = setTimeout(afRenderPlot, 150); } });
+
+// ---- data and session hooks: AmyloFit state per dataset ----
+(function () {
+  var setDataPaper = setData;
+  setData = function () { var r = setDataPaper.apply(this, arguments); S.af = afNew(S.af); afRender(); return r; };
+  var dsShowPaper = dsShow;
+  dsShow = function (i) {
+    var prev = DS.list[DS.cur]; if (prev) prev.af = S.af;
+    var r = dsShowPaper.apply(this, arguments), d = DS.list[DS.cur];
+    if (d) { if (!d.af) d.af = afNew(S.af); S.af = d.af; }
+    afRender(); return r;
+  };
+  var dsLoadPaper = dsLoad;
+  dsLoad = function (items) { var keep = S.af; S.af = afNew(keep); var r = dsLoadPaper.apply(this, arguments); return r; };
+  var setExcludedPaper = setExcluded;
+  setExcluded = function () { var r = setExcludedPaper.apply(this, arguments); if (S.af && afOn() && !fitting) S.af.fit = null; return r; };
+  var snapPaper = wsSnapshot;
+  wsSnapshot = function () {
+    if (DS.list[DS.cur]) DS.list[DS.cur].af = S.af;
+    var s = snapPaper.apply(this, arguments);
+    if (s.datasets) s.datasets.list.forEach(function (d, i) { d.af = DS.list[i].af || null; });
+    else if (s.data) s.data.af = S.af;
+    return s;
+  };
+  var applyPaper = wsApply;
+  wsApply = function (s) {
+    AF_LAST_INH = null;
+    S.af = afNew(null);
+    applyPaper.apply(this, arguments);
+    s = s || {};
+    if (!(s.controls && 'mech' in s.controls)) $('mech').value = $('model').value;
+    if (!DS.list.length) S.af = (s.data && s.data.af) ? s.data.af : afNew(null);
+    if (S.af && S.af.fit && !(S.af.fit.when instanceof Date)) S.af.fit.when = new Date(S.af.fit.when);
+    DS.list.forEach(function (d) { if (d.af && d.af.fit && !(d.af.fit.when instanceof Date)) d.af.fit.when = new Date(d.af.fit.when); });
+    afSync();
+  };
+})();
+afSync();
+
+// ======================================================================================
+// Inhibitor workflow (added 2026-11-29): the protocol's Part 5 flowchart (Fig. 10, Table 2, Steps 23–33) as a guided
+// sequence in the AmyloFit mode. The page runs the fits and computes the evidence; the user decides at every
+// judgement of fit quality (and answers whether the inhibitor binds monomer when the flowchart asks). Decisions use
+// the standard (AmyloFit least-squares) fit; the final model can be refitted with the replica fit.
+//  Step 23  global fit of all no-inhibitor data (rate constants of aggregation)
+//  Part 4   inhibition at high / low / no seed, inhibitor ≪ monomer (from the curves; can be overridden)
+//  Fig. 10  branch → Model 1 → Model 2 → Model 3 (Table 2), rate constants global const, K_I global fit
+//  Step 33  K_I above the highest inhibitor concentration → refit without that process; K_I below the lowest → upper bound
+// ======================================================================================
+var WF_LADDER = { elon: [['E'], ['EP', 'ES'], ['EPS']], mon: [['M'], ['ME', 'MP', 'MS'], ['MES', 'MEP', 'MSP']], sec: [['S'], ['SP']], prim: [['P']] };
+var WF_PNAME = { E: 'elongation', S: 'secondary nucleation', P: 'primary nucleation', M: 'monomer' };
+var WF_KI = { E: 'KIE', S: 'KIS', P: 'KIP', M: 'KIM' };
+var WF_BRANCH = { elon: 'Elongation', mon: 'Monomer', sec: 'Secondary nucleation', prim: 'Primary nucleation', none: 'Not an inhibitor' };
+var WF = { running: false, reject: null, label: '' };
+function wfState() { var w = S.af.wf; if (!w) w = S.af.wf = { fits: {}, dec: {}, qov: {} }; return w; }
+function wfKey(cs) {
+  return afBaseName() + '|' + $('afNoseed').checked + '|' + $('afHops').value + '|' + cs.map(function (c) { return c.col + ':' + c.reg + ':' + c.cond.mo + ':' + c.cond.M0 + ':' + c.cd; }).join(',') + '|' +
+    ['nc', 'n2', 'L0'].map(function (p) { return afType(p) + afVal(p); }).join(',') + '|' + $('norm').value + $('normPts').value;
+}
+function wfCheckKey(cs) { var w = wfState(), k = wfKey(cs); if (w.key && w.key !== k && !WF.running) { w.fits = {}; w.dec = {}; } w.key = k; }
+function wfSetLabel(set) { return set.split('').map(function (c) { return WF_PNAME[c]; }).join(' + ') + ' inhibition'; }
+function wfInhibOf(set) {
+  var e = set.indexOf('E') >= 0, s = set.indexOf('S') >= 0, p = set.indexOf('P') >= 0, m = set.indexOf('M') >= 0;
+  var parts = [e && 'elon', s && 'sec', p && 'prim'].filter(Boolean);
+  if (!parts.length) return m ? { inhib: 'inhib_mon', mon: false } : null;
+  return { inhib: 'inhib_' + parts.join('_'), mon: m };
+}
+function wfModelName(set) { var x = set ? wfInhibOf(set) : null; return E.AFM.name(afBaseName(), $('afNoseed').checked, x ? x.inhib : 'none', x ? x.mon : false); }
+function wfAvailable(set) { return !!E.AFM.parse(wfModelName(set)); }
+
+// ---- data roles ----
+var WF_LBL = { high: /^(hs|high|highseed|hseed|hiseed)$/i, low: /^(ls|low|lowseed|lseed)$/i, none: /^(ns|noseed|unseeded|0seed)$/i };
+function wfLabel(name) {
+  var toks = String(name).split(/[-_\s,;]+/);
+  for (var k in WF_LBL) if (toks.some(function (t) { return WF_LBL[k].test(t); })) return k;
+  return null;
+}
+function wfAutoSeeds(ents) {                          // M(0) = 0: none; two or more positive values: largest = high, others = low
+  var pos = [];
+  ents.forEach(function (en) { var v = afCond(en.key, 'M0'); if (v > 0 && pos.indexOf(v) < 0) pos.push(v); });
+  pos.sort(function (a, b) { return a - b; });
+  var out = {};
+  ents.forEach(function (en) {
+    var v = afCond(en.key, 'M0'), lab = wfLabel(en.key), r;
+    if (!(v >= 0)) r = lab || 'unknown';
+    else if (v === 0) r = 'none';
+    else if (pos.length >= 2) r = v === pos[pos.length - 1] ? 'high' : 'low';
+    else r = lab === 'low' || lab === 'high' ? lab : 'unknown';
+    out[en.key] = r;
+  });
+  return out;
+}
+function wfSeed(name, auto) { var o = (S.af.seed || {})[name]; return o && o !== 'auto' ? o : auto[name]; }
+// curves used (Fit ticks) with seed regime, cd and progress half-time
+function wfCurves() {
+  var ents = afEntries(), auto = wfAutoSeeds(ents), cs = afCurves();
+  cs.forEach(function (c) {
+    c.reg = wfSeed(c.name, auto); c.cd = afCond(c.name, 'cd'); c.cond.cd = c.cd;
+    var y0 = c.cond.M0 > 0 ? c.cond.M0 / (c.cond.M0 + c.cond.mo) : 0, p = c.y.map(function (v) { return (v - y0) / (1 - y0); });
+    var h = E.halfTime(c.t, p); c.th = isFinite(h) ? h : NaN; c.thCens = !isFinite(h); c.tEnd = c.t[c.t.length - 1];
+  });
+  return cs;
+}
+function wfMain(cs) {                                // monomer concentration of the inhibitor experiments (most inhibitor curves)
+  var n = {}; cs.forEach(function (c) { if (c.cd > 0) n[c.conc] = (n[c.conc] || 0) + 1; });
+  var best = null; Object.keys(n).forEach(function (k) { if (best == null || n[k] > n[best]) best = k; });
+  return best == null ? null : +best;
+}
+function wfCdLevels(cs, mo) { var v = []; cs.forEach(function (c) { if (Math.abs(c.conc / mo - 1) < 1e-6 && v.indexOf(c.cd) < 0) v.push(c.cd); }); return v.sort(function (a, b) { return a - b; }); }
+
+// ---- Part 4: qualitative answers from the curves ----
+function wfLogStats(list) {
+  var v = list.map(function (c) { return Math.log(c.thCens ? c.tEnd : c.th); }).filter(isFinite);
+  var m = v.reduce(function (a, b) { return a + b; }, 0) / (v.length || 1), s2 = 0; v.forEach(function (x) { s2 += (x - m) * (x - m); });
+  return { n: v.length, mean: m, ss: s2, cens: list.some(function (c) { return c.thCens; }) };
+}
+// inhibition in one seed regime: mean ln t½ at a given cd vs no inhibitor, against replicate scatter
+function wfEffect(cs, mo, reg, cd) {
+  var at = function (x) { return cs.filter(function (c) { return c.reg === reg && Math.abs(c.conc / mo - 1) < 1e-6 && c.cd === x; }); };
+  var a = wfLogStats(at(0)), b = wfLogStats(at(cd));
+  if (!a.n || !b.n) return null;
+  var dof = a.n + b.n - 2, sp = dof > 0 ? Math.sqrt((a.ss + b.ss) / dof) : 0.1, se = sp * Math.sqrt(1 / a.n + 1 / b.n);
+  var d = b.mean - a.mean, thr = Math.max(Math.log(1.2), 2 * se);
+  return { ratio: Math.exp(d), thr: Math.exp(thr), sig: d > thr, cens: b.cens, n0: a.n, n1: b.n };
+}
+function wfQualitative(cs) {
+  var mo = wfMain(cs), q = { mo: mo, regs: {} };
+  if (mo == null) return q;
+  var cds = wfCdLevels(cs, mo).filter(function (x) { return x > 0; });
+  q.cdMax = cds[cds.length - 1]; q.cdMin = cds[0];
+  ['high', 'low', 'none'].forEach(function (reg) {
+    var e = cds.length ? wfEffect(cs, mo, reg, q.cdMax) : null, first = null;
+    cds.forEach(function (x) { var ex = wfEffect(cs, mo, reg, x); if (first == null && ex && ex.sig) first = x; });
+    q.regs[reg] = { eff: e, auto: e ? e.sig : null, first: first, series: [0].concat(cds).map(function (x) { var ex = x ? wfEffect(cs, mo, reg, x) : { ratio: 1 }; return { cd: x, r: ex ? ex.ratio : NaN, cens: ex && ex.cens }; }) };
+  });
+  var fh = q.regs.high.first; q.ratioAuto = fh != null ? fh / mo < 0.1 : null; q.ratioVal = fh != null ? fh / mo : null;
+  // Step 13 / Fig. 9: plateau at high cd (solubility, polymorphs) or no effect at low cd (adsorption)
+  q.warn = [];
+  ['none', 'low', 'high'].forEach(function (reg) {
+    var s = q.regs[reg].series.filter(function (p) { return isFinite(p.r); }); if (s.length < 4) return;
+    var tot = Math.log(s[s.length - 1].r), last = Math.log(s[s.length - 1].r / s[s.length - 2].r);
+    if (tot > Math.log(1.5) && last < 0.05 * tot && !s[s.length - 1].cens) q.warn.push(reg + ' seed: no further effect between the two highest inhibitor concentrations (plateau, Step 13: solubility limit or polymorphs; consider leaving out the plateau data).');
+    if (tot > Math.log(1.5) && Math.abs(Math.log(s[1].r)) < 0.05 * tot && s.length >= 5) q.warn.push(reg + ' seed: no effect at the lowest inhibitor concentration although higher ones inhibit (Step 13: possible inhibitor loss to the plate).');
+  });
+  // Step 14: seeded curves without inhibitor
+  var t0 = function (reg) { var l = cs.filter(function (c) { return c.reg === reg && c.cd === 0 && Math.abs(c.conc / mo - 1) < 1e-6; }); return l.length ? Math.exp(wfLogStats(l).mean) : NaN; };
+  var tn = t0('none'), tl = t0('low'), tH = t0('high');
+  if (isFinite(tl) && isFinite(tn) && !(tl < tn)) q.warn.push('Low-seed curves without inhibitor are not faster than unseeded ones (Step 14: check the seeds).');
+  if (isFinite(tH) && isFinite(tl) && !(tH < tl)) q.warn.push('High-seed curves without inhibitor are not faster than low-seed ones (Step 14: check the seeds).');
+  // Step 21: possible inhibitor depletion (strong effect in seeded data at low inhibitor : protein ratios)
+  if ((q.regs.high.first != null && q.regs.high.first / mo < 0.01) || (q.regs.low.first != null && q.regs.low.first / mo < 0.01)) q.warn.push('Inhibition in seeded data at inhibitor : monomer below 1 : 100: check the curve shapes for inhibitor depletion (Step 21).');
+  return q;
+}
+function wfAns(q, key) {                             // answer with override: key = high | low | none | ratio
+  var ov = wfState().qov[key];
+  if (ov === 'yes') return true; if (ov === 'no') return false;
+  return key === 'ratio' ? !!q.ratioAuto : !!(q.regs[key] && q.regs[key].auto);
+}
+function wfBranch(q) {
+  var w = wfState();
+  if (wfAns(q, 'high')) {
+    if (wfAns(q, 'ratio')) return 'elon';
+    if (w.dec.mon == null) return 'ask-mon';
+    return w.dec.mon === 'yes' ? 'mon' : 'elon';
+  }
+  if (wfAns(q, 'low')) return 'sec';
+  if (wfAns(q, 'none')) return 'prim';
+  return 'none';
+}
+function wfLevels(branch) {
+  return (WF_LADDER[branch] || []).map(function (lv) { return lv.filter(wfAvailable); }).filter(function (lv) { return lv.length; });
+}
+
+// ---- fits ----
+function wfBaseVals() { var f = wfState().fits.f23; var o = {}; if (!f) return o; f.spec.free.forEach(function (k) { o[k] = afBack(k, f.std.theta[k]); }); Object.keys(f.spec.gval).forEach(function (k) { if (o[k] == null && f.spec.ptype[k] === 'globalconst') o[k] = f.spec.gval[k]; }); return o; }
+function wfKIStart(q) { var f = ['high', 'low', 'none'].map(function (r) { return q.regs[r] && q.regs[r].first; }).filter(function (v) { return v > 0; }); return f.length ? Math.min.apply(null, f) : (q.cdMax ? Math.sqrt(q.cdMax * q.cdMin) : 1e-6); }
+function wfSpec(set, cs, q) {
+  var name = wfModelName(set), params = E.AFM.params(name), ptype = {}, gval = {}, free = [], th0 = {}, base = wfBaseVals();
+  params.forEach(function (p) {
+    if (p === 'mo' || p === 'M0' || p === 'cd') { ptype[p] = 'const'; return; }
+    if (/^KI/.test(p)) { ptype[p] = 'globalfit'; gval[p] = wfKIStart(q); }
+    else if (!set) {                                   // Step 23: rate constants fitted, orders and L(0) as set by the user
+      var t = afType(p);
+      ptype[p] = AF_RATE[p] ? 'globalfit' : (t === 'globalfit' ? 'globalfit' : 'globalconst'); gval[p] = afVal(p);
+    } else { ptype[p] = 'globalconst'; gval[p] = base[p] != null ? base[p] : afVal(p); }
+    if (ptype[p] === 'globalfit') { free.push(p); th0[p] = p === 'nc' || p === 'n2' ? gval[p] : Math.log10(gval[p]); }
+  });
+  return { name: name, params: params, ptype: ptype, gval: gval, free: free, th0: th0, re: params.indexOf('kn') >= 0 ? 'kn' : 'kptimeskn', hops: Math.max(0, parseInt($('afHops').value, 10) || 0) };
+}
+function wfSend(cs) { return cs.map(function (c) { return { conc: c.conc, t: c.t, y: c.y, ei: c.ei, gkey: c.gkey, cond: c.cond, grp: {} }; }); }
+function wfFitAsync(spec, cs, label) {
+  WF.label = label;
+  return new Promise(function (res, rej) {
+    var send = wfSend(cs), w = null;
+    try { w = makeWorker(); } catch (e) { w = null; }
+    fitting = true; $('btnFit').textContent = 'Stop'; $('btnFit').classList.add('stopping'); $('prog').hidden = false;
+    setStatus(label + '…');
+    if (!w) { setTimeout(function () { try { var s = E.fitStandard('af', send, { af: spec }, {}, null, {}); fitIdle(); res(s); } catch (e) { fitIdle(); rej(e); } }, 30); return; }
+    worker = w; WF.reject = function () { rej(new Error('stopped')); };
+    w.onmessage = function (e) {
+      var m = e.data;
+      if (m.type === 'progress') { if (!m.info) setStatus(label + ' · ' + m.stage + '…'); }
+      else if (m.type === 'done') { w.terminate(); worker = null; WF.reject = null; fitIdle(); res(m.std); }
+      else if (m.type === 'error') { w.terminate(); worker = null; WF.reject = null; fitIdle(); rej(new Error(m.message)); }
+    };
+    w.postMessage({ model: 'af', curves: send, fixed: { af: spec }, fitOrders: {}, re: [], start: {}, opts: {}, opts2: null });
+  });
+}
+var stopFitPaper = stopFit;
+stopFit = function () { var r = WF.reject; WF.reject = null; stopFitPaper(); if (r) r(); };
+
+// ---- evidence for "fits well" ----
+function wfResid(spec, theta, list) { E.setAF(spec); var ss = 0, n = 0; list.forEach(function (c) { var f = E.curveModel('af', theta, c); for (var i = 0; i < f.length; i++) { var d = c.y[i] - f[i]; ss += d * d; n++; } }); return { ss: ss, n: n }; }
+function wfRepNoise(list) {                          // replicate scatter: variance of replicates about their entry mean (pooled)
+  var by = {}, SS = 0, dof = 0;
+  list.forEach(function (c) { (by[c.name] = by[c.name] || []).push(c); });
+  Object.keys(by).forEach(function (k) {
+    var g = by[k]; if (g.length < 2) return;
+    var ref = g[0], tmax = Math.min.apply(null, g.map(function (c) { return c.t[c.t.length - 1]; }));
+    ref.t.forEach(function (tt) {
+      if (tt > tmax) return;
+      var v = g.map(function (c) { return interp(c.t, c.y, tt); }), m = v.reduce(function (a, b) { return a + b; }, 0) / v.length;
+      v.forEach(function (x) { SS += (x - m) * (x - m); }); dof += v.length - 1;
+    });
+  });
+  return dof ? SS / dof : NaN;
+}
+function wfEvidence(rec, cs, prev) {
+  // reference: replicate scatter for the Step-23 fit; for inhibition models the Step-23 fit itself (how well the
+  // mechanism describes the curves without inhibitor, overall and for the same seed level)
+  var regs = ['high', 'low', 'none'], spec = rec.spec, th = rec.std.theta, mse = rec.std.rss / rec.std.N, f23 = wfState().fits.f23, isBase = rec === f23 || !rec.set;
+  var ref = isBase ? wfRepNoise(cs) : f23.std.rss / f23.std.N, sub = [];
+  regs.forEach(function (r) {
+    var l = cs.filter(function (c) { return c.reg === r; }); if (!l.length) return;
+    var z = wfResid(spec, th, l), nz;
+    if (isBase) nz = wfRepNoise(l);
+    else { var l0 = cs.filter(function (c) { return c.reg === r && c.cd === 0; }), z0 = l0.length ? wfResid(f23.spec, f23.std.theta, l0) : null; nz = z0 && z0.n ? z0.ss / z0.n : NaN; }
+    sub.push({ reg: r, mse: z.ss / z.n, ref: nz, ratio: (z.ss / z.n) / (isFinite(nz) ? nz : ref) });
+  });
+  E.setAF(spec);
+  var iat = E.residualIAT('af', th, wfSend(cs), null), neff = rec.std.N / Math.max(1, iat.tau);
+  var ev = { base: isBase, mse: mse, ref: ref, ratio: mse / ref, sub: sub, worst: sub.reduce(function (m, s) { return s.ratio > m.ratio ? s : m; }, { ratio: 0 }), tau: iat.tau, neff: neff };
+  var cls = function (x) { return !isFinite(x) ? 'warn' : x <= 2.5 ? 'ok' : x <= 4 ? 'warn' : 'bad'; };
+  ev.a = cls(ev.ratio); ev.b = sub.length ? cls(ev.worst.ratio) : 'warn';
+  if (prev) {                                          // AIC with the effective number of points (correlated residuals)
+    ev.dAIC = neff * Math.log(rec.std.rss / prev.rss) + 2 * (rec.spec.free.length - prev.k);
+    ev.vs = prev.label;
+    ev.c = ev.dAIC <= -10 ? 'ok' : ev.dAIC <= -2 ? 'warn' : 'bad';
+  }
+  var all = [ev.a, ev.b].concat(prev ? [ev.c] : []);
+  ev.level = all.indexOf('bad') >= 0 ? 'bad' : all.indexOf('warn') >= 0 ? 'warn' : 'ok';
+  ev.suggest = ev.level !== 'bad';
+  return ev;
+}
+function wfNull(cs, q) {                             // no inhibition, aggregation constants from Step 23: reference for Model 1
+  var spec = wfSpec('', cs, q); spec.params.forEach(function (p) { if (spec.ptype[p] === 'globalfit') { spec.ptype[p] = 'globalconst'; spec.gval[p] = wfBaseVals()[p]; } }); spec.free = []; spec.th0 = {};
+  var z = wfResid(spec, {}, cs); return { rss: z.ss, k: 0, label: 'no inhibition (Step 23 constants)' };
+}
+
+// ---- planner: the next action from the decisions so far ----
+function wfPlan(cs, q) {
+  var w = wfState();
+  if (q.mo == null) return { type: 'noinhib' };
+  if (!w.fits.f23) return { type: 'fit', key: 'f23', set: '', label: 'Step 23: global fit of all data without inhibitor' };
+  if (!w.dec.d23) return { type: 'judge', id: 'd23' };
+  if (w.dec.d23 === 'bad') return { type: 'end', how: 'base' };
+  var br = wfBranch(q);
+  if (br === 'ask-mon') return { type: 'ask', id: 'mon' };
+  if (br === 'none') return { type: 'end', how: 'none' };
+  var lv = wfLevels(br), chosen = null;
+  for (var i = 0; i < lv.length; i++) {
+    for (var j = 0; j < lv[i].length; j++) if (!w.fits[lv[i][j]]) return { type: 'fit', key: lv[i][j], set: lv[i][j], label: 'Model ' + (i + 1) + ': ' + wfSetLabel(lv[i][j]) };
+    var d = w.dec['L' + i];
+    if (!d) return { type: 'judge', id: 'L' + i, level: i, sets: lv[i] };
+    if (d.v === 'good') { chosen = d.pick; break; }
+  }
+  if (!chosen) return { type: 'end', how: 'bad' };
+  var neg = wfNegligible(chosen, q), red = chosen.split('').filter(function (c) { return neg.indexOf(c) < 0; }).join('');
+  if (neg.length && red && wfAvailable(red)) {
+    if (!w.fits[red]) return { type: 'fit', key: red, set: red, label: 'Step 33: refit without ' + neg.map(function (c) { return WF_PNAME[c]; }).join(', ') + ' inhibition' };
+    if (!w.dec.s33) return { type: 'judge', id: 's33', orig: chosen, red: red };
+    return { type: 'end', how: 'good', final: w.dec.s33 === 'red' ? red : chosen, orig: chosen, red: red };
+  }
+  return { type: 'end', how: 'good', final: chosen, orig: chosen };
+}
+function wfKI(set, k) { var f = wfState().fits[set]; if (!f) return NaN; var key = WF_KI[k]; return f.std.theta[key] != null ? Math.pow(10, f.std.theta[key]) : NaN; }
+function wfNegligible(set, q) { return set.split('').filter(function (c) { return wfKI(set, c) > q.cdMax; }); }
+
+// ---- runner ----
+async function wfRun() {
+  if (WF.running) return;
+  if (fitting) { setStatus('A fit is running: wait or stop it first.'); return; }
+  WF.running = true;
+  try {
+    for (var guard = 0; guard < 40; guard++) {
+      var cs = wfCurves(); wfCheckKey(cs); var q = wfQualitative(cs), a = wfPlan(cs, q);
+      wfRender(cs, q, a);
+      if (a.type !== 'fit') { setStatus(a.type === 'end' ? 'Workflow finished: see the conclusion.' : a.type === 'noinhib' ? 'No inhibitor in the data.' : 'Your decision is needed (highlighted card).'); break; }
+      var sub = a.key === 'f23' ? cs.filter(function (c) { return c.cd === 0; }) : cs;
+      var spec = wfSpec(a.set, sub, q), std = await wfFitAsync(spec, sub, a.label);
+      wfState().fits[a.key] = { set: a.set, spec: spec, std: std, label: a.label };
+      wsDirty();
+    }
+  } catch (e) { if (e && e.message !== 'stopped') setStatus('Workflow stopped: ' + (e && e.message || e)); else setStatus('Workflow stopped. Press “Run to next decision” to continue.'); }
+  WF.running = false;
+  var cs2 = wfCurves(), q2 = wfQualitative(cs2); wfRender(cs2, q2, wfPlan(cs2, q2));
+}
+function wfDecide(id, val) {
+  var w = wfState(), order = ['d23', 'mon', 'L0', 'L1', 'L2', 's33'], i = order.indexOf(id);
+  w.dec[id] = val;
+  order.slice(i + 1).forEach(function (k) { delete w.dec[k]; });     // later decisions depend on this one
+  if (id === 'd23') { Object.keys(w.fits).forEach(function (k) { if (k !== 'f23') delete w.fits[k]; }); }
+  wsDirty(); wfRun();
+}
+function wfOverride(key, val) {
+  var w = wfState(); if (val === 'auto') delete w.qov[key]; else w.qov[key] = val;
+  ['mon', 'L0', 'L1', 'L2', 's33'].forEach(function (k) { delete w.dec[k]; });
+  wsDirty(); wfRun();
+}
+function wfReset(all) { S.af.wf = { fits: {}, dec: {}, qov: all ? {} : (S.af.wf ? S.af.wf.qov : {}) }; wsDirty(); }
+
+// ---- rendering ----
+var WF_CLS = { ok: '✓', warn: '⚠', bad: '✗' };
+function wfFmtC(v) { return isFinite(v) ? fmtSci(v / afUnitC(), 3) + ' ' + afUnitL() : '–'; }
+function wfRender(cs, q, a) {
+  if (!afOn()) return;
+  var box = $('wfCards'), w = wfState(), h = [];
+  $('wfBox').classList.toggle('hasdata', !!S.table);
+  if (!S.table) { box.innerHTML = '<p class="hint">Load data to begin.</p>'; $('wfChart').innerHTML = ''; return; }
+  var ents = afEntries(), auto = wfAutoSeeds(ents), cur = a && (a.type === 'judge' || a.type === 'ask') ? (a.id) : null;
+  // card: data
+  var unk = ents.filter(function (en) { return wfSeed(en.key, auto) === 'unknown'; });
+  var mos = []; cs.forEach(function (c) { if (mos.indexOf(c.conc) < 0) mos.push(c.conc); }); mos.sort(function (x, y) { return x - y; });
+  var cell = function (reg, cdTest) { var n = cs.filter(function (c) { return c.reg === reg && cdTest(c.cd); }).length; return n ? n : '–'; };
+  h.push('<div class="wfcard"><h4>1 · Data <button type="button" class="wflink" data-wfman="1">Edit conditions</button></h4>' +
+    '<table class="params mini aftab"><thead><tr><th>Seed</th><th>no inhibitor</th><th>with inhibitor</th></tr></thead><tbody>' +
+    ['high', 'low', 'none'].map(function (r) { return '<tr><td>' + { high: 'high seed', low: 'low seed', none: 'no seed' }[r] + '</td><td>' + cell(r, function (x) { return x === 0; }) + '</td><td>' + cell(r, function (x) { return x > 0; }) + '</td></tr>'; }).join('') +
+    '</tbody></table><p class="hint">' + cs.length + ' curves used; m₀ = ' + mos.map(function (m) { return fmtConc(m / afUnitC()); }).join(', ') + ' ' + escH(afUnitL()) +
+    (q.mo != null ? '; inhibitor experiments at m₀ = ' + fmtConc(q.mo / afUnitC()) + ' ' + escH(afUnitL()) + ', c<sub>d</sub> up to ' + wfFmtC(q.cdMax) : '') + '. Seed level from M(0) (two levels: lower = low, higher = high) or from labels in the names (hs / Ls); change it in the Seed column of the conditions.</p>' +
+    (unk.length ? '<p class="wfwarn">Seed level unknown for ' + unk.map(function (e) { return escH(e.key); }).join(', ') + ': set it in the Seed column.</p>' : '') + '</div>');
+  if (q.mo == null) { h.push('<div class="wfcard"><p>No curve with inhibitor (c<sub>d</sub> &gt; 0) is used. Fill in c<sub>d</sub> in the conditions or use the manual fitting below.</p></div>'); box.innerHTML = h.join(''); wfChart(q, null, a); return; }
+  // card: Step 23
+  var f23 = w.fits.f23;
+  h.push(wfCardFit('d23', '2 · Step 23 · Aggregation without inhibitor', f23 ? [f23] : [], cs.filter(function (c) { return c.cd === 0; }), null, cur, 'mo',
+    'Global fit of all curves without inhibitor (every m₀ and seed level): k₊, kₙ, k₂ fitted; orders and L(0) as in the parameter table. These constants are then fixed (global const) in all inhibition models.'));
+  if (f23 && w.dec.d23 === 'good') {
+    // card: qualitative
+    h.push(wfCardQual(q, cur));
+    var br = wfBranch(q);
+    if (br !== 'ask-mon' && br !== 'none') {
+      var lv = wfLevels(br), prev = wfNull(cs, q);
+      for (var i = 0; i < lv.length; i++) {
+        var recs = lv[i].map(function (s) { return w.fits[s]; }).filter(Boolean); if (!recs.length) break;
+        h.push(wfCardFit('L' + i, (4 + i) + ' · Model ' + (i + 1) + ' · ' + WF_BRANCH[br] + ' branch', recs, cs, prev, cur, 'cd', i === 0 ? 'Rate constants of aggregation fixed (Step 23); K<sub>I</sub> fitted. All data are fitted together (Fig. 10: “All data”).' : 'Inhibition of ' + (i + 1) + ' processes; only used because the simpler model did not fit (Step ' + (28 + i) + ').', q));
+        var d = w.dec['L' + i]; if (!d) break;
+        if (d.v === 'good') break;
+        var best = recs.reduce(function (m, r) { return r.std.rss < m.std.rss ? r : m; }, recs[0]);
+        prev = { rss: best.std.rss, k: best.spec.free.length, label: 'Model ' + (i + 1) + ' (' + wfSetLabel(best.set) + ')' };
+      }
+    }
+    if (a && a.type === 'judge' && a.id === 's33' || w.dec.s33) {
+      var pl = a && a.id === 's33' ? a : wfPlan(cs, q), o = w.fits[pl.orig], r = w.fits[pl.red];
+      if (o && r) h.push(wfCard33(o, r, cs, q, cur));
+    }
+    if (a && a.type === 'end') h.push(wfCardEnd(a, q));
+  } else if (a && a.type === 'end' && a.how === 'base') h.push(wfCardEnd(a, q));
+  box.innerHTML = h.join('');
+  box.querySelectorAll('.wfplots[data-set]').forEach(function (el) { var rec = w.fits[el.dataset.set]; if (rec) wfPanels(el, rec, el.dataset.key === 'f23' ? cs.filter(function (c) { return c.cd === 0; }) : cs.filter(function (c) { return Math.abs(c.conc / q.mo - 1) < 1e-6; }), el.dataset.by); });
+  var tp = box.querySelector('.wfthalf'); if (tp) wfHalfPlot(tp, q);
+  wfChart(q, w, a);
+  var curEl = box.querySelector('.wfcard.cur'); if (curEl && WF.scroll) { curEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  WF.scroll = false;
+}
+function wfEvRows(ev) {
+  var refT = ev.base ? 'replicate scatter' : 'the fit without inhibitor (Step 23)';
+  var r = '<tr><td>' + WF_CLS[ev.a] + ' Overall error</td><td>MSE ' + fmtSci(ev.mse, 3) + ' = ' + ev.ratio.toFixed(1) + ' × ' + refT + ' (' + fmtSci(ev.ref, 2) + ')</td></tr>' +
+    '<tr><td>' + WF_CLS[ev.b] + ' Seed levels</td><td>' + ev.sub.map(function (s) { return { high: 'high', low: 'low', none: 'no' }[s.reg] + ' seed ' + s.ratio.toFixed(1) + '×'; }).join(' · ') + ' (MSE of each seed level / ' + (ev.base ? 'its replicate scatter' : 'Step 23 fit of its curves without inhibitor') + ')</td></tr>';
+  if (ev.dAIC != null) r += '<tr><td>' + WF_CLS[ev.c] + ' Model comparison</td><td>ΔAIC ' + ev.dAIC.toFixed(1) + ' vs ' + escH(ev.vs) + ' (effective points N/ℓ = ' + Math.round(ev.neff) + ', residual correlation length ℓ = ' + ev.tau.toFixed(1) + ')</td></tr>';
+  return r;
+}
+function wfCardFit(id, title, recs, cs, prev, cur, by, note, q) {
+  var w = wfState(), d = w.dec[id], isCur = cur === id;
+  var evs = recs.map(function (r) { return wfEvidence(r, cs, prev); });
+  var best = 0; recs.forEach(function (r, i) { if (r.std.rss < recs[best].std.rss) best = i; });
+  var pick = d && d.pick ? recs.map(function (r) { return r.set; }).indexOf(d.pick) : best; if (pick < 0) pick = best;
+  var h = '<div class="wfcard' + (isCur ? ' cur' : '') + (d ? ' done' : '') + '"><h4>' + title + (d ? ' <span class="wfdec ' + (d.v || d) + '">' + ((d.v || d) === 'good' ? 'good fit' : 'not good') + '</span>' : '') + '</h4><p class="hint">' + note + '</p>';
+  if (!recs.length) return h + '<p class="hint">' + (WF.running ? 'Running…' : 'Not run yet: press “Run to next decision”.') + '</p></div>';
+  recs.forEach(function (r, i) {
+    var ev = evs[i], kis = r.spec.free.filter(function (k) { return /^KI/.test(k); }), rates = r.spec.free.filter(function (k) { return !/^KI/.test(k); });
+    h += '<div class="wfopt' + (i === pick ? ' sel' : '') + '">' + (recs.length > 1 ? '<label class="wfpick"><input type="radio" name="wfpick-' + id + '" data-wfpick="' + id + '" value="' + r.set + '"' + (i === pick ? ' checked' : '') + (d ? ' disabled' : '') + '> <b>' + wfSetLabel(r.set) + '</b>' + (i === best ? ' <span class="u">(lowest MSE)</span>' : '') + '</label>' : (r.set ? '<b>' + wfSetLabel(r.set) + '</b>' : '')) +
+      '<div class="wfvals">' + kis.concat(rates).map(function (k) { var v = afBack(k, r.std.theta[k]), se = r.std.se ? r.std.se[k] : NaN; return AF_LBL[k] + ' = ' + (AF_CONC[k] && q && v > 1e3 * q.cdMax ? '<span class="u">≫ highest c<sub>d</sub> (no effect)</span>' : afFmtFit(k, v, se) + (AF_CONC[k] ? ' ' + escH(afUnitL()) : '')); }).join(' · ') + '</div>' +
+      '<table class="wfev">' + wfEvRows(ev) + '</table>' +
+      '<p class="wfsug ' + ev.level + '">Suggestion: ' + { ok: 'fits well', warn: 'borderline: check the plots', bad: 'does not fit well' }[ev.level] + ' <span class="u">(✓ ≤ 2.5×, ⚠ ≤ 4×, ✗ above; ΔAIC ✓ ≤ −10, ⚠ ≤ −2)</span></p></div>';
+  });
+  h += '<div class="wfplots" data-set="' + recs[pick].set + '" data-key="' + (id === 'd23' ? 'f23' : id) + '" data-by="' + by + '"></div>';
+  if (id === 'd23') h = h.replace('data-set=""', 'data-set="f23"');
+  h += '<div class="wfbtns">' + (isCur || d ? '<span>Your judgement:</span><button type="button" class="wfgood' + (d && (d.v || d) === 'good' ? ' on' : '') + '" data-wfdec="' + id + '" data-v="good">Good fit</button><button type="button" class="wfbad' + (d && (d.v || d) === 'bad' ? ' on' : '') + '" data-wfdec="' + id + '" data-v="bad">Not good' + (id === 'd23' ? '' : ' → next model') + '</button>' : '') + '</div></div>';
+  return h;
+}
+function wfCardQual(q, cur) {
+  var w = wfState(), h = '<div class="wfcard' + (cur === 'mon' ? ' cur' : '') + '"><h4>3 · Qualitative interpretation (Steps 13–22)</h4><p class="hint">From the curves at m₀ = ' + fmtConc(q.mo / afUnitC()) + ' ' + escH(afUnitL()) + ': half-time (half of the remaining mass formed) at the highest inhibitor concentration compared with no inhibitor; “yes” if longer by more than 20% and more than twice its standard error from the replicates. Change any answer if you disagree.</p><table class="wfq">';
+  var sel = function (key, autoVal, txt) {
+    var ov = w.qov[key] || 'auto';
+    return '<tr><td>' + txt + '</td><td><b>' + (wfAns(q, key) ? 'YES' : 'NO') + '</b></td><td><select data-wfq="' + key + '"><option value="auto"' + (ov === 'auto' ? ' selected' : '') + '>auto (' + (autoVal == null ? 'no data' : autoVal ? 'yes' : 'no') + ')</option><option value="yes"' + (ov === 'yes' ? ' selected' : '') + '>yes</option><option value="no"' + (ov === 'no' ? ' selected' : '') + '>no</option></select></td>';
+  };
+  [['high', 'Inhibition at high seed?'], ['low', 'Inhibition at low seed?'], ['none', 'Inhibition at no seed?']].forEach(function (x) {
+    var g = q.regs[x[0]], e = g && g.eff;
+    h += sel(x[0], g ? g.auto : null, x[1]) + '<td class="hint">' + (e ? 't½ ×' + e.ratio.toFixed(2) + (e.cens ? '+ (not complete)' : '') + ' at ' + wfFmtC(q.cdMax) + ' (threshold ×' + e.thr.toFixed(2) + '; ' + e.n0 + ' / ' + e.n1 + ' curves)' + (g.first ? '; first effect at ' + wfFmtC(g.first) : '') : 'no curves') + '</td></tr>';
+  });
+  if (wfAns(q, 'high')) {
+    h += sel('ratio', q.ratioAuto, 'Inhibitor concentration much lower than monomer?') + '<td class="hint">' + (q.ratioVal != null ? 'first high-seed effect at c<sub>d</sub>/m₀ = ' + q.ratioVal.toPrecision(2) + ' (yes if &lt; 0.1, Step 16)' : '') + '</td></tr>';
+    if (!wfAns(q, 'ratio')) h += '<tr class="wfask"><td>Does the inhibitor bind monomer? *</td><td colspan="3"><label><input type="radio" name="wfmon" data-wfmon="yes"' + (w.dec.mon === 'yes' ? ' checked' : '') + '> yes</label> <label><input type="radio" name="wfmon" data-wfmon="no"' + (w.dec.mon === 'no' ? ' checked' : '') + '> no</label> <span class="hint">from binding experiments (Steps 17–19); kinetics cannot tell. * monomer binding counts as inhibition.</span></td></tr>';
+  }
+  var br = wfBranch(q);
+  h += '</table><p><b>Branch (Fig. 10, Table 2):</b> ' + (br === 'ask-mon' ? 'answer the monomer question' : WF_BRANCH[br]) + '</p>' +
+    (q.warn.length ? '<ul class="wfwarnl">' + q.warn.map(function (t) { return '<li>' + escH(t) + '</li>'; }).join('') + '</ul>' : '') +
+    '<div class="wfthalf"></div></div>';
+  return h;
+}
+function wfCard33(o, r, cs, q, cur) {
+  var w = wfState(), d = w.dec.s33, neg = o.set.split('').filter(function (c) { return r.set.indexOf(c) < 0; });
+  var eo = wfEvidence(o, cs, null), er = wfEvidence(r, cs, null), dA = er.neff * Math.log(r.std.rss / o.std.rss) + 2 * (r.spec.free.length - o.spec.free.length);
+  var h = '<div class="wfcard' + (cur === 's33' ? ' cur' : '') + (d ? ' done' : '') + '"><h4>Step 33 · Is every inhibited process needed?</h4><p class="hint">' +
+    neg.map(function (c) { return AF_LBL[WF_KI[c]] + ' = ' + wfFmtC(wfKI(o.set, c)); }).join(', ') + ' is above the highest inhibitor concentration (' + wfFmtC(q.cdMax) + '): this inhibition may be negligible. The data were refitted without it.</p>' +
+    '<table class="params mini aftab"><thead><tr><th>Model</th><th>K<sub>I</sub></th><th>MSE</th><th>ΔAIC</th></tr></thead><tbody>' +
+    [[o, eo, 0], [r, er, dA]].map(function (x) { var rec = x[0]; return '<tr><td>' + wfSetLabel(rec.set) + '</td><td>' + rec.spec.free.filter(function (k) { return /^KI/.test(k); }).map(function (k) { return AF_LBL[k] + ' ' + wfFmtC(Math.pow(10, rec.std.theta[k])); }).join(', ') + '</td><td>' + fmtSci(x[1].mse, 3) + '</td><td>' + (x[2] ? x[2].toFixed(1) : '0') + '</td></tr>'; }).join('') +
+    '</tbody></table><p class="wfsug ' + (dA < 2 ? 'ok' : 'bad') + '">Suggestion: ' + (dA < 2 ? 'use the simpler model (' + wfSetLabel(r.set) + '); the extra process adds little' : 'keep ' + wfSetLabel(o.set) + ' (the simpler model fits clearly worse)') + '</p>' +
+    '<div class="wfplots" data-set="' + r.set + '" data-key="s33" data-by="cd"></div>' +
+    '<div class="wfbtns"><span>Your choice:</span><button type="button" class="wfgood' + (d === 'red' ? ' on' : '') + '" data-wfdec="s33" data-v="red">Use ' + wfSetLabel(r.set) + '</button><button type="button" class="wfbad' + (d === 'orig' ? ' on' : '') + '" data-wfdec="s33" data-v="orig">Keep ' + wfSetLabel(o.set) + '</button></div></div>';
+  return h;
+}
+function wfCardEnd(a, q) {
+  var w = wfState(), h = '<div class="wfcard end"><h4>Conclusion</h4>';
+  if (a.how === 'base') h += '<p>The model without inhibitor does not describe the no-inhibitor data. Determine the aggregation mechanism first (Step 2: choose another aggregation model or fit the reaction orders), then run the workflow again.</p>';
+  else if (a.how === 'none') h += '<p><b>Not an inhibitor</b> under these conditions: no inhibition at high, low or no seed (Step 20).</p>';
+  else if (a.how === 'bad') h += '<p><b>No model of Table 2 fits the data (Step 31).</b> The inhibition may follow a more complex mechanism, or artefacts dominate; an accurate inhibitor affinity cannot be determined. The qualitative conclusions (card 3) remain valid; see the Experimental design section and Part 6.</p>';
+  else {
+    var f = w.fits[a.final], kis = f.spec.free.filter(function (k) { return /^KI/.test(k); });
+    var main = kis.map(function (k) {
+      var v = Math.pow(10, f.std.theta[k]), se = f.std.se ? f.std.se[k] : NaN, c = Object.keys(WF_KI).filter(function (x) { return WF_KI[x] === k; })[0];
+      var bound = v < q.cdMin / 10 ? ' — much below the lowest inhibitor concentration: quote as an upper bound, K<sub>I</sub> &lt; ' + wfFmtC(q.cdMin) + ' (Step 33)' : v < q.cdMin ? ' — below the lowest inhibitor concentration (' + wfFmtC(q.cdMin) + '): less precise' : v > q.cdMax ? ' — above the highest inhibitor concentration: weak contribution' : '';
+      return '<li>' + WF_PNAME[c] + ': ' + AF_LBL[k] + ' = ' + afFmtFit(k, v, se) + ' ' + escH(afUnitL()) + bound + '</li>';
+    }).join('');
+    h += '<p><b>Mechanism of inhibition: ' + wfSetLabel(a.final) + '</b>' + (a.final !== a.orig ? ' (simplified from ' + wfSetLabel(a.orig) + ' in Step 33)' : '') + '.</p><ul>' + main + '</ul>' +
+      '<p class="hint">Model ' + escH(f.spec.name) + '; aggregation constants from Step 23: ' + Object.keys(wfBaseVals()).filter(function (k) { return AF_RATE[k]; }).map(function (k) { return AF_LBL[k] + ' ' + fmtSci(wfBaseVals()[k], 3); }).join(', ') + '. Path: ' + wfPathText(q) + '.</p>' +
+      (q.warn.length ? '<p class="wfwarn">Check: ' + q.warn.map(escH).join(' ') + '</p>' : '') +
+      '<div class="wfbtns"><button type="button" data-wfact="apply">Show in the manual fitting</button><button type="button" data-wfact="replica">Replica fit of this model</button><button type="button" data-wfact="report">Download report</button></div>';
+  }
+  return h + '</div>';
+}
+function wfPathText(q) {
+  var w = wfState(), out = ['high seed ' + (wfAns(q, 'high') ? 'yes' : 'no')];
+  if (wfAns(q, 'high')) { out.push('cd ≪ m0 ' + (wfAns(q, 'ratio') ? 'yes' : 'no')); if (!wfAns(q, 'ratio')) out.push('monomer binding ' + w.dec.mon); }
+  else { out.push('low seed ' + (wfAns(q, 'low') ? 'yes' : 'no')); if (!wfAns(q, 'low')) out.push('no seed ' + (wfAns(q, 'none') ? 'yes' : 'no')); }
+  ['L0', 'L1', 'L2'].forEach(function (k, i) { var d = w.dec[k]; if (d) out.push('Model ' + (i + 1) + ' ' + (d.v === 'good' ? 'good (' + wfSetLabel(d.pick) + ')' : 'not good')); });
+  if (w.dec.s33) out.push('Step 33: ' + (w.dec.s33 === 'red' ? 'simplified' : 'kept'));
+  return out.join(' → ');
+}
+// plots: one panel per seed level, curves coloured by c_d (or by m0 for Step 23)
+function wfPanels(box, rec, list, by) {
+  var regs = ['high', 'low', 'none'].filter(function (r) { return list.some(function (c) { return c.reg === r; }); });
+  box.innerHTML = '';
+  var keys = []; list.forEach(function (c) { var k = by === 'mo' ? c.conc : c.cd; if (keys.indexOf(k) < 0) keys.push(k); }); keys.sort(function (a, b) { return a - b; });
+  var cols = concColors(keys.length);
+  E.setAF(rec.spec);
+  var W = Math.max(220, Math.floor(((box.clientWidth || 900) - 16) / Math.max(1, regs.length))), Ht = Math.round(W * 0.72);
+  regs.forEach(function (reg) {
+    var d = document.createElement('div'); d.className = 'wfpanel'; box.appendChild(d);
+    var l = list.filter(function (c) { return c.reg === reg; }), T = 0; l.forEach(function (c) { T = Math.max(T, c.tEnd); });
+    var fr = frame(d, W, Ht, { l: 40, r: 8, t: 18, b: 34 }, [0, T || 1], [-0.05, 1.1], { xlabel: 'Time (' + $('timeUnit').value + ')', yticks: [0, 0.5, 1], nx: 5, aria: reg + ' seed' });
+    var t = svgEl('text', { x: 44, y: 12, class: 'axt' }); t.textContent = { high: 'High seed', low: 'Low seed', none: 'No seed' }[reg]; fr.svg.appendChild(t);
+    fr.svg.style.width = W + 'px'; fr.svg.style.height = Ht + 'px'; fr.svg.style.maxWidth = '100%';
+    var done = {};
+    l.forEach(function (c) {
+      var col = cols[keys.indexOf(by === 'mo' ? c.conc : c.cd)], st = Math.max(1, Math.ceil(c.t.length / 60));
+      for (var k = 0; k < c.t.length; k += st) fr.svg.appendChild(svgEl('circle', { cx: fr.X(c.t[k]).toFixed(1), cy: fr.Y(Math.max(-0.05, Math.min(1.1, c.y[k]))).toFixed(1), r: 1.5, fill: col, 'fill-opacity': 0.5 }));
+      if (done[c.name]) return; done[c.name] = 1;
+      var tg = linspace(0, c.tEnd, 160), y = E.curveModel('af', rec.std.theta, c, null, tg);
+      fr.svg.appendChild(svgEl('path', { d: pathD(tg, Array.from(y).map(function (v) { return Math.max(-0.05, Math.min(1.1, v)); }), fr.X, fr.Y), fill: 'none', stroke: col, 'stroke-width': 1.8 }));
+    });
+  });
+  var lg = document.createElement('div'); lg.className = 'wflegend';
+  lg.innerHTML = (by === 'mo' ? 'm₀: ' : 'c<sub>d</sub>: ') + keys.map(function (k, i) { return '<span><i style="background:' + cols[i] + '"></i>' + fmtConc(k / afUnitC()) + '</span>'; }).join('') + ' ' + escH(afUnitL());
+  box.appendChild(lg);
+}
+function wfHalfPlot(box, q) {                        // Step 13: half-time ratio vs inhibitor concentration, per seed level
+  var pts = [], cols = { high: '#a4462b', low: '#2c6e49', none: '#0a7480' };
+  ['high', 'low', 'none'].forEach(function (r) { (q.regs[r] ? q.regs[r].series : []).forEach(function (p) { if (isFinite(p.r)) pts.push({ reg: r, x: p.cd / afUnitC(), y: p.r, cens: p.cens }); }); });
+  if (!pts.length) return;
+  var W = Math.min(420, box.clientWidth || 420), Ht = 190, xm = Math.max.apply(null, pts.map(function (p) { return p.x; })) || 1, ym = Math.max(1.5, Math.max.apply(null, pts.map(function (p) { return p.y; })) * 1.1);
+  var fr = frame(box, W, Ht, { l: 44, r: 10, t: 10, b: 36 }, [0, xm * 1.05], [0.8, ym], { xlabel: 'c_d (' + afUnitL() + ')', ylabel: 't½ / t½(no inhibitor)', nx: 5, ny: 4, aria: 'Half-time vs inhibitor' });
+  fr.svg.style.width = W + 'px'; fr.svg.style.height = Ht + 'px';
+  ['high', 'low', 'none'].forEach(function (r) {
+    var p = pts.filter(function (x) { return x.reg === r; }); if (!p.length) return;
+    fr.svg.appendChild(svgEl('path', { d: pathD(p.map(function (x) { return x.x; }), p.map(function (x) { return x.y; }), fr.X, fr.Y), fill: 'none', stroke: cols[r], 'stroke-width': 1.5 }));
+    p.forEach(function (x) { fr.svg.appendChild(svgEl('circle', { cx: fr.X(x.x), cy: fr.Y(x.y), r: 3, fill: x.cens ? 'none' : cols[r], stroke: cols[r] })); });
+  });
+  var lg = document.createElement('div'); lg.className = 'wflegend'; lg.innerHTML = '<span><i style="background:#a4462b"></i>high seed</span><span><i style="background:#2c6e49"></i>low seed</span><span><i style="background:#0a7480"></i>no seed</span> <span class="u">open circle: not complete within the measurement</span>'; box.appendChild(lg);
+}
+// flowchart (Fig. 10, simplified): path taken, current node
+function wfChart(q, w, a) {
+  var box = $('wfChart'); if (!box) return;
+  var N = {
+    qH: [520, 14, 'Inhibition at high seed?'], qR: [250, 60, 'Inhibitor ≪ monomer?'], qM: [400, 108, 'Monomer binding?'], qL: [720, 60, 'Inhibition at low seed?'], qN: [850, 108, 'Inhibition at no seed?'], X: [1030, 156, 'Not an inhibitor'],
+    E1: [160, 170, 'M1 elongation'], E2: [160, 222, 'M2 elong. + 1° / 2° nuc'], E3: [160, 274, 'M3 elong. + 1° + 2° nuc'],
+    M1: [400, 170, 'M1 monomer'], M2: [400, 222, 'M2 monomer + 1 process'], M3: [400, 274, 'M3 monomer + 2 processes'],
+    S1: [630, 170, 'M1 secondary nuc'], S2: [630, 222, 'M2 secondary + primary'], P1: [850, 170, 'M1 primary nuc']
+  };
+  var on = {}, cur = null, br = null, yes = {};
+  if (q && q.mo != null && w && w.dec.d23 === 'good') {
+    on.qH = 1; var hY = wfAns(q, 'high'); yes.qH = hY;
+    if (hY) { on.qR = 1; var rY = wfAns(q, 'ratio'); yes.qR = rY; if (!rY) { on.qM = 1; if (w.dec.mon) yes.qM = w.dec.mon === 'yes'; else cur = 'qM'; } }
+    else { on.qL = 1; var lY = wfAns(q, 'low'); yes.qL = lY; if (!lY) { on.qN = 1; yes.qN = wfAns(q, 'none'); if (!yes.qN) on.X = 1; } }
+    br = wfBranch(q);
+    var pre = { elon: 'E', mon: 'M', sec: 'S', prim: 'P' }[br];
+    if (pre) for (var i = 0; i < 3; i++) { var k = pre + (i + 1); if (!N[k]) break; on[k] = 1; var d = w.dec['L' + i]; if (!d) { cur = cur || k; break; } if (d.v === 'good') { on[k] = 2; break; } on[k] = 3; }
+  }
+  var W = 1120, H = 300, s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="wfsvg" role="img" aria-label="Flowchart of the inhibitor analysis (protocol Fig. 10)">';
+  var line = function (a1, b1, lbl, isYes) { var A = N[a1], B = N[b1], act = on[a1] && on[b1]; s += '<path d="M' + A[0] + ',' + (A[1] + 26) + ' L' + B[0] + ',' + B[1] + '" class="wfe' + (act ? (isYes ? ' y' : ' n') : '') + '"/>' + (lbl ? '<text x="' + ((A[0] + B[0]) / 2 + 4) + '" y="' + ((A[1] + 26 + B[1]) / 2) + '" class="wfel">' + lbl + '</text>' : ''); };
+  line('qH', 'qR', 'yes', 1); line('qH', 'qL', 'no', 0); line('qR', 'E1', 'yes', 1); line('qR', 'qM', 'no', 0); line('qM', 'M1', 'yes', 1); line('qM', 'E1', 'no', 0);
+  line('qL', 'S1', 'yes', 1); line('qL', 'qN', 'no', 0); line('qN', 'P1', 'yes', 1); line('qN', 'X', 'no', 0);
+  ['E', 'M'].forEach(function (p) { line(p + '1', p + '2', '', 0); line(p + '2', p + '3', '', 0); }); line('S1', 'S2', '', 0);
+  Object.keys(N).forEach(function (k) {
+    var n = N[k], wd = k === 'X' ? 150 : k[0] === 'q' ? 190 : 200, st = on[k] === 2 ? ' good' : on[k] === 3 ? ' bad' : on[k] ? ' on' : '';
+    s += '<g class="wfn' + st + (cur === k ? ' cur' : '') + '"><rect x="' + (n[0] - wd / 2) + '" y="' + n[1] + '" width="' + wd + '" height="26" rx="6"/><text x="' + n[0] + '" y="' + (n[1] + 17) + '">' + n[2] + (on[k] === 2 ? ' ✓' : on[k] === 3 ? ' ✗' : '') + (k[0] === 'q' && on[k] && yes[k] != null ? (yes[k] ? ' · yes' : ' · no') : '') + '</text></g>';
+  });
+  s += '<text x="4" y="187" class="wfrow">Model 1</text><text x="4" y="239" class="wfrow">Model 2</text><text x="4" y="291" class="wfrow">Model 3</text></svg>';
+  box.innerHTML = s;
+}
+function wfReport() {
+  var cs = wfCurves(), q = wfQualitative(cs), w = wfState(), a = wfPlan(cs, q), L = [];
+  L.push('Inhibitor workflow (protocol Fig. 10) · ' + (S.dataName || '') + ' · ' + new Date().toISOString());
+  L.push('Aggregation model: ' + afBaseName() + ($('afNoseed').checked ? ' (only unseeded)' : '') + '; concentrations in M; time in ' + $('timeUnit').value);
+  L.push('Path: ' + wfPathText(q));
+  if (a.type === 'end' && a.final) L.push('Conclusion: ' + wfSetLabel(a.final));
+  L.push(''); L.push(['fit', 'model', 'N', 'SSE', 'MSE', 'parameters (fitted)'].join('\t'));
+  Object.keys(w.fits).forEach(function (k) { var f = w.fits[k]; L.push([f.label, f.spec.name, f.std.N, f.std.rss, f.std.rss / f.std.N, f.spec.free.map(function (p) { return p + '=' + afBack(p, f.std.theta[p]) + (f.std.se && isFinite(f.std.se[p]) ? ' (SE log10 ' + f.std.se[p].toPrecision(2) + ')' : ''); }).join('; ')].join('\t')); });
+  L.push(''); L.push('Qualitative: ' + ['high', 'low', 'none'].map(function (r) { var e = q.regs[r] && q.regs[r].eff; return r + ' seed ' + (wfAns(q, r) ? 'yes' : 'no') + (e ? ' (t½ x' + e.ratio.toFixed(2) + ')' : ''); }).join('; '));
+  q.warn.forEach(function (t) { L.push('Note: ' + t); });
+  saveText(L.join('\n') + '\n', figBaseName(S.dataName) + '_inhibitor_workflow.txt', 'text/plain');
+}
+function wfApply(final) {                             // load the final model into the manual controls
+  var f = wfState().fits[final]; if (!f) return;
+  var x = wfInhibOf(final);
+  $('afInhib').value = x.inhib; $('afMon').checked = x.mon; AF_LAST_INH = true;
+  f.spec.params.forEach(function (p) { if (p === 'mo' || p === 'M0' || p === 'cd') return; S.af.ptype[p] = f.spec.ptype[p]; S.af.pval[p] = f.spec.ptype[p] === 'globalfit' ? afBack(p, f.std.theta[p]) : f.spec.gval[p]; });
+  var cs = afCurves(); cs.forEach(function (c) { c.cond.cd = afCond(c.name, 'cd'); });
+  S.af.fit = { name: f.spec.name, spec: f.spec, std: f.std, hier: null, curves: cs, entries: afEntries().map(function (e) { return e.key; }), when: new Date(), hops: f.spec.hops, re: [], ar: false };
+  afSync(); $('afManual').open = true;
+}
+// events
+$('wfRun').addEventListener('click', function () { WF.scroll = true; wfRun(); });
+$('wfRestart').addEventListener('click', function () { if (WF.running || fitting) { setStatus('Stop the running fit first.'); return; } wfReset(true); var cs = wfCurves(), q = wfQualitative(cs); wfRender(cs, q, wfPlan(cs, q)); setStatus('Workflow reset. Press “Run to next decision”.'); });
+$('wfCards').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.wfman) { $('afManual').open = true; $('afCond').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+  if (b.dataset.wfdec) {
+    if (WF.running) return;
+    var id = b.dataset.wfdec, v = b.dataset.v;
+    if (id === 's33') { WF.scroll = true; wfDecide(id, v); return; }
+    if (id === 'd23') { WF.scroll = true; wfDecide(id, v); return; }
+    var r = document.querySelector('input[data-wfpick="' + id + '"]:checked'), pick = r ? r.value : (b.closest('.wfcard').querySelector('.wfplots') || {}).dataset.set;
+    WF.scroll = true; wfDecide(id, { v: v, pick: pick });
+    return;
+  }
+  if (b.dataset.wfact) {
+    var cs = wfCurves(), q = wfQualitative(cs), a = wfPlan(cs, q);
+    if (b.dataset.wfact === 'report') wfReport();
+    else if (a.type === 'end' && a.final) { wfApply(a.final); if (b.dataset.wfact === 'replica') { $('afRep').checked = true; afRun(); } else setStatus('The final model is shown in the manual fitting below.'); }
+  }
+});
+$('wfCards').addEventListener('change', function (ev) {
+  var t = ev.target;
+  if (t.dataset.wfq) { WF.scroll = false; wfOverride(t.dataset.wfq, t.value); return; }
+  if (t.dataset.wfmon) { WF.scroll = true; wfDecide('mon', t.dataset.wfmon); return; }
+  if (t.dataset.wfpick) { var c = t.closest('.wfcard'), pl = c.querySelector('.wfplots'); c.querySelectorAll('.wfopt').forEach(function (o) { o.classList.toggle('sel', o.contains(t)); }); var rec = wfState().fits[t.value]; if (pl && rec) { pl.dataset.set = t.value; var cs = wfCurves(), q = wfQualitative(cs); wfPanels(pl, rec, cs.filter(function (cc) { return Math.abs(cc.conc / q.mo - 1) < 1e-6; }), 'cd'); } }
+});
+// re-render the workflow with the rest of the AmyloFit panel; data or model changes reset it
+(function () {
+  var renderPaper = afRender;
+  afRender = function () { renderPaper(); if (afOn() && !WF.running) { var cs = wfCurves(); wfCheckKey(cs); var q = wfQualitative(cs); wfRender(cs, q, wfPlan(cs, q)); } };
+})();
+// template with seeds and inhibitors (simulated with an AmyloFit model; column names in AmyloFit form)
+$('tplInh').addEventListener('click', function () {
+  var R = E.rng(20261129), t = [], cols = [];
+  for (var i = 0; i <= 80; i++) t.push(+(i * 0.05).toFixed(2));
+  var base = { L0: 1000, kn: 2.3, nc: 2, k2: 5.8e9, n2: 2, kp: 7.5e8, KIS: 5e-8 };
+  var add = function (lab, mo, M0, cd) {
+    for (var r = 0; r < 2; r++) {
+      var p = Object.assign({ mo: mo, M0: M0, cd: cd }, base), y = E.AFM.evalModel('elon_sec_inhib_sec', p, t);
+      cols.push({ h: lab + '_m0:' + afNum(mo) + '_M0:' + afNum(M0) + '_cd:' + afNum(cd), v: Array.from(y).map(function (v) { return +(v + 0.015 * E.gauss(R)).toFixed(4); }) });
+    }
+  };
+  [['hs', 1e-6], ['Ls', 3e-8], ['ns', 0]].forEach(function (s) { [0, 5e-8, 2e-7].forEach(function (cd) { add(s[0], 3e-6, s[1], cd); }); });
+  [1.5e-6, 6e-6].forEach(function (mo) { add('ns', mo, 0, 0); });
+  var txt = 'time,' + cols.map(function (c) { return c.h; }).join(',') + '\n' + t.map(function (tt, i) { return [tt].concat(cols.map(function (c) { return c.v[i]; })).join(','); }).join('\n') + '\n';
+  saveText(txt, 'template_seeds_inhibitors.csv', 'text/csv');
+  setStatus('Template saved: high seed (hs), low seed (Ls) and no seed (ns) at m0 = 3 µM with inhibitor 0, 0.05, 0.2 µM, plus no-inhibitor curves at 1.5 and 6 µM; 2 replicates each, already normalised, time in h.');
+});
+
 window.__WS = { connect: wsConnect, snapshot: wsSnapshot, apply: wsApply, encode: wsEncode, decode: wsDecode, save: wsSaveNow, state: WS, open: wsOpen };
 
 syncModelUI();
