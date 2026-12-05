@@ -2,6 +2,8 @@
 
 ## 2026-12-05 — v1.1.0
 
+- The tool is renamed Replica Amylofit (formerly Replicate Kinetics Fitter); the repository address is unchanged.
+
 Results table and export
 - The saturation column now gives the half-saturation concentration K_M^(1/n₂) for any n₂. Before, it showed √K_M, which equals K_M^(1/n₂) only for n₂ = 2 (for example, insulin with n₂ ≈ 6 showed about 6 × 10⁻⁶ µM instead of about 170 µM). Column headings and CSV names changed accordingly (`KMhalf_*_uM`). Fits are unchanged.
 

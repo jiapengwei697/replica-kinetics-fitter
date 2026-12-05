@@ -119,7 +119,7 @@ table.aftab select.afseed { font-size: 11.5px; }
 </style>
 </head>
 <body>
-<title>Replicate Kinetics Fitter</title>
+<title>Replica Amylofit</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500&display=swap">
@@ -362,7 +362,7 @@ table.params td.mzero { font-size: 12px; color: var(--ink-2); text-align: right;
 
 <div class="wrap">
   <header class="top">
-    <h1>Replicate Kinetics Fitter</h1>
+    <h1>Replica Amylofit</h1>
     <p>Global fits of normalised aggregation curves with AmyloFit-style integrated rate laws, plus a replica model for stochastic primary nucleation, in which each replicate carries its own lag-time shift.</p>
     <a class="ghlink" href="https://github.com/jiapengwei697/replica-kinetics-fitter" target="_blank" rel="noopener" title="Documentation, source code, change log and licence">About · GitHub</a>
   </header>
@@ -2692,7 +2692,7 @@ $('tplXlsx').addEventListener('click', function () {
   });
 });
 var AI_INSTRUCTIONS = [
-  'Please convert my protein aggregation kinetics data (attached) into the input format of the Replicate Kinetics Fitter (https://jiapengwei697.github.io/replica-kinetics-fitter/).',
+  'Please convert my protein aggregation kinetics data (attached) into the input format of the Replica Amylofit (https://jiapengwei697.github.io/replica-kinetics-fitter/).',
   '',
   'Required format, one table per dataset:',
   '1. One column per kinetic curve (one replicate trace or well).',
@@ -5291,7 +5291,7 @@ function afDownloadFits() {
   });
   var rows = [cols.map(function (c) { return c.h; }).join('\t')];
   for (var k = 0; k < len; k++) rows.push(cols.map(function (c) { return k < c.v.length ? c.v[k] : ''; }).join('\t'));
-  var head = '# Replicate Kinetics Fitter · AmyloFit model ' + F.name + ' · ' + F.when.toISOString() + ' · time unit ' + $('timeUnit').value + ' · concentrations in M\n';
+  var head = '# Replica Amylofit · AmyloFit model ' + F.name + ' · ' + F.when.toISOString() + ' · time unit ' + $('timeUnit').value + ' · concentrations in M\n';
   saveText(head + afParamTSV() + '\n\n' + rows.join('\n') + '\n', figBaseName(S.dataName) + '_' + F.name + '_fits.tsv', 'text/tab-separated-values');
 }
 
