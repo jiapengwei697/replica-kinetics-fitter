@@ -1,5 +1,24 @@
 # Changes
 
+## 2026-12-05 — v1.1.0
+
+Results table and export
+- The saturation column now gives the half-saturation concentration K_M^(1/n₂) for any n₂. Before, it showed √K_M, which equals K_M^(1/n₂) only for n₂ = 2 (for example, insulin with n₂ ≈ 6 showed about 6 × 10⁻⁶ µM instead of about 170 µM). Column headings and CSV names changed accordingly (`KMhalf_*_uM`). Fits are unchanged.
+
+## 2026-12-01 — paper figure
+
+Figure builder
+- New column: standard deviation against mean of the lag time per concentration, with the prediction of the replica fit (mean and SD of the lag time over the fitted replicate distribution, 16 concentrations over the measured range).
+- Lag time: the slope at the half-time uses the points with 0.3 ≤ y ≤ 0.7; with fewer than three, those with 0.1 ≤ y ≤ 0.9, else the two points either side of y = 0.5 (same rule as the lag-time panel of the page).
+- Concentration legend to the right of column 3; tick labels thinned where they would overlap; finer ticks for narrow ranges; column descriptions updated (replica / standard).
+
+## 2026-11-30 — seeds, normalisation and figure
+
+- Seeded curves: a seed mass M(0) per curve (from names or an optional seed row), with one more constant k₊/L₀; unseeded fits unchanged.
+- Automatic normalisation per curve (baseline from the lag phase, plateau where the slope stays below 10 % of its maximum, points after the plateau not fitted); time windows per concentration or replicate.
+- Fragmentation: κ in the table and figure now uses k₊k₋ (it used the secondary-nucleation constant before). Rates are compared at 3 µM, or at the middle measured concentration for data sets that do not include 3 µM.
+- Figure kept across page reloads; axis limits no longer stretched by a few noisy points.
+
 ## 2026-11-29 — inhibitor workflow
 
 - AmyloFit mode: guided inhibitor analysis following the protocol flowchart (Fig. 10, Table 2, Steps 23–33): Step 23 fit of all no-inhibitor data, qualitative answers from the curves (editable), Models 1–3 of the branch, Step 33 check, conclusion and report. The user judges every fit; evidence and suggestion are shown (error vs Step 23 fit overall and per seed level, ΔAIC with effective N).

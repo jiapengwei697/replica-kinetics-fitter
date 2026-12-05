@@ -156,7 +156,7 @@ The **Figure** card at the bottom builds the paper-style figure. Each row is one
 - replica fit (thick line u = 0, shading 90% of replicates);
 - registered time;
 - half-time vs concentration;
-- replica / standard ratios for λ, κ_eff, √K_M and the replicate spread.
+- replica / standard ratios for λ, κ_eff, the half-saturation concentration K_M^(1/n₂) and the replicate spread.
 
 1. **Current fit**: type a *Name in the figure* and click **Add to figure**. Repeat for each dataset, or use auto-add when fitting all datasets.
 2. **Figure rows**: rename a row by typing, use ↑ ↓ to reorder, ✕ to remove. *Load results files…* re-adds rows from `.json` files saved earlier.
@@ -178,7 +178,7 @@ The **Figure** card at the bottom builds the paper-style figure. Each row is one
 
 ## Citation
 
-If you use this tool, please cite the archived version: https://doi.org/10.5281/zenodo.24632638 (see `CITATION.cff`).
+If you use this tool, please cite the archived version on Zenodo (v1.0.0: https://doi.org/10.5281/zenodo.24632638; later versions are listed on that page; see `CITATION.cff`).
 
 ## Changes
 

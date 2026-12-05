@@ -656,7 +656,7 @@ table.params td.mzero { font-size: 12px; color: var(--ink-2); text-align: right;
 
       <section class="panel card" aria-label="Figure">
         <h3><span>Figure <button type="button" class="infobtn" data-tip="tipFigCols" aria-label="More information" aria-expanded="false">i</button></span></h3>
-        <div class="tipbox" id="tipFigCols" hidden>Columns: standard fit · replica fit (thick line u = 0, shading 90% of replicates) · registered time · half-time vs concentration · Mixed / Std for λ, κ<sub>eff</sub>, √K<sub>M</sub> and the replicate spread e<sup>τ</sup>. Nothing here changes a fit.</div>
+        <div class="tipbox" id="tipFigCols" hidden>Columns: (1) standard fit · (2) replica fit, conditional curves of the replicates · (3) registered time, population curves and 90% band · (4) half-time vs concentration · (5) lag-time variability: SD against mean of t<sub>lag</sub> per concentration (points, bars = standard errors; line, replica-fit prediction from τ, not fitted to the SDs) · (6) replica / standard for λ and κ<sub>eff</sub>, κ or κ<sub>f</sub>. Nothing here changes a fit.</div>
         <div class="figsteps">
           <div class="figstep">
             <h4>1 · Current fit <button type="button" class="infobtn" data-tip="tipFig1" aria-label="More information" aria-expanded="false">i</button></h4>
@@ -1822,7 +1822,7 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
                      (tWarp), observed half-time (first upward 0.5 crossing, interpolated)
          byConc      standard curve, u=0 population curve, ±1.645τ band, per concentration
          halfTimeGrid model half-times on 121 log-spaced concentrations
-         derived     λ, κ_eff at 3 µM and √KM for the standard and the replica fit
+         derived     λ, κ_eff at 3 µM and K_M^(1/n2) for the standard and the replica fit
          standard, mixed, standardAIC (= mixed.stdAR, the standard fit at the same data weight)
    Text sizes (2026-11-27): in printed points for a figure printed at 16.2 cm width (FONT_DEFAULT, PT below);
        adjustable in the page (Figure -> Text size, pt -> Update figure) through setFontSizes(). Concentration
@@ -1831,20 +1831,20 @@ if (typeof module !== 'undefined') module.exports = ENGINE;
        Five panels: standard fit | replica fit, original time (individual replicate fits only) |
        registered time | half-time vs concentration (replica fit u=0) | replica ÷ standard fit for λ and
        κ_eff (κ when the mechanism has no saturation), at 3 µM. Layout changed 2026-11-29 (Tuomas's comments):
-       no population curve or band in column 2, one line in column 4, √KM and e^τ only in the table.
+       no population curve or band in column 2, one line in column 4, K_M^(1/n2) and e^τ only in the table.
        (halfOf / lagOf / lagVarOf below are kept for a lag-time variability panel; not drawn in this layout.)
    ====================================================================================== */
 var FIGURE_EXPORT = (function () {
   'use strict';
   var Z90 = 1.64485362695, REF_M = 3e-6;
-  // λ, κ and √K_M at REF_M from fitted parameters, by mechanism (2026-11-30: 'frag' uses k₊k₋ = 10^logkm, not logk2):
+  // λ, κ and the half-saturation concentration K_M^(1/n2) at REF_M from fitted parameters, by mechanism (2026-11-30: 'frag' uses k₊k₋ = 10^logkm, not logk2):
   //   λ = √(2 k₊kₙ m^nc);  sat: κ_eff = √(2 k₊k₂ m^(n2+1) / (1 + m^n2/K_M));  sec: κ = √(2 k₊k₂ m^(n2+1));
-  //   frag: κ = √(2 k₊k₋ m);  ne: no κ.  √K_M only for 'sat'.
+  //   frag: κ = √(2 k₊k₋ m);  ne: no κ.  K_M^(1/n2) only for 'sat' (2026-12-05: was √K_M, equal only for n2 = 2).
   function rateSet(model, th, m) {
-    m = m || REF_M; var o = { lambda_per_h: Math.sqrt(2 * Math.pow(10, th.logkn) * Math.pow(m, th.nc)), kappa_eff_per_h: NaN, sqrt_KM_uM: NaN };
+    m = m || REF_M; var o = { lambda_per_h: Math.sqrt(2 * Math.pow(10, th.logkn) * Math.pow(m, th.nc)), kappa_eff_per_h: NaN, KMhalf_uM: NaN };
     if (model === 'frag') o.kappa_eff_per_h = Math.sqrt(2 * Math.pow(10, th.logkm) * m);
     else if (model === 'sec') o.kappa_eff_per_h = Math.sqrt(2 * Math.pow(10, th.logk2) * Math.pow(m, th.n2 + 1));
-    else if (model === 'sat' || model == null) { o.kappa_eff_per_h = Math.sqrt(2 * Math.pow(10, th.logk2) * Math.pow(m, th.n2 + 1) / (1 + Math.pow(m, th.n2) / Math.pow(10, th.logKM))); o.sqrt_KM_uM = Math.pow(10, th.logKM / 2) * 1e6; }
+    else if (model === 'sat' || model == null) { o.kappa_eff_per_h = Math.sqrt(2 * Math.pow(10, th.logk2) * Math.pow(m, th.n2 + 1) / (1 + Math.pow(m, th.n2) / Math.pow(10, th.logKM))); o.KMhalf_uM = Math.pow(10, th.logKM / th.n2) * 1e6; }
     return o;
   }
 
@@ -1861,11 +1861,51 @@ var FIGURE_EXPORT = (function () {
   function halfOf(t, y) { for (var i = 1; i < y.length; i++) if (y[i] >= 0.5 && y[i - 1] < 0.5) return t[i - 1] + (0.5 - y[i - 1]) / (y[i] - y[i - 1]) * (t[i] - t[i - 1]); return NaN; }
   function lagOf(t, y) {
     var h = halfOf(t, y); if (!isFinite(h)) return NaN;
-    var xs = [], ys = []; for (var i = 0; i < t.length; i++) if (y[i] >= 0.3 && y[i] <= 0.7 && isFinite(y[i])) { xs.push(t[i]); ys.push(y[i]); }
-    if (xs.length < 3) return NaN;
+    // same rule as the page's lag-time panel (2026-12-01): fewer than 3 points in 0.3–0.7 -> points in 0.1–0.9 (at least 2),
+    // else the two points either side of y = 0.5
+    var xs = [], ys = [], lo = 0.3, hi = 0.7, pass;
+    for (pass = 0; pass < 3; pass++) {
+      xs = []; ys = [];
+      if (pass < 2) { for (var i = 0; i < t.length; i++) if (y[i] >= lo && y[i] <= hi && isFinite(y[i])) { xs.push(t[i]); ys.push(y[i]); } }
+      else for (var j = 1; j < y.length; j++) if (y[j - 1] < 0.5 && y[j] >= 0.5) { xs = [t[j - 1], t[j]]; ys = [y[j - 1], y[j]]; break; }
+      if (xs.length >= (pass === 0 ? 3 : 2)) break;
+      lo = 0.1; hi = 0.9;
+    }
+    if (xs.length < 2) return NaN;
     var mx = 0, my = 0; xs.forEach(function (v, k) { mx += v; my += ys[k]; }); mx /= xs.length; my /= xs.length;
     var sxx = 0, sxy = 0; xs.forEach(function (v, k) { sxx += (v - mx) * (v - mx); sxy += (v - mx) * (ys[k] - my); });
     var k = sxx > 0 ? sxy / sxx : NaN; return k > 0 ? h - 0.5 / k : NaN;
+  }
+  // replica-fit prediction of the lag-time spread (2026-12-01), as in the page's lag-time panel: mean and SD of t_lag over
+  // u ~ N(0, τ²) by normal quadrature (z = u/τ in [-4, 4], 21 nodes) on 16 concentrations spanning the data (÷1.3 … ×1.3);
+  // several random effects: variances and mean shifts add
+  function lagModel(E_, model, th, cobj, u, T0) {
+    var T = T0;
+    for (var k = 0; k < 10; k++) { var tg = lin(0, T, 1200), y = arr(E_.curveModel(model, th, cobj, u, tg)); if (isFinite(halfOf(tg, y))) return lagOf(tg, y); T *= 3; }
+    return NaN;
+  }
+  function lagPrediction(E_, model, mixed, c0, cu0, T0) {
+    if (model === 'af' || !mixed.tau) return null;
+    var names = Object.keys(mixed.tau).filter(function (n) { return mixed.tau[n] > 0; });
+    var zq = [], wq = [], ws = 0;
+    for (var q = 0; q < 21; q++) { var z = -4 + 0.4 * q; zq.push(z); wq.push(Math.exp(-0.5 * z * z)); ws += wq[q]; }
+    wq = wq.map(function (w) { return w / ws; });
+    return function (cmin, cmax) {
+      var cs = [], mean = [], sd = [];
+      for (var i = 0; i < 16; i++) cs.push(cmin * Math.pow(cmax / cmin, i / 15));   // 2026-12-01: measured range only
+      cs.forEach(function (cu) {
+        var cobj = Object.assign({}, c0, { conc: c0.conc * cu / cu0, seedM: 0 });
+        var pop = lagModel(E_, model, mixed.theta, cobj, null, T0), m = pop, vr = 0;
+        names.forEach(function (n) {
+          var m1 = 0, m2 = 0, ok = true;
+          zq.forEach(function (z, q) { var u = {}; u[n] = mixed.tau[n] * z; var h = lagModel(E_, model, mixed.theta, cobj, u, T0); if (!isFinite(h)) ok = false; m1 += wq[q] * h; m2 += wq[q] * h * h; });
+          if (!ok) { m = NaN; return; }
+          m += m1 - pop; vr += Math.max(0, m2 - m1 * m1);
+        });
+        mean.push(m); sd.push(Math.sqrt(vr));
+      });
+      return { concentration_uM: cs, mean: mean, sd: sd };
+    };
   }
   // lag-time variability of a record: observed mean / SD per concentration (≥ 2 replicates) and the replica-fit prediction.
   // Records made before 2026-11-29 have no lagVar: the prediction is then taken from the ±1.645τ curves (SD ≈ half the
@@ -1930,10 +1970,17 @@ var FIGURE_EXPORT = (function () {
       var th = p[1];
       derived[p[0]] = rateSet(model, th, refOf({ byConc: byConc }));
     });
+    var lagVar = null;
+    try {
+      var cl = concList.slice().sort(function (a, b) { return a - b; });
+      var c0l = curves.filter(function (c) { return toUM(c) === cl[0] && !(c.seedM > 0); })[0];
+      var LP = cl.length ? lagPrediction(E, model, mixed, c0l, cl[0], T) : null;
+      if (LP) lagVar = { pred: LP(cl[0], last(cl)) };
+    } catch (e) { lagVar = null; }
     var hist = mixed.corrHistory || [], rel = hist.length > 1 ? Math.abs(last(hist).tauInt / hist[hist.length - 2].tauInt - 1) : null;
     var sAIC = mixed.stdAR || standard;
     return { id: info.id, label: info.label, protein: info.label, dataset: info.dataset || '', fixed: info.fixed || { nc: standard.theta.nc, n2: standard.theta.n2 },
-      curves: out, standard: standard, mixed: mixed, times: times, byConc: byConc, halfTimeGrid: halfTimeGrid, derived: derived, standardAIC: sAIC,
+      curves: out, standard: standard, mixed: mixed, times: times, byConc: byConc, halfTimeGrid: halfTimeGrid, derived: derived, standardAIC: sAIC, lagVar: lagVar,
       settings: info.settings, provenance: info.provenance,
       qa: { curves: out.length, points: standard.N, rounds: hist.length, lastRelativeEllChange: rel, shapeMisfit: mixed.shapeMisfit,
             dataWeight: mixed.dataWeight, centralRegistrationError: centralErr, tailRegistrationError: tailErr, deltaAIC: mixed.aic - sAIC.aic } };
@@ -1973,8 +2020,13 @@ var FIGURE_EXPORT = (function () {
     return out;
   }
   function logTicks(lo, hi) {
-    var c = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500];
-    return c.filter(function (v) { return v >= lo * 0.999 && v <= hi * 1.001; });
+    var c = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
+    var t = c.filter(function (v) { return v >= lo * 0.999 && v <= hi * 1.001; });
+    if (t.length >= 2) return t;
+    // 2026-12-01: narrow ranges (e.g. SOD1 half-times) got a single tick -> finer 1-1.5-2-3-5-7 steps, at most 5 ticks
+    var f = []; [-2, -1, 0, 1, 2, 3].forEach(function (e) { [1, 1.5, 2, 3, 5, 7].forEach(function (m) { var v = +(m * Math.pow(10, e)).toPrecision(3); if (v >= lo * 0.999 && v <= hi * 1.001) f.push(v); }); });
+    while (f.length > 5) f = f.filter(function (v, i) { return i % 2 === 0; });
+    return f.length >= 2 ? f : t;
   }
   function fmtTick(v) { return String(+v.toPrecision(4)); }
   function path(xs, ys, sx, sy) {
@@ -2007,6 +2059,17 @@ var FIGURE_EXPORT = (function () {
     s += '<line x1="' + p.x + '" y1="' + (p.y + p.h) + '" x2="' + (p.x + p.w) + '" y2="' + (p.y + p.h) + '" stroke="' + INK + '" stroke-width="1.6"/>';
     s += '<line x1="' + p.x + '" y1="' + p.y + '" x2="' + p.x + '" y2="' + (p.y + p.h) + '" stroke="' + INK + '" stroke-width="1.6"/>';
     var xty = p.y + p.h + TICK + 4 + FS.tick * 0.8;
+    // 2026-12-01: drop tick labels that would touch their neighbour (narrow panels, small figures)
+    var kx = [], lastX = null, lastW = 0;
+    xt.forEach(function (v) { var X = p.sx(v), w = textW(fmtTick(v), FS.tick); if (lastX === null || Math.abs(X - lastX) >= (w + lastW) / 2 + FS.tick * 0.6) { kx.push(v); lastX = X; lastW = w; } });
+    if (kx.length < xt.length && kx.length >= 2) { var stp = Math.ceil(xt.length / kx.length), ev = xt.filter(function (v, i) { return i % stp === 0; }); if (ev.length >= 2) kx = ev; }
+    xt = kx;
+    // y labels: thinned only when they would overlap (spacing below 0.9 × text size); prefer steps that keep both ends
+    if (yt.length > 2 && Math.abs(p.sy(yt[1]) - p.sy(yt[0])) < FS.tick * 0.9) {
+      var n1 = yt.length - 1, sy1 = Math.abs(p.sy(yt[1]) - p.sy(yt[0])), need = Math.ceil(FS.tick * 0.9 / sy1), st = need;
+      for (var q = need; q <= n1; q++) if (n1 % q === 0) { st = q; break; }
+      yt = yt.filter(function (v, i) { return i % st === 0; });
+    }
     xt.forEach(function (v) { var X = f2(p.sx(v)); s += '<line x1="' + X + '" y1="' + (p.y + p.h) + '" x2="' + X + '" y2="' + (p.y + p.h + TICK) + '" stroke="' + INK + '" stroke-width="1.6"/><text x="' + X + '" y="' + f2(xty) + '" text-anchor="middle">' + fmtTick(v) + '</text>'; });
     var wmax = 0;
     yt.forEach(function (v) { var Y = f2(p.sy(v)); wmax = Math.max(wmax, textW(fmtTick(v), FS.tick)); s += '<line x1="' + (p.x - TICK) + '" y1="' + Y + '" x2="' + p.x + '" y2="' + Y + '" stroke="' + INK + '" stroke-width="1.6"/>' + (ylabels === false ? '' : '<text x="' + (p.x - TICK - 4) + '" y="' + f2(Y + FS.tick * 0.35) + '" text-anchor="end">' + fmtTick(v) + '</text>'); });
@@ -2033,7 +2096,8 @@ var FIGURE_EXPORT = (function () {
     // panel widths; panels 2 and 3 have no y labels, so their gaps are narrow
     var nameW = label ? Math.round(FS.concTitle * 1.6) : 0;   // column for the row name at the far left
     var top = TOP, ph = PH, left = nameW + Math.round(TICK + 14 + textW('0.8', FS.tick) + FS.label * 2.3), right = 16;
-    var widths = [1.25, 1.25, 1.25, 1.1, 1.15], gaps = [40, 40, Math.round(left - nameW + 18), Math.round(left - nameW + 24)];
+    var legW = 26 + 6 + textW('1000 µM', FS.conc) + 12;   // 2026-12-01: room for the concentration legend, right of column 3 (same in every row, so columns stay aligned)
+    var widths = [1.25, 1.25, 1.25, 1.1, 1.1, 0.95], gaps = [40, 40, Math.round(left - nameW + 18 + legW), Math.round(left - nameW + 24), Math.round(left - nameW + 34)];   // 2026-12-01: lag-time variability inserted as column 5
     var unit = (ROW_W - left - right - gaps.reduce(function (a, b) { return a + b; }, 0)) / widths.reduce(function (a, b) { return a + b; }, 0);
     var X = [], x = left; widths.forEach(function (w, k) { X.push({ x: x, w: w * unit }); x += w * unit + (gaps[k] || 0); });
     var s = '';
@@ -2062,10 +2126,10 @@ var FIGURE_EXPORT = (function () {
       if (j !== 1) Object.keys(r.byConc).forEach(function (k) { var b = r.byConc[k]; s += '<path d="' + path(t, j === 0 ? b.standard : b.population, p.sx, p.sy) + '" fill="none" stroke="' + col[b.concentration_uM] + '" stroke-width="3.4"/>'; });
       s += '</g><clipPath id="' + pid + 'c' + j + '"><rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '"/></clipPath>';
       s += axes(null, p, xt, yt, j === 2 ? 'Registered time t′ (h)' : 'Time (h)', j === 0 ? 'Normalised ThT\nfluorescence' : '', j === 0);
-      if (j === 2) {                                   // concentration legend, fixed in the lower right corner of column 3 (2026-11-29; the name is now the row title)
+      if (j === 2) {                                   // concentration legend of column 3, right of the panel (2026-12-01; was inside the lower right corner)
         var ds = concs.slice().sort(function (a, b) { return b - a; }), lh = FS.conc * 1.05;
         var lw = 26 + 6 + Math.max.apply(null, ds.map(function (c) { return textW(fmtTick(c) + ' µM', FS.conc); })) + 4;
-        var ly = p.y + p.h - 6 - lh * ds.length, boxH = lh * ds.length + 8, lx = p.x + p.w - lw - 2;
+        var ly = p.y + p.h - lh * ds.length, boxH = lh * ds.length + 8, lx = p.x + p.w + 10;   // 2026-12-01: outside the panel, to its right, bottom-aligned (no longer covers curves)
         s += '<rect x="' + f2(lx - 6) + '" y="' + f2(ly - 4) + '" width="' + f2(lw + 8) + '" height="' + f2(boxH) + '" fill="#fff" fill-opacity="0.8"/>';
         ds.forEach(function (c, i) { var yy = ly + lh * i + lh * 0.55; s += '<line x1="' + f2(lx) + '" y1="' + f2(yy) + '" x2="' + f2(lx + 26) + '" y2="' + f2(yy) + '" stroke="' + col[c] + '" stroke-width="4.5"/><text x="' + f2(lx + 32) + '" y="' + f2(yy + FS.conc * 0.35) + '" font-size="' + f2(FS.conc) + '" fill="' + INK + '">' + fmtTick(c) + ' µM</text>'; });
       }
@@ -2078,12 +2142,7 @@ var FIGURE_EXPORT = (function () {
     s += '<path d="' + path(cc4, h.map(function (q) { return q.mixed; }), p4.sx, p4.sy) + '" fill="none" stroke="' + MIXC + '" stroke-width="3.4"/>';
     curves.forEach(function (c) { if (c.observedHalf > 0) s += '<circle cx="' + f2(p4.sx(c.concentration_uM)) + '" cy="' + f2(p4.sy(c.observedHalf)) + '" r="5.5" fill="' + col[c.concentration_uM] + '" stroke="#fff" stroke-width="0.8"/>'; });
     s += axes(null, p4, logTicks(Math.min.apply(null, cc4) / 1.12, Math.max.apply(null, cc4) * 1.12), logTicks(hl, hh), 'Monomer conc. (µM)', 'Half-time (h)');
-    var lh4 = FS.legend * 1.25, rx4 = p4.x + p4.w - 4, ly4 = p4.y + 6 + FS.legend * 0.6;   // legend top right (empty for decreasing half-times)
-    [['Replica fit', MIXC, '']].forEach(function (L, k) {
-      var yy = ly4 + lh4 * k, tx = rx4 - textW(L[0], FS.legend) * 0.95;
-      s += '<line x1="' + f2(tx - 36) + '" y1="' + f2(yy) + '" x2="' + f2(tx - 6) + '" y2="' + f2(yy) + '" stroke="' + L[1] + '" stroke-width="3.4"' + L[2] + '/>';
-      s += '<text x="' + f2(rx4) + '" y="' + f2(yy + FS.legend * 0.35) + '" text-anchor="end" font-size="' + f2(FS.legend) + '" fill="' + INK + '">' + L[0] + '</text>';
-    });
+    // 2026-12-01: no legend in column 4 (it covered data points); the line is described in the caption
     // panel 5 (2026-11-29, Tuomas: "final column unclear"): replica fit ÷ standard fit for λ (primary nucleation, k₊kₙ)
     // and κ_eff (secondary nucleation, k₊k₂, with saturation) or κ (no saturation), at REF_M = 3 µM. e^τ is no longer drawn
     // here (it is in the table; columns 2-3 show the replicate spread).
@@ -2094,16 +2153,48 @@ var FIGURE_EXPORT = (function () {
     var lamOf = function (th) { return rateSet(mdl, th, refC).lambda_per_h; };
     var kapOf = function (th) { return rateSet(mdl, th, refC).kappa_eff_per_h; };
     var all = [lamOf(thM) / lamOf(thS)]; if (mdl !== 'ne') all.push(kapOf(thM) / kapOf(thS));
-    var lim = Math.max(2.2, Math.max.apply(null, all.map(function (v) { return Math.max(v, 1 / v); })) * 1.35);
-    var p5 = { x: X[4].x, y: top, w: X[4].w, h: ph }; p5.sx = scale(-0.55, 1.55, p5.x, p5.x + p5.w); p5.sy = scale(1 / lim, lim, p5.y + p5.h, p5.y, true);
+    var lim = Math.max(2.2, Math.max.apply(null, all.map(function (v) { return v >= 1 ? v * 1.35 : 1.9 / v; })));   // 2026-12-01: room for the value label below a bar < 1
+    // panel 5 (2026-12-01): lag-time variability, SD vs mean of t_lag per concentration (Fig. 1C of Xue et al. 2008);
+    // points = data (bars: standard errors), dashed = least-squares line through the points, solid = replica-fit prediction from τ (not fitted to the SDs)
+    (function () {
+      var LV = lagVarOf(r), ob = LV.obs, pr = LV.pred, cmn = Math.min.apply(null, concs), cmx = Math.max.apply(null, concs);
+      var po = pr.mean.map(function (v, k) { return k; }).filter(function (k) { var cq = pr.concentration_uM ? pr.concentration_uM[k] : cmn; return isFinite(pr.mean[k]) && isFinite(pr.sd[k]) && cq >= cmn * 0.999 && cq <= cmx * 1.001; })   // 2026-12-01: measured range only
+.sort(function (a, b) { return pr.mean[a] - pr.mean[b]; });
+      var xm = 0, ym = 0; ob.forEach(function (q) { xm = Math.max(xm, q.mean + q.seM); ym = Math.max(ym, q.sd + q.seS); });
+      if (!ob.length) po.forEach(function (k) { xm = Math.max(xm, pr.mean[k]); });
+      po.forEach(function (k) { if (pr.mean[k] <= xm * 1.1) ym = Math.max(ym, pr.sd[k]); });
+      var xr = [0, (xm || 1) * 1.08], yr = [0, (ym || 1) * 1.15];
+      var pv = { x: X[4].x, y: top, w: X[4].w, h: ph }; pv.sx = scale(xr[0], xr[1], pv.x, pv.x + pv.w); pv.sy = scale(yr[0], yr[1], pv.y + pv.h, pv.y);
+      s += '<g clip-path="url(#' + pid + 'cv)">';   // 2026-12-01: no linear fit to the points (unweighted, unstable for few points); data + replica prediction only
+      if (po.length > 1) s += '<path d="' + path(po.map(function (k) { return pr.mean[k]; }), po.map(function (k) { return pr.sd[k]; }), pv.sx, pv.sy) + '" fill="none" stroke="' + MIXC + '" stroke-width="3.4"/>';
+      ob.forEach(function (q) {
+        var cq = col[q.conc] || MIXC, X0 = f2(pv.sx(q.mean)), Y0 = f2(pv.sy(q.sd));
+        s += '<line x1="' + f2(pv.sx(Math.max(0, q.mean - q.seM))) + '" y1="' + Y0 + '" x2="' + f2(pv.sx(q.mean + q.seM)) + '" y2="' + Y0 + '" stroke="' + cq + '" stroke-width="1.6"/>';
+        s += '<line x1="' + X0 + '" y1="' + f2(pv.sy(Math.max(0, q.sd - q.seS))) + '" x2="' + X0 + '" y2="' + f2(pv.sy(q.sd + q.seS)) + '" stroke="' + cq + '" stroke-width="1.6"/>';
+        s += '<circle cx="' + X0 + '" cy="' + Y0 + '" r="5.5" fill="' + cq + '" stroke="#fff" stroke-width="0.8"/>';
+      });
+      s += '</g><clipPath id="' + pid + 'cv"><rect x="' + pv.x + '" y="' + (pv.y - 6) + '" width="' + (pv.w + 6) + '" height="' + (pv.h + 6) + '"/></clipPath>';
+      s += axes(null, pv, niceTicks(0, xr[1], 4), niceTicks(0, yr[1], 4), 'Mean lag time (h)', 'SD of lag time (h)');
+      // 2026-12-01: no legend (it covered data points); the line is described in the caption
+    })();
+    // panel 6 (formerly 5): replica / standard ratios
+    var p5 = { x: X[5].x, y: top, w: X[5].w, h: ph }; p5.sx = scale(-0.55, 1.55, p5.x, p5.x + p5.w); p5.sy = scale(1 / lim, lim, p5.y + p5.h, p5.y, true);
     var bw = 0.38 * p5.w / 2.1, one = p5.sy(1);
     all.forEach(function (v, k) {
       var cx = p5.sx(k), yv = p5.sy(v);
       s += '<rect x="' + f2(cx - bw / 2) + '" y="' + f2(Math.min(yv, one)) + '" width="' + f2(bw) + '" height="' + f2(Math.max(1, Math.abs(one - yv))) + '" fill="' + MIXC + '"/>';
-      s += '<text x="' + f2(cx) + '" y="' + f2(v >= 1 ? yv - 6 : yv + 6 + FS.value * 0.8) + '" text-anchor="middle" font-size="' + f2(FS.value * 1.15) + '" fill="' + MIXC + '">' + v.toFixed(2) + '×</text>';
+      var yLab = v >= 1 ? yv - 6 : yv + 6 + FS.value * 0.8, xLab = cx, anc = 'middle';
+      // 2026-12-01: no room below (or above) a long bar -> label beside the bar end, towards the middle of the panel
+      if ((v < 1 && yLab > p5.y + p5.h - 2) || (v >= 1 && yLab - FS.value < p5.y)) { xLab = k === 0 ? cx + bw / 2 + 5 : cx - bw / 2 - 5; anc = k === 0 ? 'start' : 'end'; yLab = Math.max(p5.y + FS.value, Math.min(p5.y + p5.h - 4, yv + FS.value * 0.4)); }
+      s += '<text x="' + f2(xLab) + '" y="' + f2(yLab) + '" text-anchor="' + anc + '" font-size="' + f2(FS.value * 1.15) + '" fill="' + MIXC + '">' + (v < 0.1 ? v.toPrecision(2) : v.toFixed(2)) + '×</text>';
     });
     s += '<line x1="' + p5.x + '" y1="' + f2(one) + '" x2="' + (p5.x + p5.w) + '" y2="' + f2(one) + '" stroke="#5a5a5a" stroke-width="1.6" stroke-dasharray="6 5"/>';
-    var yt5 = [0.25, 0.5, 1, 2, 4, 8, 16].filter(function (v) { return v <= lim && v >= 1 / lim; });
+    // 2026-12-01: tick values thinned so that labels do not overlap; decades on wide ranges
+    var yt5 = (lim > 20 ? [0.001, 0.01, 0.1, 1, 10, 100, 1000] : [0.125, 0.25, 0.5, 1, 2, 4, 8]).filter(function (v) { return v <= lim && v >= 1 / lim; });
+    var yt5all = yt5, st5 = 1;
+    while (yt5.length > 2 && Math.abs(p5.sy(yt5[0]) - p5.sy(yt5[1])) < FS.tick * 1.4 && st5 < 8) {
+      st5 *= 2; yt5 = yt5all.filter(function (v) { var e = Math.round(Math.log(v) / Math.log(lim > 20 ? 10 : 2)); return e % st5 === 0; });
+    }
     s += axes(null, p5, [], yt5, '', 'Replica / standard');   // 2026-11-30: simpler y title; no small words in this panel
     var sub = f2(FS.sub), yl = p5.y + p5.h + TICK + 4 + FS.label * 0.9;
     [['λ', 'primary'], [satM ? 'κ<tspan baseline-shift="sub" font-size="' + sub + '">eff</tspan>' : (mdl === 'frag' ? 'κ<tspan baseline-shift="sub" font-size="' + sub + '">f</tspan>' : 'κ'), mdl === 'frag' ? 'fragmentation' : 'secondary']].slice(0, all.length).forEach(function (L, k) {
@@ -3063,7 +3154,7 @@ function modelTipHTML(m) {
     rows.push([k2, 'secondary nucleation on the fibril surface (k' + sub('2') + ') × elongation; fitted as log' + sub('10') + ', units M' + sup('−' + n2 + '−1') + ' ' + t + sup('−2')]);
     rows.push([n2, 'reaction order of secondary nucleation in monomer (fixed, or fitted with “fit”)']);
   }
-  if (m === 'sat') rows.push(['K' + sub('M'), 'saturation constant of secondary nucleation (units M' + sup(n2) + '); for ' + n2 + ' = 2, √K' + sub('M') + ' is the monomer concentration at which secondary nucleation is half-saturated. Fitted as log' + sub('10') + '. If √K' + sub('M') + ' lies far below the concentrations measured, only the product ' + k2 + '·K' + sub('M') + ' is determined']);
+  if (m === 'sat') rows.push(['K' + sub('M'), 'saturation constant of secondary nucleation (units M' + sup(n2) + '); K' + sub('M') + sup('1/' + n2) + ' is the monomer concentration at which secondary nucleation is half-saturated. Fitted as log' + sub('10') + '. If K' + sub('M') + sup('1/' + n2) + ' lies far below the concentrations measured, only the product ' + k2 + '·K' + sub('M') + ' is determined']);
   if (m === 'frag') rows.push([km, 'fragmentation (k' + sub('−') + ', per unit fibril mass) × elongation; fitted as log' + sub('10') + ', units M' + sup('−1') + ' ' + t + sup('−2')]);
   var rates = 'λ = √(2 ' + kn + ' ' + m0 + sup(nc) + ')' + (m === 'sec' ? ', κ = √(2 ' + k2 + ' ' + m0 + sup(n2 + '+1') + ')' : '') +
     (m === 'sat' ? ', κ' + sub('eff') + ' = √(2 ' + k2 + ' ' + m0 + sup(n2 + '+1') + ' / (1 + ' + m0 + sup(n2) + '/K' + sub('M') + '))' : '') +
@@ -3356,7 +3447,7 @@ function computeDerived() {
     var zq = [], wq = [], ws = 0;
     for (var q = 0; q < 21; q++) { var zz = -4 + 0.4 * q; zq.push(zz); wq.push(Math.exp(-0.5 * zz * zz)); ws += wq[q]; }
     wq = wq.map(function (w) { return w / ws; });
-    var cv = []; for (var i2 = 0; i2 < 16; i2++) cv.push(cmin / 1.3 * Math.pow(cmax * 1.3 / (cmin / 1.3), i2 / 15));
+    var cv = []; for (var i2 = 0; i2 < 16; i2++) cv.push(cmin * Math.pow(cmax / cmin, i2 / 15));   // 2026-12-01: measured range only (as main text Fig. 3)
     var vm = [], vs = [];
     cv.forEach(function (c) {
       var pop = modelLagTime(model, H.theta, c, null, Tg), mean = pop, vr = 0;
@@ -3574,7 +3665,7 @@ function paramRows() {
   // derived rates at the median concentration
   var lbl = concLabel(cMed);
   rows.push({ name: 'λ at ' + lbl, u: tu + sup('-1'), sub: true, v: both(function (r) { var q = E.rates(model, r.theta, cMed); return Math.sqrt(2 * q.a); }), f: fmtSci });
-  if (model !== 'ne') rows.push({ name: 'κ at ' + lbl, u: tu + sup('-1'), sub: true, v: both(function (r) { var q = E.rates(model, r.theta, cMed); var b = model === 'frag' ? q.c : q.b; if (model === 'sat') b /= (1 + Math.pow(q.m0, q.n2) / q.KM); return Math.sqrt(2 * b); }), f: fmtSci });
+  if (model !== 'ne') rows.push({ name: (model === 'sat' ? 'κ<sub>eff</sub>' : model === 'frag' ? 'κ<sub>f</sub>' : 'κ') + ' at ' + lbl, u: tu + sup('-1'), sub: true, v: both(function (r) { var q = E.rates(model, r.theta, cMed); var b = model === 'frag' ? q.c : q.b; if (model === 'sat') b /= (1 + Math.pow(q.m0, q.n2) / q.KM); return Math.sqrt(2 * b); }), f: fmtSci });
   rows[rows.length - 1].end = true;
   if (H) {
     F.settings.re.forEach(function (name) {
@@ -3758,15 +3849,21 @@ function renderParams() {
   if (H) {
     var dA = H.aic - F.std.aic, good = dA < -2;
     var v = el('div', { class: 'verdict' });
-    v.appendChild(el('span', { class: 'pill ' + (good ? 'good' : 'warn') }, good ? 'Supported' : 'Not needed'));
-    v.appendChild(el('span', null, good
-      ? 'Replicate-level variation is strongly supported (ΔAIC = ' + Math.round(dA).toLocaleString() + '). Use the replica-fit estimates; the standard fit absorbs the lag spread into its shape.'
-      : 'The data show no clear replicate-level variation (ΔAIC = ' + dA.toFixed(1) + '). The standard global fit is adequate.'));
+    // 2026-12-01: wording aligned with the paper: an approximate information score at the same data weight gives a
+    // relative preference within the chosen mechanism; it does not show that the model is adequate. A fit flagged for
+    // shape misfit is not counted as evidence.
+    var flagged = !!H.shapeMisfit;
+    v.appendChild(el('span', { class: 'pill ' + (good && !flagged ? 'good' : 'warn') }, good ? (flagged ? 'Replica preferred (flagged)' : 'Replica fit preferred') : 'No clear preference'));
+    v.appendChild(el('span', null, (good
+      ? 'The approximate information score favours the replica fit over the standard fit at the same data weight (ΔAIC = ' + Math.round(dA).toLocaleString() + '). This is a relative preference within the chosen mechanism; it does not show that the kinetic or observation model is adequate.'
+      : 'The approximate information score does not clearly favour the replica fit (ΔAIC = ' + dA.toFixed(1) + '); replicate-level variation is small or not resolved. This does not show that the standard fit is adequate.') +
+      (flagged ? ' The fit is flagged for shape misfit (below), so this score is computed at full data weight, overstates the evidence and should not be counted as support.' : '') +
+      ' Read it together with the residual and concentration diagnostics.'));
     vd.appendChild(v);
     if (H.shapeMisfit) {
       var ws = el('div', { class: 'verdict' });
       ws.appendChild(el('span', { class: 'pill warn' }, 'Shape misfit'));
-      ws.appendChild(el('span', null, 'Residuals of neighbouring points are almost perfectly correlated (ρ = ' + H.shapeMisfit.toFixed(2) + '): this mechanism does not describe the shape of the curves. The correction for correlated residuals was therefore not applied and the estimates should not be trusted. Try another mechanism, for example saturating secondary nucleation, or free reaction orders.'));
+      ws.appendChild(el('span', null, 'Residuals of neighbouring points are almost perfectly correlated (ρ = ' + H.shapeMisfit.toFixed(2) + '): the kinetic model together with the observation model does not describe the curve shapes, which may come from the mechanism, the normalisation or strongly correlated measurement noise. The correction for correlated residuals was therefore not applied, the information score overstates the evidence, and the estimates should be interpreted with caution. Check the normalisation, or try another mechanism or free reaction orders.'));
       vd.appendChild(ws);
     }
     if (H.concFrom === 'lag' && H.check) {
@@ -3814,11 +3911,12 @@ function renderParams() {
         }
         var ok = b.p >= 0.01, worst = b.groups.slice().sort(function (a, c) { return Math.abs(c.z) - Math.abs(a.z); })[0];
         var w = el('div', { class: 'verdict' });
-        w.appendChild(el('span', { class: 'pill ' + (ok ? 'good' : 'warn') }, ok ? 'Consistent' : 'Misfit'));
+        w.appendChild(el('span', { class: 'pill ' + (ok ? 'good' : 'warn') }, ok ? 'Not flagged' : 'Flagged (p < 0.01)'));   // 2026-12-01: exploratory check, uncalibrated
         var pTxt = b.p < 1e-4 ? b.p.toExponential(0) : b.p.toFixed(3);
         w.appendChild(el('span', null, ok
-          ? 'Replicate deviations in ' + RN[name] + ' average out at every concentration (χ² = ' + b.chi2.toFixed(1) + ' on ' + b.df + ' df, p = ' + pTxt + '). The mechanism accounts for the concentration dependence.'
-          : 'Replicate deviations in ' + RN[name] + ' differ systematically between concentrations (χ² = ' + b.chi2.toFixed(1) + ' on ' + b.df + ' df, p = ' + pTxt + '). The mechanism does not capture the concentration dependence; treat its rate constants and orders with caution. Largest offset at ' + +(worst.conc / unitC).toPrecision(3) + ' ' + uName + ' (mean deviation ' + worst.mean.toFixed(2) + ', ' + Math.abs(worst.z).toFixed(1) + ' standard errors). Mean deviation by concentration: ' +
+          ? 'Between-concentration check of the replicate deviations in ' + RN[name] + ': χ² = ' + b.chi2.toFixed(1) + ' on ' + b.df + ' df, p = ' + pTxt + ', above the flag threshold of 0.01. This exploratory diagnostic has no calibrated reference distribution; not crossing the threshold does not show that concentration-level offsets are absent. Mean deviation by concentration: ' +
+            b.groups.map(function (g) { return +(g.conc / unitC).toPrecision(3) + ': ' + (g.mean >= 0 ? '+' : '') + g.mean.toFixed(2); }).join(', ') + '.'
+          : 'Between-concentration check of the replicate deviations in ' + RN[name] + ': χ² = ' + b.chi2.toFixed(1) + ' on ' + b.df + ' df, p = ' + pTxt + ', below the flag threshold of 0.01 (exploratory, uncalibrated). The concentration means of the deviations differ more than expected from the replicate spread: part of the concentration dependence may be carried by the deviations rather than by the shared kinetics; treat the rate constants, orders and τ with caution. Largest offset at ' + +(worst.conc / unitC).toPrecision(3) + ' ' + uName + ' (mean deviation ' + worst.mean.toFixed(2) + ', ' + Math.abs(worst.z).toFixed(1) + ' standard errors). Mean deviation by concentration: ' +
             b.groups.map(function (g) { return +(g.conc / unitC).toPrecision(3) + ': ' + (g.mean >= 0 ? '+' : '') + g.mean.toFixed(2); }).join(', ') + '.'));
         vd.appendChild(w);
       });
@@ -4095,6 +4193,8 @@ function histSummary(h) {
   var q = H.corrHistory ? H.corrHistory.length : 1, dA = H.aic - (H.stdAR || F.std0).aic;
   return s + ' · ' + q + ' round' + (q === 1 ? '' : 's') + ' · ΔAIC ' + Math.round(dA) + (F.hier2 ? ' · + zero-sum fit' : (F.settings.method === 'zerosum' ? ' · zero-sum' : ''));
 }
+// 2026-12-01: rows saved by older pages say 'κ at …' for every mechanism; show κ_eff / κ_f by the fit's model
+function kapName(name, model) { return /^κ at /.test(name) ? (model === 'sat' ? 'κ<sub>eff</sub>' : model === 'frag' ? 'κ<sub>f</sub>' : 'κ') + name.slice(1) : name; }
 function renderHistory() {
   var box = $('fitHistory'); if (!box) return;
   if (!HIST.length) { box.innerHTML = ''; return; }
@@ -4103,7 +4203,7 @@ function renderHistory() {
   HIST.forEach(function (h) {
     var F = h.fit, st = F.settings, H = F.hier;
     var tbl = '<table class="params mini"><thead><tr><th>Parameter</th><th>Standard</th>' + (H ? '<th>Replica fit</th>' : '') + '</tr></thead><tbody>' +
-      h.rows.map(function (r) { return '<tr><td>' + r.name + (r.u ? ' <span class="u">' + r.u + '</span>' : '') + '</td><td class="num">' + r.std + '</td>' + (H ? '<td class="num">' + r.mix + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table>';
+      h.rows.map(function (r) { return '<tr><td>' + kapName(r.name, st.model) + (r.u ? ' <span class="u">' + r.u + '</span>' : '') + '</td><td class="num">' + r.std + '</td>' + (H ? '<td class="num">' + r.mix + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table>';
     var setting = modelName(st.model) + ' · n<sub>c</sub> = ' + st.fixed.nc + (st.fitOrders.nc ? ' (fitted)' : '') + ', n<sub>2</sub> = ' + st.fixed.n2 + (st.fitOrders.n2 ? ' (fitted)' : '') +
       (H ? ' · ' + methodName(st.opts) + (st.opts.ar ? ' · correlated residuals' : '') : '') + ' · ' + (h.dataSettings.norm === 'none' ? 'already normalised' : 'normalised per curve') +
       ' · ' + h.curves.length + ' curves';
@@ -4154,10 +4254,12 @@ function figRestore() {
     return new Promise(function (res) { var rq = db.transaction('kv').objectStore('kv').get('figure'); rq.onsuccess = function () { res(rq.result || null); }; rq.onerror = function () { res(null); }; });
   }).then(function (txt) {
     var d = null; try { d = txt ? wsDecode(txt) : null; } catch (e) { d = null; }
-    if (d && d.rows && d.rows.length && !ROWS.length) {
+    if (d && !ROWS.length && (d.fonts || (d.rows && d.rows.length))) {   // 2026-12-01: text sizes and aspect are restored even when the figure has no rows
       if (d.fonts) FIGURE_EXPORT.setFontSizes(d.fonts); fillFontBoxes();
       $('figAspect').value = d.aspect || ''; FIGURE_EXPORT.setAspect(parseAspect($('figAspect').value));
       FIG_STARTED = true;
+    }
+    if (d && d.rows && d.rows.length && !ROWS.length) {
       var bad = 0;
       d.rows.forEach(function (r) {
         try {
@@ -4270,11 +4372,17 @@ var TABLE_CAPTION = 'Fitted quantities behind the figure. Rates at <i>m</i><sub>
 function tableRows(items) {
   return items.map(function (it) {
     var r = it.rec, d = FIGURE_EXPORT.derivedOf(r), tau = r.mixed.tau.kn;
-    return { label: it.label, ref: d.ref_uM, lamS: d.standard.lambda_per_h, lamR: d.mixed.lambda_per_h, kapS: d.standard.kappa_eff_per_h, kapR: d.mixed.kappa_eff_per_h,
-             kmS: d.standard.sqrt_KM_uM, kmR: d.mixed.sqrt_KM_uM, tau: tau, etau: Math.exp(tau), dAIC: r.qa.deltaAIC, w: r.qa.dataWeight, fits: r.qa.rounds,
-             z: FIGURE_EXPORT.isCompare(r) ? { lam: FIGURE_EXPORT.derivedOf(r.zeroSum).mixed.lambda_per_h, kap: FIGURE_EXPORT.derivedOf(r.zeroSum).mixed.kappa_eff_per_h, km: FIGURE_EXPORT.derivedOf(r.zeroSum).mixed.sqrt_KM_uM,
+    return { label: it.label, model: (r.settings && r.settings.model) || 'sat', ref: d.ref_uM, lamS: d.standard.lambda_per_h, lamR: d.mixed.lambda_per_h, kapS: d.standard.kappa_eff_per_h, kapR: d.mixed.kappa_eff_per_h,
+             kmS: d.standard.KMhalf_uM, kmR: d.mixed.KMhalf_uM, tau: tau, etau: Math.exp(tau), dAIC: r.qa.deltaAIC, w: r.qa.dataWeight, fits: r.qa.rounds,
+             z: FIGURE_EXPORT.isCompare(r) ? { lam: FIGURE_EXPORT.derivedOf(r.zeroSum).mixed.lambda_per_h, kap: FIGURE_EXPORT.derivedOf(r.zeroSum).mixed.kappa_eff_per_h, km: FIGURE_EXPORT.derivedOf(r.zeroSum).mixed.KMhalf_uM,
                tau: r.zeroSum.mixed.tau.kn, dAIC: r.zeroSum.qa.deltaAIC, w: r.zeroSum.qa.dataWeight, fits: r.zeroSum.qa.rounds, dt: FIGURE_EXPORT.halfTimeDiff(r), misfit: !!r.zeroSum.qa.shapeMisfit } : null, misfit: !!r.qa.shapeMisfit };
   });
+}
+// 2026-12-01: κ column header from the mechanisms of the rows: κ_eff (saturating secondary nucleation), κ (secondary nucleation), κ_f (fragmentation)
+function kapSym(m) { return m === 'frag' ? 'κ<sub>f</sub>' : m === 'sec' ? 'κ' : m === 'ne' ? '' : 'κ<sub>eff</sub>'; }
+function kapHead(rows) {
+  var seen = []; rows.forEach(function (q) { var k = kapSym(q.model); if (k && seen.indexOf(k) < 0) seen.push(k); });
+  return seen.length ? seen.join(' or ') : 'κ<sub>eff</sub>';
 }
 function tableRefCol(rows) { return rows.some(function (q) { return Math.abs(q.ref / 3 - 1) > 1e-9; }); }
 function tableCaption(items) {
@@ -4288,7 +4396,7 @@ function tableCmpHTML(rows) {
   var minus = function (s) { return String(s).replace('-', '−'); };
   var rc = tableRefCol(rows), rcH = rc ? '<th></th>' : '', rcS = rc ? '<th><i>m</i><sub>0</sub> (µM)</th>' : '';
   var h = '<table class="pubtable"><thead>' +
-    '<tr><th></th>' + rcH + '<th colspan="3" class="grp">λ (h<sup>−1</sup>)</th><th colspan="3" class="grp">κ<sub>eff</sub> (h<sup>−1</sup>)</th><th colspan="3" class="grp">√<span class="ov">K<sub>M</sub></span> (µM)</th><th colspan="2" class="grp">τ̂</th><th colspan="2" class="grp">ΔAIC</th><th></th></tr>' +
+    '<tr><th></th>' + rcH + '<th colspan="3" class="grp">λ (h<sup>−1</sup>)</th><th colspan="3" class="grp">' + kapHead(rows) + ' (h<sup>−1</sup>)</th><th colspan="3" class="grp">K<sub>M</sub><sup>1/<i>n</i><sub>2</sub></sup> (µM)</th><th colspan="2" class="grp">τ̂</th><th colspan="2" class="grp">ΔAIC</th><th></th></tr>' +
     '<tr class="sub"><th class="l">Sequence</th>' + rcS + '<th>Std</th><th>Rep.</th><th>ZS</th><th>Std</th><th>Rep.</th><th>ZS</th><th>Std</th><th>Rep.</th><th>ZS</th><th>Rep.</th><th>ZS</th><th>Rep.</th><th>ZS</th><th>max Δ<i>t</i><sub>½</sub></th></tr></thead><tbody>';
   rows.forEach(function (q) {
     h += '<tr><td class="l">' + escH(q.label) + '</td>' + (rc ? '<td>' + fmtSig(q.ref, 3) + '</td>' : '') + '<td>' + fmtSig(q.lamS, 3) + '</td><td>' + fmtSig(q.lamR, 3) + '</td><td>' + fmtSig(q.z.lam, 3) + '</td><td>' + fmtSig(q.kapS, 3) + '</td><td>' + fmtSig(q.kapR, 3) + '</td><td>' + fmtSig(q.z.kap, 3) +
@@ -4311,7 +4419,7 @@ function tableHTML(items) {
   var rows = tableRows(items), minus = function (s) { return String(s).replace('-', '−'); };
   var rc = tableRefCol(rows);
   var h = '<table class="pubtable"><thead>' +
-    '<tr><th></th>' + (rc ? '<th></th>' : '') + '<th colspan="2" class="grp">λ (h<sup>−1</sup>)</th><th colspan="2" class="grp">κ<sub>eff</sub> (h<sup>−1</sup>)</th><th colspan="2" class="grp">√<span class="ov">K<sub>M</sub></span> (µM)</th><th colspan="5"></th></tr>' +
+    '<tr><th></th>' + (rc ? '<th></th>' : '') + '<th colspan="2" class="grp">λ (h<sup>−1</sup>)</th><th colspan="2" class="grp">' + kapHead(rows) + ' (h<sup>−1</sup>)</th><th colspan="2" class="grp">K<sub>M</sub><sup>1/<i>n</i><sub>2</sub></sup> (µM)</th><th colspan="5"></th></tr>' +
     '<tr class="sub"><th class="l">Sequence</th>' + (rc ? '<th><i>m</i><sub>0</sub> (µM)</th>' : '') + '<th>Std</th><th>Rep.</th><th>Std</th><th>Rep.</th><th>Std</th><th>Rep.</th><th>τ̂</th><th>e<sup>τ̂</sup></th><th>ΔAIC</th><th><i>w</i></th><th>fits</th></tr></thead><tbody>';
   rows.forEach(function (q) {
     h += '<tr><td class="l">' + escH(q.label) + '</td>' + (rc ? '<td>' + fmtSig(q.ref, 3) + '</td>' : '') + '<td>' + fmtSig(q.lamS, 3) + '</td><td>' + fmtSig(q.lamR, 3) + '</td><td>' + fmtSig(q.kapS, 3) + '</td><td>' + fmtSig(q.kapR, 3) +
@@ -4339,11 +4447,11 @@ function renderTable() {
   $('figTable').innerHTML = tableHTML(items); $('tabCapTip').innerHTML = tableCaption(items);
 }
 function tableCSV(items) {
-  var head = ['Sequence', 'lambda_std_per_h', 'lambda_rep_per_h', 'kappa_eff_std_per_h', 'kappa_eff_rep_per_h', 'sqrtKM_std_uM', 'sqrtKM_rep_uM', 'tau', 'e_tau', 'dAIC_same_w', 'w', 'fits'];
+  var head = ['Sequence', 'lambda_std_per_h', 'lambda_rep_per_h', 'kappa_eff_std_per_h', 'kappa_eff_rep_per_h', 'KMhalf_std_uM', 'KMhalf_rep_uM', 'tau', 'e_tau', 'dAIC_same_w', 'w', 'fits'];
   var q = function (s) { s = String(s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   var cmp = tableIsCompare(items);
   head.push('rates_at_m0_uM');
-  if (cmp) head = head.concat(['lambda_zs_per_h', 'kappa_eff_zs_per_h', 'sqrtKM_zs_uM', 'tau_zs', 'dAIC_zs_same_w', 'w_zs', 'fits_zs', 'max_rel_diff_halftime_pct']);
+  if (cmp) head = head.concat(['lambda_zs_per_h', 'kappa_eff_zs_per_h', 'KMhalf_zs_uM', 'tau_zs', 'dAIC_zs_same_w', 'w_zs', 'fits_zs', 'max_rel_diff_halftime_pct']);
   return [head.join(',')].concat(tableRows(items).map(function (r) {
     var row = [q(r.label), r.lamS, r.lamR, r.kapS, r.kapR, r.kmS, r.kmR, r.tau, r.etau, r.dAIC, r.w, r.fits, r.ref];
     if (cmp) row = row.concat([r.z.lam, r.z.kap, r.z.km, r.z.tau, r.z.dAIC, r.z.w, r.z.fits, r.z.dt]);
