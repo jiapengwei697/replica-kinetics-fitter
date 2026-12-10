@@ -4,6 +4,7 @@ title: "Replica Amylofit: global and replica fits of protein aggregation kinetic
 type: software
 license: CC-BY-NC-SA-4.0
 version: 1.2.0
+doi: 10.5281/zenodo.25059933
 date-released: 2026-12-10
 repository-code: "https://github.com/jiapengwei697/replica-kinetics-fitter"
 url: "https://jiapengwei697.github.io/replica-kinetics-fitter/"

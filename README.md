@@ -178,7 +178,7 @@ The **Figure** card at the bottom builds the paper-style figure. Each row is one
 
 ## Citation
 
-If you use this tool, please cite the archived version on Zenodo (v1.0.0: https://doi.org/10.5281/zenodo.24632638; later versions are listed on that page; see `CITATION.cff`).
+If you use this tool, please cite the archived version on Zenodo (v1.2.0, used for the accompanying manuscript: https://doi.org/10.5281/zenodo.25059933; all versions are listed on that page; see `CITATION.cff`).
 
 ## Changes
 
