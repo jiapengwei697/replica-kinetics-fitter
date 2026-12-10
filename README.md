@@ -186,4 +186,4 @@ See [CHANGES.md](CHANGES.md).
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+This work is licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/); see [LICENSE](LICENSE). For commercial use, please contact the authors. Versions up to and including v1.1.0 were released under the MIT License.

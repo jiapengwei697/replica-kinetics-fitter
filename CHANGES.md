@@ -1,6 +1,16 @@
 # Changes
 
-## 2026-12-05 — v1.1.0
+## 2026-12-10 — v1.2.0
+
+Licence
+- From this version on, the code and documentation are licensed under CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International). Versions up to and including v1.1.0 were released under the MIT License. The page shows the licence at the bottom and in its header comment.
+
+Figure builder
+- Point sizes: "Points on curves" and "Points, columns 4–5" (diameters in pt) next to the text sizes; the defaults give the same figure as before.
+- Point spacing per figure row: on dense curves a point is drawn only if it is at least this far (pt) from the last one drawn; empty = automatic (1.5 pt for rows with more than 20,000 points), 0 = every point.
+- Column 5: published points (mean, SD and their standard errors, from a CSV) can replace a row's own points; they are drawn and coloured like the row's points. The prediction line is unchanged.
+- Smaller SVG and PDF files (a five-row figure: 9.7 MB → 0.5 MB): model lines and bands are simplified within 0.03 pt, and curve points are written as round dots that look the same as before.
+
 
 - The tool is renamed Replica Amylofit (formerly Replicate Kinetics Fitter); the repository address is unchanged.
 
