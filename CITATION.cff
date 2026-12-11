@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Replica Amylofit: global and replica fits of protein aggregation kinetics"
+title: "Ensemble Amylofit: global and ensemble fits of protein aggregation kinetics"
 type: software
 license: CC-BY-NC-SA-4.0
 version: 1.2.0

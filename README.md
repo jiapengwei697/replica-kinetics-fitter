@@ -1,4 +1,4 @@
-# Replica Amylofit
+# Ensemble Amylofit
 
 A browser tool for global fitting of amyloid aggregation kinetics in which every replicate curve keeps its own primary nucleation rate (a replica, or mixed-effects, fit). A standard global fit is always run alongside for comparison. Everything runs locally in your browser: no data leave your computer.
 

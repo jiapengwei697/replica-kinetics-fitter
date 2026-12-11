@@ -2,6 +2,9 @@
 
 ## 2026-12-10 — v1.2.0
 
+Name
+- The tool is now called Ensemble Amylofit, as in the paper (released earlier as Replica Amylofit); the repository address is unchanged. The figure builder's column-6 axis now reads "Ensemble / standard".
+
 Licence
 - From this version on, the code and documentation are licensed under CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International). Versions up to and including v1.1.0 were released under the MIT License. The page shows the licence at the bottom and in its header comment.
 

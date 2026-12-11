@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <!--
-  Replica Amylofit (Ensemble Amylofit)
+  Ensemble Amylofit (released earlier as Replica Amylofit)
   Copyright (c) 2026 Jiapeng Wei
   Licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
   https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -126,7 +126,7 @@ table.aftab select.afseed { font-size: 11.5px; }
 </style>
 </head>
 <body>
-<title>Replica Amylofit</title>
+<title>Ensemble Amylofit</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500&display=swap">
@@ -369,7 +369,7 @@ table.params td.mzero { font-size: 12px; color: var(--ink-2); text-align: right;
 
 <div class="wrap">
   <header class="top">
-    <h1>Replica Amylofit</h1>
+    <h1>Ensemble Amylofit</h1>
     <p>Global fits of normalised aggregation curves with AmyloFit-style integrated rate laws, plus a replica model for stochastic primary nucleation, in which each replicate carries its own lag-time shift.</p>
     <a class="ghlink" href="https://github.com/jiapengwei697/replica-kinetics-fitter" target="_blank" rel="noopener" title="Documentation, source code, change log and licence">About · GitHub</a>
   </header>
@@ -2260,7 +2260,7 @@ var FIGURE_EXPORT = (function () {
     while (yt5.length > 2 && Math.abs(p5.sy(yt5[0]) - p5.sy(yt5[1])) < FS.tick * 1.4 && st5 < 8) {
       st5 *= 2; yt5 = yt5all.filter(function (v) { var e = Math.round(Math.log(v) / Math.log(lim > 20 ? 10 : 2)); return e % st5 === 0; });
     }
-    s += axes(null, p5, [], yt5, '', 'Replica / standard');   // 2026-11-30: simpler y title; no small words in this panel
+    s += axes(null, p5, [], yt5, '', 'Ensemble / standard');   // 2026-11-30: simpler y title; no small words in this panel
     var sub = f2(FS.sub), yl = p5.y + p5.h + TICK + 4 + FS.label * 0.9;
     [['λ', 'primary'], [satM ? 'κ<tspan baseline-shift="sub" font-size="' + sub + '">eff</tspan>' : (mdl === 'frag' ? 'κ<tspan baseline-shift="sub" font-size="' + sub + '">f</tspan>' : 'κ'), mdl === 'frag' ? 'fragmentation' : 'secondary']].slice(0, all.length).forEach(function (L, k) {
       s += '<text x="' + f2(p5.sx(k)) + '" y="' + f2(yl) + '" text-anchor="middle" font-size="' + f2(FS.label) + '" fill="' + INK + '">' + L[0] + '</text>';
@@ -2757,7 +2757,7 @@ $('tplXlsx').addEventListener('click', function () {
   });
 });
 var AI_INSTRUCTIONS = [
-  'Please convert my protein aggregation kinetics data (attached) into the input format of the Replica Amylofit (https://jiapengwei697.github.io/replica-kinetics-fitter/).',
+  'Please convert my protein aggregation kinetics data (attached) into the input format of the Ensemble Amylofit (https://jiapengwei697.github.io/replica-kinetics-fitter/).',
   '',
   'Required format, one table per dataset:',
   '1. One column per kinetic curve (one replicate trace or well).',
@@ -5402,7 +5402,7 @@ function afDownloadFits() {
   });
   var rows = [cols.map(function (c) { return c.h; }).join('\t')];
   for (var k = 0; k < len; k++) rows.push(cols.map(function (c) { return k < c.v.length ? c.v[k] : ''; }).join('\t'));
-  var head = '# Replica Amylofit · AmyloFit model ' + F.name + ' · ' + F.when.toISOString() + ' · time unit ' + $('timeUnit').value + ' · concentrations in M\n';
+  var head = '# Ensemble Amylofit · AmyloFit model ' + F.name + ' · ' + F.when.toISOString() + ' · time unit ' + $('timeUnit').value + ' · concentrations in M\n';
   saveText(head + afParamTSV() + '\n\n' + rows.join('\n') + '\n', figBaseName(S.dataName) + '_' + F.name + '_fits.tsv', 'text/tab-separated-values');
 }
 
