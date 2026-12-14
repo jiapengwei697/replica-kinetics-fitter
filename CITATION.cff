@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Ensemble Amylofit: global and ensemble fits of protein aggregation kinetics"
+type: software
+license: CC-BY-NC-SA-4.0
+version: 1.2.1
+doi: 10.5281/zenodo.25214994
+date-released: 2026-12-14
+repository-code: "https://github.com/jiapengwei697/replica-kinetics-fitter"
+url: "https://jiapengwei697.github.io/replica-kinetics-fitter/"
+authors:
+  - family-names: Wei
+    given-names: Jiapeng
+    affiliation: University of Cambridge
+  - family-names: Zimmermann
+    given-names: Manuela
+    affiliation: University of Cambridge
+  - family-names: Knowles
+    given-names: Tuomas
+    affiliation: University of Cambridge
