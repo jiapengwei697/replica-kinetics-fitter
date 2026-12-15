@@ -1,5 +1,33 @@
 # Changes
 
+## 2026-12-15 — v1.2.4
+
+The fitting engine is still unchanged (byte-for-byte identical to v1.2.1). This version clears the remaining
+items that the review of the manuscript listed, all in the figure builder, the downloaded table and the
+documentation.
+
+Figure builder
+- The axis labels of a figure row (time, registered time, half-time, mean and SD of the lag time) are written in
+  the time unit selected for that data set. They were always written in hours, so a data set entered in minutes
+  or seconds was labelled wrongly; rows entered in hours are unchanged.
+
+Table CSV
+- The rate columns are named after the time unit of the data (`lambda_std_per_min` and so on), instead of always
+  `per_h`. If the rows of one figure use different units the columns are named `per_time_unit`, and a `time_unit`
+  column is written for every row.
+- New column `kappa_symbol`: the growth-rate columns hold κ_eff for saturating secondary nucleation, κ for simple
+  secondary nucleation and κ_f for fragmentation. They were named `kappa_eff` for every mechanism.
+- New columns `mechanism`, `n_c_std`, `n_c_rep`, `n_2_std`, `n_2_rep`, `n_c_fitted`, `n_2_fitted`, so that a
+  downloaded table carries the mechanism and the reaction orders of each row and can be matched to the table of a
+  manuscript on its own.
+- The growth-rate columns are now called `kappa_std_per_<unit>` and `kappa_rep_per_<unit>` (before
+  `kappa_eff_std_per_h`), with `kappa_symbol` saying which rate they hold.
+
+Documentation
+- The README described the between-concentration check as if it decided whether the mechanism fits. It now says
+  what the check is: exploratory, with an uncalibrated reference distribution, a reason to look rather than a
+  verdict, and it states that the ΔAIC of a shape-misfit fit should not be counted as evidence.
+
 ## 2026-12-15 — v1.2.3
 
 No change to the page: this version only corrects the Zenodo address that the archive carries inside it.

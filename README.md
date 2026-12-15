@@ -132,10 +132,10 @@ The flowchart above the cards shows the path taken. The manual fitting (conditio
 **Middle: fitted parameters**
 
 - **Verdict:** whether the replica fit beats the standard fit, based on ΔAIC.
-- **Consistency check (χ² between concentrations):**
-  - *Consistent* means the mechanism describes all concentrations.
-  - *Misfit* (p < 0.01) means the model shape does not fit some concentrations. Try another mechanism or check the data.
-  - A shape-misfit warning appears if the residuals are almost fully correlated.
+- **Consistency check (χ² between concentrations):** an exploratory diagnostic, not a calibrated test. It compares the mean replicate effect of each concentration with the fitted spread; the effects are shrunk and estimated from the same data, so its reference distribution does not hold exactly and no p value from it should be reported as evidence.
+  - *Consistent* means the check found nothing to flag. It does not establish that the mechanism describes all concentrations, and in particular does not rule out offsets shared by the replicates of one concentration.
+  - *Misfit* (p < 0.01) points at concentrations whose replicates sit away from the common trend. The cause may be the mechanism, the normalisation, or a difference between experimental series; it is a reason to look, not a verdict on the model.
+  - A shape-misfit warning appears if neighbouring residuals are almost fully correlated (ρ₁ > 0.95). The weighting is then not applied, and the ΔAIC of such a fit is computed at full data weight and should not be counted as evidence.
 - **Parameter table:** standard vs replica fit, with AIC/BIC.
   - Shown: rate constants (e.g. k₊k_n, k₊k₂), λ, κ_eff, the replicate spread τ, and reaction orders.
   - The *Start* row sets starting values. *Use results as start* and *Copy table* are next to the title.

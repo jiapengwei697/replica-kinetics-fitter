@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <!--
-  Ensemble Amylofit, version 1.2.3 (15 December 2026), released earlier as Replica Amylofit
+  Ensemble Amylofit, version 1.2.4 (15 December 2026), released earlier as Replica Amylofit
   Copyright (c) 2026 Jiapeng Wei
   Licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
   https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -2145,6 +2145,7 @@ var FIGURE_EXPORT = (function () {
   // one figure row as an SVG <g>; opts.label (legend title), opts.letter (panel letter), opts.id (unique id prefix)
   function rowSVG(r, opts) {
     opts = opts || {}; var label = opts.label != null ? opts.label : r.label, pid = opts.id || 'r';
+    var TU = (r.settings && r.settings.timeUnit) || 'h';   // v1.2.4: axis labels in the time unit of the data (was always h)
     var curves = r.curves, t = r.times, T = last(t);
     var gapU = dotGapOf(r) * PT;   // 2026-12-10: minimum spacing of the curve points (canvas units)
     var concs = Object.keys(r.byConc).map(Number), col = colorMap(concs);
@@ -2190,7 +2191,7 @@ var FIGURE_EXPORT = (function () {
       });
       if (j !== 1) Object.keys(r.byConc).forEach(function (k) { var b = r.byConc[k]; s += '<path d="' + path(t, j === 0 ? b.standard : b.population, p.sx, p.sy) + '" fill="none" stroke="' + col[b.concentration_uM] + '" stroke-width="3.4"/>'; });
       s += '</g><clipPath id="' + pid + 'c' + j + '"><rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '"/></clipPath>';
-      s += axes(null, p, xt, yt, j === 2 ? 'Registered time t′ (h)' : 'Time (h)', j === 0 ? 'Normalised ThT\nfluorescence' : '', j === 0);
+      s += axes(null, p, xt, yt, j === 2 ? 'Registered time t′ (' + TU + ')' : 'Time (' + TU + ')', j === 0 ? 'Normalised ThT\nfluorescence' : '', j === 0);
       if (j === 2) {                                   // concentration legend of column 3, right of the panel (2026-12-01; was inside the lower right corner)
         var ds = concs.slice().sort(function (a, b) { return b - a; }), lh = FS.conc * 1.05;
         var lw = 26 + 6 + Math.max.apply(null, ds.map(function (c) { return textW(fmtTick(c) + ' µM', FS.conc); })) + 4;
@@ -2206,7 +2207,7 @@ var FIGURE_EXPORT = (function () {
     var hl = Math.min.apply(null, vals) / 1.2, hh = Math.max.apply(null, vals) * 1.3; p4.sy = scale(hl, hh, p4.y + p4.h, p4.y, true);
     s += '<path d="' + path(cc4, h.map(function (q) { return q.mixed; }), p4.sx, p4.sy) + '" fill="none" stroke="' + MIXC + '" stroke-width="3.4"/>';
     curves.forEach(function (c) { if (c.observedHalf > 0) s += '<circle cx="' + f2(p4.sx(c.concentration_uM)) + '" cy="' + f2(p4.sy(c.observedHalf)) + '" r="' + f2(FS.marker / 2) + '" fill="' + col[c.concentration_uM] + '" stroke="#fff" stroke-width="0.8"/>'; });
-    s += axes(null, p4, logTicks(Math.min.apply(null, cc4) / 1.12, Math.max.apply(null, cc4) * 1.12), logTicks(hl, hh), 'Monomer conc. (µM)', 'Half-time (h)');
+    s += axes(null, p4, logTicks(Math.min.apply(null, cc4) / 1.12, Math.max.apply(null, cc4) * 1.12), logTicks(hl, hh), 'Monomer conc. (µM)', 'Half-time (' + TU + ')');
     // 2026-12-01: no legend in column 4 (it covered data points); the line is described in the caption
     // panel 5 (2026-11-29, Tuomas: "final column unclear"): replica fit ÷ standard fit for λ (primary nucleation, k₊kₙ)
     // and κ_eff (secondary nucleation, k₊k₂, with saturation) or κ (no saturation), at REF_M = 3 µM. e^τ is no longer drawn
@@ -2247,7 +2248,7 @@ var FIGURE_EXPORT = (function () {
         s += '<circle cx="' + X0 + '" cy="' + Y0 + '" r="' + f2(FS.marker / 2) + '" fill="' + cq + '" stroke="#fff" stroke-width="0.8"/>';
       });
       s += '</g><clipPath id="' + pid + 'cv"><rect x="' + pv.x + '" y="' + (pv.y - 6) + '" width="' + (pv.w + 6) + '" height="' + (pv.h + 6) + '"/></clipPath>';
-      s += axes(null, pv, niceTicks(0, xr[1], 4), niceTicks(0, yr[1], 4), 'Mean lag time (h)', 'SD of lag time (h)');
+      s += axes(null, pv, niceTicks(0, xr[1], 4), niceTicks(0, yr[1], 4), 'Mean lag time (' + TU + ')', 'SD of lag time (' + TU + ')');
       // 2026-12-01: no legend (it covered data points); the line is described in the caption
     })();
     // panel 6 (formerly 5): replica / standard ratios
@@ -2289,6 +2290,7 @@ var FIGURE_EXPORT = (function () {
   // r is the default replica record; r.zeroSum the record of the zero-sum fit of the same data (same standard fit).
   function rowCompareSVG(r, opts) {
     opts = opts || {}; var label = opts.label != null ? opts.label : r.label, pid = opts.id || 'r', z = r.zeroSum;
+    var TU = (r.settings && r.settings.timeUnit) || 'h';   // v1.2.4: as in rowSVG
     var t = r.times, T = last(t), concs = Object.keys(r.byConc).map(Number), col = colorMap(concs);
     var ys = [].concat.apply([], r.curves.map(function (c) { return c.y; }));
     var ylo = Math.max(-0.15, Math.min(-0.06, aMin(ys) - 0.025)), yhi = Math.min(1.15, Math.max(1.08, aMax(ys) + 0.025));   // 2026-11-30: a few noisy points no longer stretch the axis
@@ -2319,7 +2321,7 @@ var FIGURE_EXPORT = (function () {
       });
       Object.keys(rec.byConc).forEach(function (k) { var b = rec.byConc[k]; s += '<path d="' + path(t, j === 0 ? b.standard : b.population, p.sx, p.sy) + '" fill="none" stroke="' + col[b.concentration_uM] + '" stroke-width="3.4"/>'; });
       s += '</g><clipPath id="' + pid + 'k' + j + '"><rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '"/></clipPath>';
-      s += axes(null, p, xt, yt, 'Time (h)', j === 0 ? 'Normalised ThT\nfluorescence' : '', j === 0);
+      s += axes(null, p, xt, yt, 'Time (' + TU + ')', j === 0 ? 'Normalised ThT\nfluorescence' : '', j === 0);
       // panel name (and τ, ΔAIC) in one line above the panel, so that no data are covered
       s += '<text x="' + f2(p.x + 2) + '" y="' + f2(p.y - 6) + '" font-size="' + f2(FS.legend) + '" fill="' + INK + '"><tspan font-weight="bold">' + heads[j][0] + '</tspan>' + (heads[j][1] ? ' · ' + heads[j][1] : '') + '</text>';
       if (j === 2) {                                   // concentration legend, lower right, dataset name on top
@@ -4466,12 +4468,18 @@ function tableRows(items) {
     var r = it.rec, d = FIGURE_EXPORT.derivedOf(r), tau = r.mixed.tau.kn;
     return { label: it.label, model: (r.settings && r.settings.model) || 'sat', ref: d.ref_uM, lamS: d.standard.lambda_per_h, lamR: d.mixed.lambda_per_h, kapS: d.standard.kappa_eff_per_h, kapR: d.mixed.kappa_eff_per_h,
              kmS: d.standard.KMhalf_uM, kmR: d.mixed.KMhalf_uM, tau: tau, etau: Math.exp(tau), dAIC: r.qa.deltaAIC, w: r.qa.dataWeight, fits: r.qa.rounds,
+             // v1.2.4: carried for the CSV, which could not be matched to SI Table S3 without them
+             timeUnit: (r.settings && r.settings.timeUnit) || 'h',
+             ncS: r.standard.theta.nc, ncR: r.mixed.theta.nc, n2S: r.standard.theta.n2, n2R: r.mixed.theta.n2,
+             fitNc: !!(r.settings && r.settings.fitNc), fitN2: !!(r.settings && r.settings.fitN2),
              z: FIGURE_EXPORT.isCompare(r) ? { lam: FIGURE_EXPORT.derivedOf(r.zeroSum).mixed.lambda_per_h, kap: FIGURE_EXPORT.derivedOf(r.zeroSum).mixed.kappa_eff_per_h, km: FIGURE_EXPORT.derivedOf(r.zeroSum).mixed.KMhalf_uM,
                tau: r.zeroSum.mixed.tau.kn, dAIC: r.zeroSum.qa.deltaAIC, w: r.zeroSum.qa.dataWeight, fits: r.zeroSum.qa.rounds, dt: FIGURE_EXPORT.halfTimeDiff(r), misfit: !!r.zeroSum.qa.shapeMisfit } : null, misfit: !!r.qa.shapeMisfit };
   });
 }
 // 2026-12-01: κ column header from the mechanisms of the rows: κ_eff (saturating secondary nucleation), κ (secondary nucleation), κ_f (fragmentation)
 function kapSym(m) { return m === 'frag' ? 'κ<sub>f</sub>' : m === 'sec' ? 'κ' : m === 'ne' ? '' : 'κ<sub>eff</sub>'; }
+// v1.2.4: the same symbol as plain text, for the CSV, where every mechanism used to be written kappa_eff
+function kapSymPlain(m) { return m === 'frag' ? 'kappa_f' : m === 'sec' ? 'kappa' : m === 'ne' ? '' : 'kappa_eff'; }
 function kapHead(rows) {
   var seen = []; rows.forEach(function (q) { var k = kapSym(q.model); if (k && seen.indexOf(k) < 0) seen.push(k); });
   return seen.length ? seen.join(' or ') : 'κ<sub>eff</sub>';
@@ -4540,13 +4548,28 @@ function renderTable() {
   $('figTable').innerHTML = tableHTML(items); $('tabCapTip').innerHTML = tableCaption(items);
 }
 function tableCSV(items) {
-  var head = ['Sequence', 'lambda_std_per_h', 'lambda_rep_per_h', 'kappa_eff_std_per_h', 'kappa_eff_rep_per_h', 'KMhalf_std_uM', 'KMhalf_rep_uM', 'tau', 'e_tau', 'dAIC_same_w', 'w', 'fits'];
+  var rows = tableRows(items);
+  // v1.2.4: the rate columns used to be named per_h whatever the time unit of the data, and the growth rate was
+  // written kappa_eff for every mechanism. The unit of the data now names the columns (per_time_unit if the rows
+  // disagree), kappa_symbol says which rate the kappa columns hold, and the mechanism and the reaction orders are
+  // written out, so that the downloaded table can be matched to the table of a manuscript on its own.
+  var us = []; rows.forEach(function (r) { if (us.indexOf(r.timeUnit) < 0) us.push(r.timeUnit); });
+  var U = us.length === 1 ? us[0] : 'time_unit';
+  var head = ['Sequence', 'mechanism', 'kappa_symbol', 'time_unit',
+    'lambda_std_per_' + U, 'lambda_rep_per_' + U, 'kappa_std_per_' + U, 'kappa_rep_per_' + U,
+    'KMhalf_std_uM', 'KMhalf_rep_uM', 'n_c_std', 'n_c_rep', 'n_2_std', 'n_2_rep', 'n_c_fitted', 'n_2_fitted',
+    'tau', 'e_tau', 'dAIC_same_w', 'w', 'fits'];
   var q = function (s) { s = String(s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   var cmp = tableIsCompare(items);
   head.push('rates_at_m0_uM', 'shape_misfit_flag');   // 2026-12-14 (v1.2.1): 1 = flagged, dAIC at full weight, not to be counted
-  if (cmp) head = head.concat(['lambda_zs_per_h', 'kappa_eff_zs_per_h', 'KMhalf_zs_uM', 'tau_zs', 'dAIC_zs_same_w', 'w_zs', 'fits_zs', 'max_rel_diff_halftime_pct', 'shape_misfit_flag_zs']);
-  return [head.join(',')].concat(tableRows(items).map(function (r) {
-    var row = [q(r.label), r.lamS, r.lamR, r.kapS, r.kapR, r.kmS, r.kmR, r.tau, r.etau, r.dAIC, r.w, r.fits, r.ref, r.misfit ? 1 : 0];
+  if (cmp) head = head.concat(['lambda_zs_per_' + U, 'kappa_zs_per_' + U, 'KMhalf_zs_uM', 'tau_zs', 'dAIC_zs_same_w', 'w_zs', 'fits_zs', 'max_rel_diff_halftime_pct', 'shape_misfit_flag_zs']);
+  var nOf = function (v, fitted) { return v == null || !isFinite(v) ? '' : (fitted ? +(+v).toPrecision(6) : v); };
+  return [head.join(',')].concat(rows.map(function (r) {
+    var row = [q(r.label), q(modelName(r.model)), kapSymPlain(r.model) || '', r.timeUnit,
+      r.lamS, r.lamR, r.kapS, r.kapR, r.kmS, r.kmR,
+      nOf(r.ncS, r.fitNc), nOf(r.ncR, r.fitNc), nOf(r.n2S, r.fitN2), nOf(r.n2R, r.fitN2),
+      r.fitNc ? 1 : 0, r.fitN2 ? 1 : 0,
+      r.tau, r.etau, r.dAIC, r.w, r.fits, r.ref, r.misfit ? 1 : 0];
     if (cmp) row = row.concat([r.z.lam, r.z.kap, r.z.km, r.z.tau, r.z.dAIC, r.z.w, r.z.fits, r.z.dt, r.z.misfit ? 1 : 0]);
     return row.join(',');
   })).join('\n') + '\n';
