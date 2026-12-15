@@ -178,7 +178,7 @@ The **Figure** card at the bottom builds the paper-style figure. Each row is one
 
 ## Citation
 
-If you use this tool, please cite the archived version on Zenodo (v1.2.1, used for the accompanying manuscript: https://doi.org/10.5281/zenodo.25214994; all versions are listed on that page; see `CITATION.cff`).
+If you use this tool, please cite the archive on Zenodo: https://doi.org/10.5281/zenodo.24632637. This address always resolves to the most recent version and lists every version; `CITATION.cff` carries the same address. The fits of the accompanying manuscript were made with v1.2.1; the fitting engine of v1.2.2 is byte-for-byte identical to it, so they are reproduced exactly (see [CHANGES.md](CHANGES.md)).
 
 ## Changes
 

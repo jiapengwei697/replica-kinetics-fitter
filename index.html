@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <!--
-  Ensemble Amylofit (released earlier as Replica Amylofit)
+  Ensemble Amylofit, version 1.2.2 (15 December 2026), released earlier as Replica Amylofit
   Copyright (c) 2026 Jiapeng Wei
   Licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
   https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -2009,8 +2009,10 @@ var FIGURE_EXPORT = (function () {
     return { id: info.id, label: info.label, protein: info.label, dataset: info.dataset || '', fixed: info.fixed || { nc: standard.theta.nc, n2: standard.theta.n2 },
       curves: out, standard: standard, mixed: mixed, times: times, byConc: byConc, halfTimeGrid: halfTimeGrid, derived: derived, standardAIC: sAIC, lagVar: lagVar,
       settings: info.settings, provenance: info.provenance,
-      qa: { curves: out.length, points: standard.N, rounds: hist.length, lastRelativeEllChange: rel, shapeMisfit: mixed.shapeMisfit,
-            dataWeight: mixed.dataWeight, centralRegistrationError: centralErr, tailRegistrationError: tailErr, deltaAIC: mixed.aic - sAIC.aic } };
+      // v1.2.2: without the correlated-residual weighting the fit carries no dataWeight or shapeMisfit, and
+      // the table and the preview caption threw a TypeError. Fall back to w = 1 and no flag.
+      qa: { curves: out.length, points: standard.N, rounds: hist.length, lastRelativeEllChange: rel, shapeMisfit: mixed.shapeMisfit || 0,
+            dataWeight: mixed.dataWeight == null ? 1 : mixed.dataWeight, centralRegistrationError: centralErr, tailRegistrationError: tailErr, deltaAIC: mixed.aic - sAIC.aic } };
   }
 
   // ------------------------------------------------------------------ colours (paper palette)
@@ -3428,7 +3430,14 @@ function computeDerived() {
     if (H) {
       o.pop = E.curveModel(model, H.theta, { conc: c }, null, tg);
       // fine population curve for inversion (extends beyond the data window)
-      o.tf = linspace(0, 4 * Tc, 3000); o.pf = E.curveModel(model, H.theta, { conc: c }, null, o.tf);
+      // v1.2.2: the same grid as the figure builder (FIGURE_EXPORT): one range for the whole data set,
+      // extended until the population curve is complete. The integration step is bounded by the end of the
+      // requested range, so a different grid gives a slightly different curve and different registered times.
+      var Tall = Math.max.apply(null, S.curves.map(function (k) { return k.t[k.t.length - 1]; }));
+      for (var kf = 0, endF = 4 * Tall; kf < 8; kf++, endF *= 2) {
+        o.tf = linspace(0, endF, 16001); o.pf = E.curveModel(model, H.theta, { conc: c }, null, o.tf);
+        if (o.pf[o.pf.length - 1] > 0.998) break;
+      }
       o.popHalf = E.halfTime(o.tf, o.pf);
       // 90% replicate-variation band and mean replicate curve (display only; the fit is not affected).
       // One random effect: f is monotone in u, so the pointwise 5% / 95% quantiles are exactly the curves at
@@ -3473,6 +3482,10 @@ function computeDerived() {
       d.u = u; d.se = H.effects[idx].se;
       d.cond = E.curveModel(model, H.theta, cv, u, o.tg);
       var rf = E.curveModel(model, H.theta, cv, u, o.tf);
+      // v1.2.2: the level mapped onto the population curve is the fitted curve at the measurement times, as
+      // in the fit itself and in the figure builder. Reading it from the extended grid gave a different value
+      // (up to 0.1 in normalised signal for the longest curves) and therefore wrong registered residuals.
+      var rt = E.curveModel(model, H.theta, cv, u, cv.t);
       d.condHalf = E.halfTime(o.tf, rf);
       // t½ shift registration
       var shift = o.popHalf - d.condHalf;
@@ -3482,8 +3495,8 @@ function computeDerived() {
       var offLo = invInterp(o.tf, o.pf, lo) - invInterp(o.tf, rf, lo);
       var offHi = invInterp(o.tf, o.pf, hi) - invInterp(o.tf, rf, hi);
       if (!isFinite(offHi)) offHi = shift; if (!isFinite(offLo)) offLo = shift;
-      d.tWarp = cv.t.map(function (t) {
-        var v = interp(o.tf, rf, t);
+      d.tWarp = cv.t.map(function (t, j) {
+        var v = rt[j];
         if (v <= lo) return t + offLo;
         if (v >= hi) return t + offHi;
         var tt = invInterp(o.tf, o.pf, v); return isFinite(tt) ? tt : t + offHi;
@@ -4447,7 +4460,7 @@ function loadResultFiles(files) {
 }
 
 // ---- parameter table matching the figure rows ----
-var TABLE_CAPTION = 'Fitted quantities behind the figure. Rates at <i>m</i><sub>0</sub> = 3 µM; Std, standard fit; Rep., replica fit. ΔAIC = AIC<sub>rep</sub> − AIC<sub>std</sub> at the data weight <i>w</i> = 1/ℓ of the final weighted fit; fits, number of replica fits in the correlated-residual iteration, including the first unweighted one.';
+var TABLE_CAPTION = 'Fitted quantities behind the figure. Rates at <i>m</i><sub>0</sub> = 3 µM; Std, standard fit; Rep., replica fit. ΔAIC = AIC<sub>rep</sub> − AIC<sub>std</sub> at the data weight <i>w</i> = 1/ℓ of the final weighted fit; fits, number of replica fits in the correlated-residual iteration, including the first unweighted one. †: neighbouring residuals almost perfectly correlated (ρ<sub>1</sub> &gt; 0.95), so the correlated-residual weighting was not applied (<i>w</i> = 1) and the mechanism does not describe the curve shapes under this fit; its ΔAIC is at full weight, much larger in magnitude, and should not be counted as evidence.';
 function tableRows(items) {
   return items.map(function (it) {
     var r = it.rec, d = FIGURE_EXPORT.derivedOf(r), tau = r.mixed.tau.kn;
@@ -4503,6 +4516,7 @@ function tableHTML(items) {
   rows.forEach(function (q) {
     h += '<tr><td class="l">' + escH(q.label) + '</td>' + (rc ? '<td>' + fmtSig(q.ref, 3) + '</td>' : '') + '<td>' + fmtSig(q.lamS, 3) + '</td><td>' + fmtSig(q.lamR, 3) + '</td><td>' + fmtSig(q.kapS, 3) + '</td><td>' + fmtSig(q.kapR, 3) +
       '</td><td>' + fmtSig(q.kmS, 3) + '</td><td>' + fmtSig(q.kmR, 3) + '</td><td>' + q.tau.toFixed(3) + '</td><td>' + q.etau.toFixed(2) + '</td><td>' + minus(q.dAIC.toFixed(1)) +
+      (q.misfit ? '<sup>†</sup>' : '') +   // v1.2.2: the flag was shown only in the three-column comparison table
       '</td><td>' + q.w.toPrecision(2) + '</td><td>' + q.fits + '</td></tr>';
   });
   return h + '</tbody></table>';
@@ -4893,18 +4907,47 @@ async function wsAskOK() {
       if (name === WS.sess) { $('wsAsk').hidden = true; return; }
       if ((await wsList(d2, 'file')).indexOf(name) >= 0) throw new Error('a session with this name exists');
       $('wsAsk').hidden = true; clearTimeout(WS.timer);
-      var old = WS.sess; WS.sess = name; await wsSaveNow(); await d2.removeEntry(old + '.json');
+      // v1.2.2: wsSaveNow reports a failure in the bar instead of throwing, so the old file used to be
+      // removed even when the renamed session had not been written. Check the new file first.
+      var old = WS.sess; WS.sess = name; await wsSaveNow();
+      var nf = null; try { nf = await (await d2.getFileHandle(name + '.json')).getFile(); } catch (e) { }
+      if (!nf || !nf.size) { WS.sess = old; await wsRenderBar(); throw new Error('the renamed session could not be written, so “' + old + '” was kept'); }
+      await d2.removeEntry(old + '.json');
       await wsWriteMeta(); await wsRenderBar(); setStatus('Session renamed to “' + name + '”.');
     } else if (mode === 'renp') {
       if (name === WS.proj) { $('wsAsk').hidden = true; return; }
       if ((await wsList(WS.root, 'directory')).indexOf(name) >= 0) throw new Error('a project with this name exists');
       $('wsAsk').hidden = true; clearTimeout(WS.timer); await wsSaveNow();
       var src = await wsDir(WS.proj), dst = await wsDir(name, true);
-      for (var s of await wsList(src, 'file')) { var fh = await src.getFileHandle(s + '.json'); await wsWriteText(dst, s + '.json', await (await fh.getFile()).text()); }
+      // v1.2.2: copy every file of the folder, not only the sessions, and check each copy before the old
+      // folder is removed. Before, any other file or subfolder was deleted with the old folder.
+      var cp = await wsCopyDir(src, dst);
+      if (cp.failed.length) throw new Error('could not copy ' + cp.failed.length + ' file(s) (' + cp.failed.slice(0, 3).join(', ') + '). The project “' + WS.proj + '” was left as it is; the partial copy is in “' + name + '”');
       await WS.root.removeEntry(WS.proj, { recursive: true });
-      WS.proj = name; await wsWriteMeta(); await wsRenderBar(); setStatus('Project renamed to “' + name + '”.');
+      WS.proj = name; await wsWriteMeta(); await wsRenderBar();
+      setStatus('Project renamed to “' + name + '” (' + cp.n + ' file' + (cp.n === 1 ? '' : 's') + (cp.extra ? ', ' + cp.extra + ' of them not sessions' : '') + ' copied).');
     }
   } catch (e) { setStatus('Not done: ' + (e && e.message || e) + '.'); }
+}
+async function wsCopyDir(src, dst) {                  // v1.2.2: recursive copy, every file checked after writing
+  var n = 0, extra = 0, failed = [];
+  async function walk(s, d, prefix) {
+    for await (var entry of s.values()) {
+      if (entry.name === '.DS_Store') continue;
+      var path = prefix + entry.name;
+      try {
+        if (entry.kind === 'directory') { await walk(entry, await d.getDirectoryHandle(entry.name, { create: true }), path + '/'); continue; }
+        var file = await entry.getFile();
+        var fh = await d.getFileHandle(entry.name, { create: true }), w = await fh.createWritable();
+        await w.write(file); await w.close();
+        var out = await (await d.getFileHandle(entry.name)).getFile();
+        if (out.size !== file.size) { failed.push(path); continue; }
+        n++; if (!/\.json$/i.test(entry.name)) extra++;
+      } catch (e) { failed.push(path); }
+    }
+  }
+  await walk(src, dst, '');
+  return { n: n, extra: extra, failed: failed };
 }
 function wsArm(btn, act) {                            // two-click delete, as for datasets
   if (btn.classList.contains('armed')) { btn.classList.remove('armed'); btn.textContent = btn.dataset.txt; act(); return; }
@@ -4943,9 +4986,20 @@ $('wsName').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') 
 $('wsExport').addEventListener('click', function () { saveText(wsEncode(wsSnapshot()), wsSafe((WS.sess || S.dataName || 'session')) + '.json', 'application/json'); });
 $('wsImport').addEventListener('change', function (ev) {
   var f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
-  f.text().then(function (t) {
+  f.text().then(async function (t) {
     var s = wsDecode(t); if (!s || s.format !== 'replica-kinetics-session') throw new Error('not a session file of this page');
-    wsApply(s); wsDirty(); setStatus('Opened session file “' + f.name + '”' + (WS.sess ? ' (saved into the current session “' + WS.sess + '”)' : '') + '.');
+    // v1.2.2: with a workspace folder connected the imported file was autosaved into the session that was
+    // open and overwrote it. It now goes into a new session of the current project.
+    if (WS.root && WS.proj) {
+      var base = wsSafe(f.name.replace(/\.json$/i, '')) || 'Imported session';
+      var dir = await wsDir(WS.proj, true), taken = await wsList(dir, 'file'), nm = base, i = 2;
+      while (taken.indexOf(nm) >= 0) nm = base + ' (' + (i++) + ')';
+      if (WS.sess) { clearTimeout(WS.timer); await wsSaveNow(); }
+      WS.sess = nm; wsApply(s); await wsSaveNow(); await wsWriteMeta(); await wsRenderBar();
+      setStatus('Opened session file “' + f.name + '” as the new session “' + nm + '”.');
+      return;
+    }
+    wsApply(s); setStatus('Opened session file “' + f.name + '”.');
   }).catch(function (e) { setStatus('Could not open the session file: ' + (e && e.message || e)); });
 });
 // autosave hooks: any change of a setting, new data, a finished fit, history or figure changes

@@ -1,5 +1,50 @@
 # Changes
 
+## 2026-12-15 — v1.2.2
+
+The fitting engine is unchanged in this version (the `<script id="engine">` block is byte-for-byte identical to
+v1.2.1), so every fit made with v1.2.1 is reproduced exactly. The changes are in the workspace, the registered
+display and the figure table.
+
+Workspace (connected folder)
+- **Rename project no longer deletes files.** The old folder was removed after only its session `.json` files had
+  been copied, so any other file or subfolder kept in a project folder (spreadsheets, figures, notes) was lost.
+  Every file is now copied, each copy is checked against the original, and the old folder is removed only if all
+  of them arrived; otherwise the project is left untouched and the partial copy stays under the new name.
+- **Rename session no longer deletes the old file after a failed save.** Saving reports a failure in the status
+  bar instead of raising an error, so the old file was removed even when the renamed session had not been
+  written. The new file is now checked first, and the old name is kept if it is missing or empty.
+- **Open session file no longer overwrites the open session.** With a folder connected, an imported file was
+  applied to the page and autosaved into the current session. It now becomes a new session of the current
+  project, named after the file.
+
+Registered display and exported registration
+- The level that is mapped onto the population curve, t' = P⁻¹(R_i(t)), is now the fitted replicate curve at the
+  measurement times, as in the fit itself and in the figure builder. The results panel read it from a curve
+  computed on a grid that extends to four times the data range; because the integration step is bounded by the
+  end of the requested range, that curve differs from the one at the measurement times — for the longest curves
+  of a dense data set by up to 0.1 in normalised signal, which made the registered residuals and the copied
+  registered data wrong.
+- The population curve used for the inverse map is computed on the same grid as the figure builder (one range for
+  the whole data set, 16001 nodes, extended until the curve is complete). The panel and the figure builder now
+  give the same registered times; they differed by up to about 0.6 h for the longest curves tested.
+- Fits, parameters, ΔAIC, the saved figure and the published results are not affected: the figure builder, which
+  draws the figure of the manuscript, already used the measurement times and its own grid.
+
+Figure table
+- The shape-misfit flag (†) is now shown in the ordinary parameter table as well, with its footnote in the
+  caption. It appeared only in the three-column comparison table, so a ΔAIC obtained at full data weight could
+  be read as ordinary evidence.
+- With the correlated-residual weighting switched off in *Advanced*, the fit carries no data weight and no
+  misfit flag; the table and the preview caption raised a TypeError. They now fall back to w = 1 and no flag.
+
+Known issues (to be addressed in a later version)
+- The figure builder writes the axis labels and the table CSV headers in hours, whatever time unit is selected
+  for the data; the CSV names the growth rate `kappa_eff` also for fragmentation, where the page writes κ_f, and
+  does not record every mechanism and fitted order, so SI Table S3 of the manuscript cannot be rebuilt from the
+  downloaded table alone.
+- The residual diagnostics described in the README are exploratory and not calibrated model tests.
+
 ## 2026-12-14 — v1.2.1
 
 Fitting engine
