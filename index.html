@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <!--
-  Ensemble Amylofit, version 1.2.4 (15 December 2026), released earlier as Replica Amylofit
+  Ensemble Amylofit, version 1.2.5 (15 December 2026), released earlier as Replica Amylofit
   Copyright (c) 2026 Jiapeng Wei
   Licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
   https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -4564,13 +4564,20 @@ function tableCSV(items) {
   head.push('rates_at_m0_uM', 'shape_misfit_flag');   // 2026-12-14 (v1.2.1): 1 = flagged, dAIC at full weight, not to be counted
   if (cmp) head = head.concat(['lambda_zs_per_' + U, 'kappa_zs_per_' + U, 'KMhalf_zs_uM', 'tau_zs', 'dAIC_zs_same_w', 'w_zs', 'fits_zs', 'max_rel_diff_halftime_pct', 'shape_misfit_flag_zs']);
   var nOf = function (v, fitted) { return v == null || !isFinite(v) ? '' : (fitted ? +(+v).toPrecision(6) : v); };
+  // v1.2.5: a quantity its mechanism does not define is left empty, never written out. rateSet leaves kappa NaN for
+  // 'ne' and K_M NaN for every mechanism but 'sat', and Array.join wrote those as the text "NaN"; n2 enters only
+  // 'sec' and 'sat', but theta carries an unused 2 for the others, which was written out as a real reaction order
+  // (so the beta2m row of the manuscript disagreed with SI Table S3, where both are '-'). The printed table has
+  // always shown '-' for kappa and K_M through fmtSig; only the CSV wrote them out.
+  var num = function (v) { return v == null || !isFinite(v) ? '' : v; };
   return [head.join(',')].concat(rows.map(function (r) {
+    var hasN2 = (r.model === 'sec' || r.model === 'sat');
     var row = [q(r.label), q(modelName(r.model)), kapSymPlain(r.model) || '', r.timeUnit,
-      r.lamS, r.lamR, r.kapS, r.kapR, r.kmS, r.kmR,
-      nOf(r.ncS, r.fitNc), nOf(r.ncR, r.fitNc), nOf(r.n2S, r.fitN2), nOf(r.n2R, r.fitN2),
-      r.fitNc ? 1 : 0, r.fitN2 ? 1 : 0,
+      r.lamS, r.lamR, num(r.kapS), num(r.kapR), num(r.kmS), num(r.kmR),
+      nOf(r.ncS, r.fitNc), nOf(r.ncR, r.fitNc), hasN2 ? nOf(r.n2S, r.fitN2) : '', hasN2 ? nOf(r.n2R, r.fitN2) : '',
+      r.fitNc ? 1 : 0, hasN2 ? (r.fitN2 ? 1 : 0) : '',
       r.tau, r.etau, r.dAIC, r.w, r.fits, r.ref, r.misfit ? 1 : 0];
-    if (cmp) row = row.concat([r.z.lam, r.z.kap, r.z.km, r.z.tau, r.z.dAIC, r.z.w, r.z.fits, r.z.dt, r.z.misfit ? 1 : 0]);
+    if (cmp) row = row.concat([r.z.lam, num(r.z.kap), num(r.z.km), r.z.tau, r.z.dAIC, r.z.w, r.z.fits, r.z.dt, r.z.misfit ? 1 : 0]);
     return row.join(',');
   })).join('\n') + '\n';
 }

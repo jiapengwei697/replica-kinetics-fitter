@@ -1,5 +1,23 @@
 # Changes
 
+## 2026-12-15 — v1.2.5
+
+The fitting engine is still unchanged (byte-for-byte identical to v1.2.1). This version corrects the downloaded
+table only; no fitted number, figure or printed table changes.
+
+Table CSV
+- A quantity that the mechanism of a row does not define is now left empty instead of being written out. The
+  engine leaves the growth rate undefined for nucleation-elongation and the half-saturation concentration
+  undefined for every mechanism but saturating secondary nucleation, and those undefined values were written
+  into the file as the text `NaN`. The reaction order of secondary nucleation enters only secondary and
+  saturating secondary nucleation, but the parameter vector carries an unused value of 2 for the other
+  mechanisms, and that 2 was written out as if it were a fitted or fixed order, together with an `n_2_fitted`
+  flag of 0. A fragmentation row therefore disagreed with the table of the accompanying manuscript, where both
+  the order and the half-saturation concentration are given as absent.
+- The columns affected are `kappa_std_*`, `kappa_rep_*`, `kappa_zs_*`, `KMhalf_std_uM`, `KMhalf_rep_uM`,
+  `KMhalf_zs_uM`, `n_2_std`, `n_2_rep` and `n_2_fitted`. Rows fitted with saturating secondary nucleation, which
+  defines all of these, are unchanged. The printed table was never affected: it has always shown an en dash.
+
 ## 2026-12-15 — v1.2.4
 
 The fitting engine is still unchanged (byte-for-byte identical to v1.2.1). This version clears the remaining
