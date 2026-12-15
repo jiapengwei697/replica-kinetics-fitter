@@ -1,5 +1,15 @@
 # Changes
 
+## 2026-12-15 — v1.2.3
+
+No change to the page: this version only corrects the Zenodo address that the archive carries inside it.
+
+- `CITATION.cff` and the README cited `10.5281/zenodo.24632637`. That address is the concept DOI of the
+  versions deposited by hand (up to v1.2.1). When automatic archiving from GitHub was switched on for v1.2.2 it
+  opened a series of its own, whose concept DOI is `10.5281/zenodo.25234984`, so following the address inside
+  the v1.2.2 archive led to v1.2.1 instead of the version being read. Both files now carry the new address,
+  which resolves to the most recent version, and the README names the older series as well.
+
 ## 2026-12-15 — v1.2.2
 
 The fitting engine is unchanged in this version (the `<script id="engine">` block is byte-for-byte identical to
